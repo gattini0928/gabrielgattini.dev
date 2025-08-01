@@ -1,0 +1,182 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+{% block title %}
+Gabriel Gattini
+{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/navhome.css' %}" />
+<link rel="stylesheet" href="{% static 'css/homepage.css' %}" />
+<link rel="stylesheet" href="{% static 'css/footer.css' %}" />
+{% endblock %}
+{% block content %}
+
+{% include 'navbar.html' %}
+<main>
+  <!-- Login e Criar Conta -->
+  <div class="user-manager">
+    {% if user.is_authenticated %}
+    <h3 class="welcome">{% trans "Bem-Vindo" %} <span>@{{user.username}}</span></h3>
+    <a class="a-user" href="{% url 'profile' %}">{% trans "Perfil" %} <i id="perfil-icon"
+      class="fa-solid fa-user" aria-hidden="true" role="img"></i></a>
+    <a class="a-user" href="{% url 'logout' %}">{% trans "Logout" %} <i id="logout-icon" class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
+    {% else %}
+    <h3 class="welcome">{% trans "Bem-Vindo" %}</h3>
+      <a class="a-user" href="{% url 'login_and_signup' %}">{% trans "Entrar" %} <i id="login-icon"
+          class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
+      <a class="a-user" href="{% url 'login_and_signup' %}">{% trans "Criar Conta" %} <i id="create-icon"
+          class="fa-solid fa-user-plus" aria-hidden="true" role="img"></i></a>
+    {% endif %}
+  </div>
+  <!-- Seção Projetos -->
+  <section class="container" id="projects">
+    <h2>{% trans "Projetos" %}</h2>
+    <div class="cards-grid">
+      {% for project in projects %}
+      {% if project.status %}
+      <div class="card">
+        <h5>{{project.name}}</h5>
+        <div class="card-img">
+          <img class="project-image" src="{{project.thumbnail.url}}" alt="" loading="lazy"/>
+        </div>
+        <div class="card-content">
+          <div class="technologies">
+            {% for technology in project.technologies.all %}
+            <img src="{{ technology.technology_img }}" loading="lazy" />
+            {% endfor %}
+          </div>
+          {% if project.code_url %}
+          <div class="code">
+            <a target="_blank" class="a-projects" href="{{project.code_url}}">{% trans "Código" %}</a>
+            <i class="fa-brands fa-github" aria-hidden="true" role="img"></i>
+          </div>
+          <div class="video">
+            <a class="a-projects" href="{% url 'project' project.id %}">Video</a>
+            <i class="fa-solid fa-video" aria-hidden="true" role="img"></i>
+          </div>
+          {% else %}
+          <div class="code">
+            <a target="_blank" class="a-projects" href="#">{% trans "Código" %}</a>
+            <i class="fa-brands fa-github" aria-hidden="true" role="img"></i>
+          </div>
+          <div class="video">
+            <a class="a-projects" href="{% url 'project' project.id %}">Video</a>
+            <i class="fa-solid fa-video" aria-hidden="true" role="img"></i>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+      {% else %}
+      <div class="card">
+        <p style="font-size: 10px;">Em Desenvolvimento!</p>
+        <h5>{{project.name}}</h5>
+        <div class="card-img">
+          <img class="project-image" src="{{project.thumbnail.url}}" alt="Projeto" loading="lazy"/>
+        </div>
+        <div class="card-content">
+          <div class="technologies">
+            {% for technology in project.technologies.all %}
+            <img src="{{ technology.technology_img }}" loading="lazy" />
+            {% endfor %}
+          </div>
+          <div class="code">
+            <span class="a-projects">{% trans "Código" %}</span>
+            <i class="fa-brands fa-github" aria-hidden="true" role="img"></i>
+          </div>
+          <div class="video">
+            <span class="a-projects">Video</span>
+            <i class="fa-solid fa-video" aria-hidden="true" role="img"></i>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+      {% endfor %}
+      </div>
+  </section>
+    <!-- Sobre mim -->
+  <section class="container" id="aboutme">
+    <h2>{% trans 'Sobre Mim' %}</h2>
+    <div class="container-aboutme">
+      <p class="p-aboutme">
+        {% trans 'Bem-vindo me chamo' %} <span class="about-me-span">Gabriel Gattini</span>,
+        {% trans 'desenvolvedor' %} <span class="about-me-span">Full Stack</span>
+        {% trans 'especializado em' %} <span class="django">Django</span>.
+        {% trans 'Meu objetivo é conquistar minha primeira oportunidade na área e evoluir constantemente como programador.' %}
+        {% trans 'Tenho experiência com' %} <span class="python">Python</span>,
+        <span class="django">Django</span>, <span class="html">HTML</span>,
+        <span class="css">CSS</span>, <span class="javascript">JavaScript</span>
+        {% trans 'e aprendendo atualmente' %} <span class="java">Java</span>,
+        {% trans 'e estou sempre aprendendo novas tecnologias.' %}
+        {% trans 'Gosto de desafios, resolver problemas e criar aplicações eficientes e bem estruturadas.' %}
+        {% trans 'Além da programação, sou apaixonado por' %}
+        {% trans 'musculação, nutrição, psicologia.' %}
+        {% trans 'Estou sempre buscando melhorar e construir projetos que fazem a diferença.' %}
+      </p>
+    </div>
+  </section>
+  <!-- Seção Habilidades -->
+  <section class="container" id="skills">
+    <h2>{% trans 'Habilidades Comportamentais' %}</h2>
+    <div class="soft-skills">
+      <p>
+        {% trans 'Possuo uma ótima' %} <span class="soft-skills-span">{% trans 'comunicação' %}</span>
+        {% trans 'e sigo aprendendo sobre comportamento humano tanto no ambiente profissional quanto pessoal,' %}
+        <span class="soft-skills-span">{% trans 'empatia' %}</span>
+        {% trans 'é o que me ajudou a saber lidar com opiniões e crenças diferentes, acredito que isso seja um diferencial,' %}
+        {% trans 'sou uma pessoa' %} <span class="soft-skills-span">{% trans 'resiliente' %}</span>
+        {% trans 'e' %} <span class="soft-skills-span">{% trans 'disciplinada' %}</span>
+        {% trans 'que nunca foge de um desafio por mais díficil que possa ser.' %}
+        {% trans 'Desejo ingressar nesta área para resolver desafios, construir sistemas novos e ajudar a equipe e a empresa em que estou empregado a' %}
+        <span class="soft-skills-span">{% trans 'evoluir' %}</span>. 🚀
+      </p>
+    </div>
+    <div class="hard-skills">
+      <span class="python">Python</span>
+      <span class="java">Java</span>
+      <span class="typescript">Typescript</span>
+      <span class="django">Django</span>
+      <span class="spring">SpringBoot</span>
+      <span class="angular">Angular</span>
+      <span class="react">React</span>
+      <span class="selenium">Selenium</span>
+      <span class="html">Html</span>
+      <span class="css">CSS</span>
+      <span class="postgre">PostGreSQL</span>
+      <span class="mongodb">MongoDb</span>
+      <span class="docker">Docker</span>
+      <span class="git">Git</span>
+      <span class="github">Github</span>
+    </div>
+  </section>
+  {% include 'footer.html' %}
+  <!-- Icones com modais -->
+  <div class="container-patch-notes">
+  <i class="fa-solid fa-bell" id="bell-icon" aria-hidden="true" role="img"></i>
+  <div class="patch-notes" id="patch-notes">
+    <h4>{% trans "Notificações" %}</h4>
+    <strong>{% trans "Notas de Atualizações" %}:</strong>
+    {% if notifications %}
+    {% for notification in notifications %}
+      <p>{{ notification.created_at|date:"d/m/Y H:i" }}</p>
+      <p>{{ notification.title }}:</p>
+
+      {% if notification.link %}
+        <a href="{{ notification.link }}" class="tooltip a-notification" data-tooltip="{{ notification.title }}" target="_blank">
+          {{ notification.description }}
+        </a>
+      {% else %}
+        <span class="tooltip a-notification" data-tooltip="{{ notification.title }}">
+          {{ notification.description }}
+        </span>
+      {% endif %}
+    {% endfor %}
+    {% else %}
+      <p style="text-align: center;">Nenhuma atualização no momento</p>
+    {% endif %}
+    <button class="patch-notes-btn">{% trans "Fechar" %}</button>
+  </div>
+</div>
+</div>
+  {% include "bugandfeedback.html" %}
+</main>
+{% endblock %}

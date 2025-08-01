@@ -1,0 +1,37 @@
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family: system-ui, sans-serif; text-align: center;">
+  <tr>
+    <td>
+      <h2 style="color: rgb(42, 91, 165); font-size: 24px;">Olá {{ user.username }}</h2>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <p style="font-weight: 600;">Clique no botão abaixo para redefinir sua senha:</p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <a href="{{ link }}"
+         style="
+            display: inline-block;
+            background-color: #1a73e8;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+         "
+         onmouseover="this.style.backgroundColor='#1a73e8'; this.style.color='white';"
+         onmouseout="this.style.backgroundColor='#1a73c9'; this.style.color='white';"
+      >
+        🔒 Clique aqui para alterar sua senha
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <p style="font-weight: 600;">Se você não solicitou isso, ignore este e-mail.</p>
+    </td>
+  </tr>
+</table>

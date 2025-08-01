@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+{% block title %}
+    {{project.name}}
+{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/navprojects.css' %}" />
+<link rel="stylesheet" href="{% static 'css/project.css' %}">
+{% endblock %}
+{% block content %}
+{% include 'navprojects.html' %}
+<main>
+    <h1>{{project.name}}</h1>
+    <div class="container-project">
+        <div class="video-card">
+            <h2>{% trans 'Vídeo de Apresentação' %}</h2>
+            <div class="video-wrapper">
+                <iframe src="{{project.introduction}}" title="YouTube video player"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+        </div>
+        <div class="video-card">
+            <h2>Frontend</h2>
+            <div class="video-wrapper">
+                <iframe src="{{project.frontend}}" title="YouTube video player"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+        </div>
+        <div class="video-card">
+            <h2>Backend</h2>
+            <div class="video-wrapper">
+                <iframe src="{{project.backend}}" title="YouTube video player"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+    <div class="project-description">
+        <h2>Descrição do Projeto</h2>
+        <p>{{project.description}}</p>
+    </div>
+    {% include 'feedback.html' %}
+  </div>
+    {% include "bugandfeedback.html" %}
+</main>
+{% endblock %}

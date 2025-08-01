@@ -1,0 +1,19 @@
+{% load static %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+<footer id="contacts" class="footer">
+    <div class="container-icons">
+        <a href="https://github.com/gattini0928" target="_blank"><i class="fa-brands fa-github" aria-hidden="true" role="img"></i></a>
+        <a href="https://www.linkedin.com/in/gabriel-gattini/" target="_blank"><i  class="fa-brands fa-linkedin" aria-hidden="true" role="img"></i></a>
+        <a href="https://mail.google.com/mail/u/0/#inbox?compose=GTvVlcSGMvlwdcZHndKrFSJnjwxGpmgXDjHFcjvGswXSmvjrxMDXSsQtBtSJRhwfbjQmnpfrbxRxK" target="_blank"><i class="fa-solid fa-envelope"></i></a>
+        <a href="https://www.instagram.com/gattini_0928" target="_blank"><i class="fa-brands fa-instagram" aria-hidden="true" role="img"></i></a>
+        <a href="https://wa.me/5551995084491" target="_blank"><i class="fa-brands fa-whatsapp" aria-hidden="true" role="img"></i></a>
+        <a href="{% if LANGUAGE_CODE == 'pt-br' %}{% static 'docs/DEV CV.pdf' %}{% else %}{% static 'docs/DEV CV ENGLISH.pdf' %}{% endif %}" 
+        download="CV.pdf" class="curriculo">
+        {% trans "Currículo" %} <i class="fa-solid fa-download" aria-hidden="true" role="img"></i>
+        </a>
+    </div>
+    <p class="copyright">© 2025 Gabriel Gattini. {% trans "Todos os direitos reservados." %}.</p>
+  </footer>
+
+

@@ -1,0 +1,171 @@
+{% extends "base.html" %}
+{% load static %}
+{% load i18n %}
+{% block title %}
+{% trans "Perfil" %} | 
+{% if user.is_authenticated %}
+@{{ user.username }}
+{% else %}
+@anonymous
+{% endif %}
+{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/navprofile.css' %}" />
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+{% endblock %}
+{% block content %}
+{% include 'navbarprofile.html' %}
+
+<div class="container-profile-page">
+  <div class="container-profile-infos">
+    <!-- Formulário de foto de perfil -->
+     {% if user.is_authenticated %}
+    <form action="{% url 'update_profile_picture' %}" method="post" enctype="multipart/form-data" class="form-profile-photo">
+      {% csrf_token %}
+      <div class="img-wrapper">
+        <img id="profile-img" src="{{ user.profile_picture.url }}" alt="Foto de perfil">
+        <label for="file-upload" class="camera-icon" data-text="{% trans 'Carregar' %}">
+          <i class="fa-solid fa-camera" aria-hidden="true" role="img"></i>
+        </label>
+        <input 
+          type="file" 
+          id="file-upload" 
+          name="photo" 
+          accept="image/*" 
+          style="display: none;" 
+          onchange="this.form.submit()"
+        >
+      </div>
+    </form>
+    <!-- Formulário de edição de perfil -->
+    <form action="{% url 'profile' %}" method="post" class="form-profile">
+      {% csrf_token %}
+      <div class="edit-infos">
+        <div class="inputs-labels">
+          <input class="input" type="text" name="username" required placeholder=" " value="{{ user.username }}">
+          <label class="label" for="username">{% trans 'Username' %}:</label>
+        </div>
+        <div class="inputs-labels">
+          <input class="input" type="email" name="email" required placeholder=" " value="{{ user.email }}">
+          <label class="label" for="email">Email:</label>
+        </div>
+        <div class="inputs-labels">
+          <div class="password-and-eye">
+            <input class="password input" type="password" name="password" id="password" placeholder=" ">
+            <i class="fa-solid fa-eye" aria-hidden="true" role="img"></i>
+            <i class="fa-solid fa-eye-slash" aria-hidden="true" role="img"></i>
+            <label class="label" for="password" data-text="{% trans 'Atualizar' %}">{% trans 'Alterar Senha' %}</label>
+          </div>
+          <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}">
+            <i class="fa-solid fa-pen-to-square"></i>
+          </button>
+        </div>
+      </div>
+    </form>
+    {% else %}
+      <div class="img-wrapper anonymous">
+        <img id="profile-img" src="{% static 'images\default.jpg' %}" alt="Foto de perfil anonima">
+      </div>
+      <span class="profile-create-account-span">{% trans "Crie sua Conta" %} <a class="create-account-link" href="{% url 'login_and_signup' %}">{% trans "Aqui" %}</a></span>
+    {% endif %}
+  </div>
+
+  <!-- Feedbacks -->
+  <h3>{% trans "Seus Feedbacks" %}</h3>
+  <div class="container-feedbacks">
+    {% if feedbacks %}
+    {% for feedback in feedbacks %}
+      <div class="feedbacks">
+        <div class="feedback">
+          <div class="feedback-info">
+            <span class="feedback-date">{% trans "Data" %}:</span>
+            <p>{{ feedback.created_at|date:"d/m/Y" }}</p>
+            <span class="feedback-type">{% trans "Projeto" %}:</span>
+            <p>{{ feedback.project }}</p>
+          </div>
+
+          <!-- Atualizar feedback -->
+          <form action="{% url 'update_feedback' feedback.id %}" method="post" class="form-feedback">
+            {% csrf_token %}
+            <label class="label-feedback" for="content">Feedback:</label>
+            <textarea class="textarea" name="content" rows="4" cols="50" required>{{ feedback.content }}</textarea>
+            <div class="form-feedback-btn-wrapper">
+              <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}"></button>
+                <i class="fa-solid fa-pen-to-square"></i>
+              <button type="button" class="btn-remove" data-text="{% trans 'Remover' %}">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </form>
+
+          <!-- Confirmar remoção -->
+          <div class="container-remove-feedback">
+            <form action="{% url 'delete_feedback' feedback.id %}" method="post" class="remove-content-form">
+              {% csrf_token %}
+              <p class="p-form-remove">{% trans "Tem certeza que deseja remover esse feedback?" %}</p>
+              <div class="remove-content-btns">
+                <button type="submit" class="remove-btn">{% trans "Sim" %}</button>
+                <button class="cancel-btn" type="button">{% trans "Não" %}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+    {% else %}
+      <div class="span-profile-emoji">{% trans "Você ainda não publicou nenhum feedback" %} <img src="{% static 'images/grimacing.png' %}" alt="emoji"></div>
+    {% endif %}
+  </div>
+  <h3>{% trans "Seus Comentários" %}</h3>
+    <div class="container-feedbacks">
+    {% if comments %}
+    {% for comment in comments %}
+      <div class="feedbacks">
+        <div class="feedback">
+          <div class="feedback-info">
+            <span class="feedback-date">{% trans "Data" %}:</span>
+            <p>{{ comment.created_at|date:"d/m/Y" }}</p>
+            <span class="feedback-type">{% trans "Comentário" %}:</span>
+          </div>
+
+          <!-- Atualizar feedback -->
+          <form action="{% url 'update_comment' comment.id %}" method="post" class="form-feedback">
+            {% csrf_token %}
+            <label class="label-feedback" for="content">{% trans Comentário %}:</label>
+            <textarea class="textarea" name="content" rows="4" cols="50" required>{{ comment.content }}</textarea>
+            <div class="form-feedback-btn-wrapper">
+              <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}"><i class="fa-solid fa-pen-to-square"></i></button>
+              <button type="button" class="btn-remove" data-text="{% trans 'Remover' %}">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </form>
+
+          <!-- Confirmar remoção -->
+          <div class="container-remove-feedback">
+            <form action="{% url 'delete_comment' comment.id %}" method="post" class="remove-content-form">
+              {% csrf_token %}
+              <p class="p-form-remove">{% trans "Tem certeza que deseja remover esse feedback?" %}</p>
+              <div class="remove-content-btns">
+                <button type="submit" class="remove-btn">{% trans "Sim" %}</button>
+                <button class="cancel-btn" type="button">{% trans "Não" %}</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+    {% else %}
+      <div class="span-profile-emoji">{% trans "Você ainda não publicou nenhum comentário" %} <img src="{% static 'images/grimacing.png' %}" alt="emoji"></div>
+    {% endif %}
+  </div>
+</div>
+
+{% include "bugandfeedback.html" %}
+
+{% block js %}
+<script src="{% static 'js/modalProfileForm.js' %}" defer></script>
+<script src="{% static 'js/forms.js' %}" defer></script>
+<script src="{% static 'js/formPrevent.js' %}" defer></script>
+{% endblock %}
+{% endblock %}

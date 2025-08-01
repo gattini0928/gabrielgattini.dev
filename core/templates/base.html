@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/png" href="{% static 'favicons/favicon-96x96.png' %}" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="{% static 'favicons/favicon.svg' %}" />
+  <link rel="shortcut icon" href="{% static 'favicons/favicon.ico' %}" />
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'favicons/apple-touch-icon.png' %}" />
+  <link rel="manifest" href="{% static  'favicons/site.webmanifest' %}" />
+  <title>{% block title %} Gabriel Gattini{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Noto+Sans+Warang+Citi&family=Orbitron:wght@400..900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto+Slab:wght@100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="{% static 'css/base.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/bugandfeedback.css' %}" />
+  {% block css %}
+  {% endblock %}
+</head>
+
+<body>
+  {% if next_page %}
+  <script>
+    setTimeout(() => {
+      window.location.href = "{{ next_page }}";
+    }, 3000);
+  </script>
+  {% endif %}
+
+  {% include 'messages_component.html' %}
+    {% block content %}
+    {% endblock %}
+    {% block js %}
+    {% endblock %}
+</body>
+<!-- <script src="{% static 'js/formPrevent.js' %}" defer></script> -->
+<script src="{% static 'js/modals.js' %}" defer></script>
+<script src="{% static 'js/navhome.js' %}" defer></script>
+<script src="{% static 'js/messages.js' %}" defer></script>
+</html>

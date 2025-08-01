@@ -1,0 +1,25 @@
+from django.urls import path
+from .views import *
+from django.conf.urls.i18n import set_language
+
+urlpatterns = [
+    path('', homepage, name='homepage'),
+    path('project/<int:project_id>', project, name='project'),
+    path('profile/', profile, name='profile'),
+    path('social-redirect/', social_login_redirect, name='social_redirect'),
+    path('update-feedback/<int:feedback_id>', update_feedback, name='update_feedback'),
+    path('delete-feedback/<int:feedback_id>', delete_feedback, name='delete_feedback'),
+    path('update-comment/<int:comment_id>', update_comment, name='update_comment'),
+    path('delete-comment/<int:comment_id>', delete_comment, name='delete_comment'),
+    path('comment/', comment, name='comment'),
+    path('bug/', bug, name='bug'),
+    path('login-create-account/', login_and_signup, name="login_and_signup"),
+    path('update-profile-picture/', update_profile_picture, name='update_profile_picture'),
+    path('reset-password/<uidb64>/<token>', reset_password, name='reset_password'),
+    path('password-reseted/', password_reseted, name='password_reseted'),
+    path('forgot-password/', forgot_password, name='forgot_password'),
+    path('logout/', logout, name='logout'),
+    path('i18n/setlang/', set_language, name='set_language'),
+    path('blog/', blog, name='blog'),
+    
+]

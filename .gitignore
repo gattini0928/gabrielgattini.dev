@@ -1,0 +1,12 @@
+venv/
+__pycache__/
+db.sqlite3
+*.pyc
+.env
+media/
+debug.html
+debug.css
+test_pg.py
+test_env.py
+core/favicons/
+client_secret_1065533378459-tjr7k73jp6nn8oascj5mv0clp72gk33v.apps.googleusercontent.com.json

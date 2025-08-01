@@ -1,0 +1,172 @@
+.container-bug-comment {
+  position: fixed;
+  right: 2rem;
+  bottom: 2rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 2rem;
+  margin: 0 auto;
+}
+
+.btn {
+  margin: 0 auto;
+  color: rgb(237, 189, 43);
+  outline: none;
+  padding: 0.5rem 1rem;
+  width: max-content;
+  cursor: pointer;
+  background-color: transparent;
+  border: solid 1px rgb(3, 77, 196);
+  border-radius: 0.4rem;
+  font-size: 1.8rem;
+  transition: all 0.3s ease-in-out;
+}
+
+.btn:hover {
+  transform: scale(1.05);
+  background-color: rgb(16, 29, 38);
+}
+
+.fa-bug,
+.fa-comment{
+  padding: 1rem 2rem;
+  background-color: var(--bg-primary);
+  color: goldenrod;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
+  border: var(--border-light);
+  transition: transform 0.2s ease, background-color 0.3s;
+}
+
+.fa-bug:hover,
+.fa-comment:hover{
+  background-color: #ffcc00;
+  color: rgb(27, 80, 224);
+  transform: scale(1.1);
+}
+
+.container-feedback,
+.container-bug-report {
+  display: none;
+  position: absolute;
+  bottom: 2rem;
+  right: 0;
+  background: var(--bg-primary);
+  box-shadow: 10px 10px 10px #061e28ca;
+  padding: 2rem;
+  border: var(--border-light);
+  border-radius: 0.5rem;
+  width: 30rem;
+  z-index: 1;
+}
+
+#feedback-form,
+#bug-report-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  height: 100%;
+  margin: 0 auto;
+  border: none;
+}
+
+label {
+  font-size: 2rem;
+  background-image: var(--python-gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cancel-button-wrapper {
+  cursor: pointer;
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bg-primary);
+  border: var(--border-light);
+  border-radius: 0.8rem;
+  padding: 1rem;
+}
+
+
+.cancel-button-wrapper div {
+  position: absolute;
+  width: 1.5rem;
+  height: 0.2rem;
+  background-color: goldenrod;
+  border-radius: 0.2rem;
+}
+
+
+.line-1 {
+  transform: rotate(45deg);
+}
+
+.line-2 {
+  transform: rotate(-45deg);
+}
+
+.textarea {
+  color: #34c0f8;
+  box-sizing: border-box;
+  height: auto;
+  resize: none;
+  width: 100%;
+  max-width: 500px;
+  height: 15rem;
+  font-size: 1.6rem;
+  line-height: 1.4;
+  border: none;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background-color: var(--bg-primary);
+  box-shadow: var(--box-shadow-blue);
+  outline: none;
+  caret-color: #34c0f8;
+  border: var(--border-light);
+  opacity: 0.9;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.textarea::placeholder {
+  color: #2c87e1;
+}
+
+.textarea:hover {
+  border-color: #ff9e28;
+}
+
+.textarea:focus {
+  border-color: #2c87e1;
+  box-shadow: 0px 0px 5px rgba(7, 121, 183, 0.5);
+}
+
+
+.cancel-button-wrapper:hover{
+  background-color: #021e20;
+  transform: scale(0.96);
+  transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+}
+
+@media (max-width: 958px) {
+  .container-bug-comment {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 854px) {
+  .container-bug-comment {
+    bottom: 1.5rem;
+    flex-direction: column;
+  }
+}

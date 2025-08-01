@@ -1,0 +1,31 @@
+ {% load i18n %}
+  <div class="container-bug-comment">
+    <i id="feedback-icon" class="fa-solid fa-comment" aria-hidden="true" role="img"></i>
+    <i id="bug-icon" class="fa-solid fa-bug" aria-hidden="true" role="img"></i>
+    <div class="container-feedback" id="container-feedback">
+      <div class="cancel-button-wrapper">
+        <div class="line-1"></div>
+        <div class="line-2"></div>
+      </div>
+      <form action="{% url 'comment' %}" id="feedback-form" method="post">
+        {% csrf_token %}
+        <label for="content">Feedback</label>
+        <textarea class="textarea" name="content" id="feedback"
+          placeholder="{% trans 'Descreva o que achou até aqui.' %}"></textarea>
+        <button class="btn" type="submit">{% trans 'Enviar' %}</button>
+      </form>
+    </div>
+    <div class="container-bug-report" id="container-bug-report">
+      <div class="cancel-button-wrapper">
+        <div class="line-1"></div>
+        <div class="line-2"></div>
+      </div>
+      <form action="{% url 'bug' %}" id="bug-report-form" method="post">
+        {% csrf_token %}
+        <label for="content">{% trans "Reportar Bug" %}</label>
+        <textarea class="textarea" name="content" id="bug-report"
+          placeholder="{% trans 'Descreva com detalhes o erro que você encontrou.' %}"></textarea>
+        <button class="btn" type="submit">{% trans 'Enviar' %}</button>
+      </form>
+    </div>
+  </div>

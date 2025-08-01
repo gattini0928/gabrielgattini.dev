@@ -1,0 +1,11 @@
+{% load static %}
+{% if messages %}
+<div class="container-messages">
+  {% for message in messages %}
+    <span class="message {{ message.tags }}-msg">
+      {{message}}
+      <i class="fa-solid fa-square-check" class="check"></i>
+    </span>
+  {% endfor %}
+</div>
+{% endif %}

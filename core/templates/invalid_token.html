@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %} Link Expirado {% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/forms.css' %}">{% endblock %}
+{% block content %}
+<div class="container">
+    <h1 style="color: rgb(227, 237, 41)important; font-size: 19px;">O link de redefinição é inválido ou expirou. 😥</h1>
+</div>
+{% include "bugandfeedback.html" %}
+{% endblock %}
