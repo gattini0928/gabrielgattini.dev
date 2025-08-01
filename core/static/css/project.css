@@ -1,5 +1,5 @@
 :root {
-    --border-light: solid 1px rgba(84, 84, 84, 0.3);
+    --border-light: solid 1px rgba(33, 142, 243, 0.3);
     --border-dark:solid 1px rgba(21, 65, 211, 0.50);
     --button-bg-color: linear-gradient(0deg, rgb(10, 86, 178), rgb(30, 114, 216),rgb(55, 132, 226));
     --button-bg-color-hover: linear-gradient(180deg, rgb(6, 79, 168), rgb(29, 111, 212),rgb(54, 136, 236));
@@ -23,26 +23,6 @@
     --box-shadow-light-blue: 0 10px 10px #0e81ba86;
 }
 
-
-body {
-    background-image: url("/static/images/project-dark-bg.gif") !important;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;    
-}
-
-body::before {
-   content:'';
-    z-index: -1;
-    position:fixed;
-    top: 0;
-    left: 0;
-    backdrop-filter: blur(5px);
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.2);
-}
 
 h1 {
     font-size: 3.2rem;
@@ -84,8 +64,12 @@ main {
     gap:2rem;
     border-top: 5px solid rgba(0, 72, 255, 0.516);
     border-bottom: 5px solid rgba(218, 165, 32, 0.521);
+    background-color: var(--bg-primary);
 }
 
+.container p {
+    line-height: 2 !important;
+}
 .video-wrapper {
     overflow: hidden;
     border-radius: 0.5rem;
@@ -144,7 +128,10 @@ main {
     width: 100%;
     margin: 0 auto;
     padding: 2rem;
-    background-color: #181B1F;
+    background-color: var(--bg-primary);
+    border-radius: 1rem;
+    border-top: 5px solid rgba(0, 72, 255, 0.516);
+    border-bottom: 5px solid rgba(218, 165, 32, 0.521);
 }
 
 .title-icon, .finished-date {
@@ -155,6 +142,13 @@ main {
     text-align: center;
     padding: 0.5rem 1rem;
     width: 90%;
+}
+
+.fa-calendar-days {
+    color: #ff9e28;
+}
+.fa-laptop-code {
+    color:rgb(23, 88, 251);
 }
 
 .description {

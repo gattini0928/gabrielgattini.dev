@@ -24,7 +24,7 @@
       {% csrf_token %}
       <div class="img-wrapper">
         <img id="profile-img" src="{{ user.profile_picture.url }}" alt="Foto de perfil">
-        <label for="file-upload" class="camera-icon" data-text="{% trans 'Carregar' %}">
+        <label for="file-upload" class="camera-icon">
           <i class="fa-solid fa-camera" aria-hidden="true" role="img"></i>
         </label>
         <input 

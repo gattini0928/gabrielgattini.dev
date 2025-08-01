@@ -57,10 +57,10 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'allauth.account.middleware.AccountMiddleware'  # Middleware necessario
+    'allauth.account.middleware.AccountMiddleware' 
 ]
 
-SITE_ID = 2
+SITE_ID = 4
 
 ROOT_URLCONF = 'portfolio.urls'
 

@@ -32,26 +32,6 @@
     --button-red-bg-color: linear-gradient(0deg, rgb(227, 29, 26), rgb(228, 48, 45),rgb(225, 73, 70));
   }
 
-  body {
-    background-image: url("/static/images/profile-bg-dark.gif") !important;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;    
-}
-
-body::before {
-   content:'';
-    z-index: -1;
-    position:fixed;
-    top: 0;
-    left: 0;
-    backdrop-filter: blur(5px);
-    width: 100vw;
-    height: 100vh;
-    background-color: rgba(0, 0, 0, 0.2);
-}
-
 
 .container-profile-page {
   width: 100%;
@@ -122,6 +102,7 @@ body::before {
   border: none;
   background-color: transparent;
 }
+
 
 .btn-update::after, .btn-remove::after, .camera-icon::after {
   position: absolute;
@@ -676,11 +657,6 @@ border-radius: 0.2rem;
   transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
 }
 
-.fa-house:hover {
-  background-image: var(--button-bg-color-hover);
-  transform: scale(0.96);
-  color: whitesmoke;
-}
 
 @media (max-width: 768px) {
   .form-feedback {

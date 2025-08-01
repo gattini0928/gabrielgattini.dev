@@ -14,7 +14,7 @@ class TechnologyAdmin(admin.ModelAdmin):
 
 @admin.register(Project)
 class ProjectAdmin(admin.ModelAdmin):
-    filter_horizontal = ('technologies',)  # caixa de seleção com múltiplos
+    filter_horizontal = ('technologies',)
     list_display = ['name', 'created_at']
 
 
