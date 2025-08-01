@@ -17,7 +17,7 @@ class Project(models.Model):
     frontend = models.TextField(blank=True, null=True)  # pode armazenar o embed do YouTube
     backend = models.TextField(blank=True, null=True)  # pode armazenar o embed do YouTube
     introduction = models.TextField(blank=True, null=True)  # pode armazenar o embed do YouTube
-    created_add = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(auto_now_add=True)
     status = models.BooleanField(default=False)
 
     def __str__(self):

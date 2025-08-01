@@ -134,6 +134,38 @@ main {
     }
 }
 
+.project-description {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-direction: column;
+    max-width: 800px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem;
+    background-color: #181B1F;
+}
+
+.title-icon, .finished-date {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem auto;
+    text-align: center;
+    padding: 0.5rem 1rem;
+    width: 90%;
+}
+
+.description {
+    width: 80%;
+    font-size: 2rem;
+    color: whitesmoke;
+    text-align: center;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
 .textarea {
   color: #34c0f8;
   box-sizing: border-box;

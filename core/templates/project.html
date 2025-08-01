@@ -42,8 +42,12 @@
         </div>
     </div>
     <div class="project-description">
-        <h2>Descrição do Projeto</h2>
-        <p>{{project.description}}</p>
+        <div class="title-icon">
+            <h2>Descrição do Projeto</h2>
+            <i class="fa-solid fa-laptop-code"></i>
+        </div>
+        <span class="description">{{project.description}}</span>
+        <span class="finished-date"><i class="fa-solid fa-calendar-days"></i> {{project.created_at|date:"d/m/Y"}}</span>
     </div>
     {% include 'feedback.html' %}
   </div>
