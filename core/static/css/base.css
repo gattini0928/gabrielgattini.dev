@@ -60,7 +60,7 @@ body::before {
 
 .container-messages {
   position: fixed;
-  top: 3rem;
+  top: 2rem;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -163,5 +163,14 @@ body::before {
   margin: 0 auto;
 }
 
+@media (max-width: 942px) {
+  .container-messages {
+    top: 20rem;
+  }
+
+  .success-msg, .error-msg {
+    font-size: 1.4rem;
+  }
+}
 
 

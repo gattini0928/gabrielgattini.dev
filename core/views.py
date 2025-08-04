@@ -181,6 +181,13 @@ def project(request, project_id):
 
             msg = f"Obrigado pelo seu feedback {request.user.username}" if request.user.is_authenticated else "Obrigado pelo seu feedback!"
             messages.success(request, msg)
+            send_mail(
+                subject=f"👀 {request.user.username if request.user.is_authenticated else 'Anônimo'}",
+                message=f"Feedback para o projeto:{project.name}:\n\n{project.feedback}",
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[os.getenv("EMAIL_HOST_USER")],
+                fail_silently=False,
+            )
             return redirect('project', project_id=project.id)
         else:
             print("FORM INVÁLIDO")
@@ -316,6 +323,7 @@ def profile(request):
         if password:
             user.set_password(password)
             update_session_auth_hash(request, user)
+        messages.success(request, f"Alterações feitas com sucesso!")
         user.save()
 
     if request.user.is_authenticated:

@@ -35,7 +35,7 @@ Gabriel Gattini
       {% for project in projects %}
       {% if project.status %}
       <div class="card">
-        <h5>{{project.name}}</h5>
+        <h4>{{project.name}}</h4>
         <div class="card-img">
           <img class="project-image" src="{{project.thumbnail.url}}" alt="" loading="lazy"/>
         </div>
@@ -68,8 +68,8 @@ Gabriel Gattini
       </div>
       {% else %}
       <div class="card">
-        <p style="font-size: 10px;">Em Desenvolvimento!</p>
-        <h5>{{project.name}}</h5>
+        <p style="font-size: 12px; font-weigth:600;">Em Desenvolvimento!</p>
+        <h4>{{project.name}}</h4>
         <div class="card-img">
           <img class="project-image" src="{{project.thumbnail.url}}" alt="Projeto" loading="lazy"/>
         </div>

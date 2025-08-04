@@ -9,7 +9,7 @@
       </div>
       <form action="{% url 'comment' %}" id="feedback-form" method="post">
         {% csrf_token %}
-        <label for="content">Feedback</label>
+        <label for="content">{% trans "Comentário" %}</label>
         <textarea class="textarea" name="content" id="feedback"
           placeholder="{% trans 'Descreva o que achou até aqui.' %}"></textarea>
         <button class="btn" type="submit">{% trans 'Enviar' %}</button>

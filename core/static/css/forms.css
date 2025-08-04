@@ -318,7 +318,7 @@ p {
 }
 
 .form-btn {
-  font-size: 2rem;
+  font-size: 1.8rem;
   outline: none;
   padding: 1rem;
   margin: 0 auto;
@@ -327,14 +327,29 @@ p {
   border-radius: 0.5rem;
   box-shadow: var(--box-shadow-blue);
   cursor: pointer;
-  transition: 0.3s;
   font-weight: 600;
   position: relative;
   display: block;
-  padding: 0.5rem;
-  border-radius: 0.5rem;
-  transition: 0.3s;
+  transition: all 0.3s ease-in-out;
   z-index: 2;
+  border: var(--border-light);
+  background-color: var(--bg-primary);
+}
+
+.z-index-1 {
+  font-size: 1.6rem;
+  outline: none;
+  padding: 0.5rem 1rem;
+  margin: 0 auto;
+  color: goldenrod;
+  width: max-content;
+  box-shadow: var(--box-shadow-blue);
+  cursor: pointer;
+  transition: all 0.3s ease-in-out;
+  font-weight: 600;
+  display: block;
+  border-radius: 0.5rem;
+  z-index: -1;
   border: var(--border-light);
   background-color: var(--bg-primary);
 }
@@ -343,12 +358,10 @@ p {
 .cancel-button-wrapper:hover {
   background-color: #021e20;
   transform: scale(0.96);
-  transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
 }
 
 .fa-house {
   text-decoration: none;
-  margin-top: 5rem;
   margin-top: 2rem;
   padding: 0.8rem;
   color: rgb(51, 129, 225);
