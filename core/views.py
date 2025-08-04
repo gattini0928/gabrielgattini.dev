@@ -182,12 +182,17 @@ def project(request, project_id):
             msg = f"Obrigado pelo seu feedback {request.user.username}" if request.user.is_authenticated else "Obrigado pelo seu feedback!"
             messages.success(request, msg)
             send_mail(
-                subject=f"👀 {request.user.username if request.user.is_authenticated else 'Anônimo'}",
-                message=f"Feedback para o projeto:{project.name}:\n\n{project.feedback}",
+                subject=f"⭐ {request.user.username if request.user.is_authenticated else 'Anônimo'}",
+                message = (
+                    f"Novo feedback para o projeto: {project.name}\n"
+                    f"Usuário: {request.user.username if request.user.is_authenticated else 'Anônimo'}\n"
+                    f"Nota: {feedback.rating}/5\n"
+                    f"Conteúdo:\n{feedback.content or '[Sem comentário]'}"
+                ),
                 from_email=settings.DEFAULT_FROM_EMAIL,
                 recipient_list=[os.getenv("EMAIL_HOST_USER")],
-                fail_silently=False,
-            )
+                fail_silently=False
+                )
             return redirect('project', project_id=project.id)
         else:
             print("FORM INVÁLIDO")
@@ -301,6 +306,14 @@ def comment(request):
             if not request.user.is_authenticated:
                 recent_comment_ids.append(comment.id)
                 request.session["anon_comment_ids"] = recent_comment_ids
+
+            send_mail(
+                subject=f"📰 Novo Comentário feito por {request.user.username if request.user.is_authenticated else 'Anônimo'}",
+                message=f"Comentário:\n\n{comment.content}",
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[os.getenv("EMAIL_HOST_USER")],
+                fail_silently=False,
+            )
             messages.success(request, f"Obrigado pelo comentário {request.user.username}" if request.user.is_authenticated else "Obrigado pelo comentário!")
         else:
             print("Form inválido")
