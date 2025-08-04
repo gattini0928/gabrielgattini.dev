@@ -150,6 +150,7 @@ Gabriel Gattini
   </section>
   {% include 'footer.html' %}
   <!-- Icones com modais -->
+  {% if user.is_authenticated %}
   <div class="container-patch-notes">
   <i class="fa-solid fa-bell" id="bell-icon" aria-hidden="true" role="img"></i>
   <div class="patch-notes" id="patch-notes">
@@ -157,7 +158,7 @@ Gabriel Gattini
     <strong>{% trans "Notas de Atualizações" %}:</strong>
     {% if notifications %}
     {% for notification in notifications %}
-      <p>{{ notification.created_at|date:"d/m/Y H:i" }}</p>
+      <p>{{ notification.created_at|date:"d/m/Y" }}</p>
       <p>{{ notification.title }}:</p>
 
       {% if notification.link %}
@@ -176,6 +177,14 @@ Gabriel Gattini
     <button class="patch-notes-btn">{% trans "Fechar" %}</button>
   </div>
 </div>
+  {% else %}
+  <div class="container-patch-notes">
+  <div class="anonymous-container-notification">
+    <i class="fa-solid fa-bell-slash" id="bell-icon" aria-hidden="true" role="img"></i>
+    <span>Faça Login para receber notifações</span>
+  </div>
+  </div>
+{% endif %}
 </div>
   {% include "bugandfeedback.html" %}
 </main>

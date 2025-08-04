@@ -360,7 +360,7 @@ img {
   z-index: 30;
 }
 
-.fa-bell {
+.fa-bell, .fa-bell-slash {
   padding: 1rem 2rem;
   background-color: var(--bg-primary);
   color: goldenrod;
@@ -400,6 +400,21 @@ img {
   z-index: 99999;
   overflow-y: auto;
   overflow-x: hidden;
+}
+
+.anonymous-container-notification {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.anonymous-container-notification span {
+  font-size: 0.8rem;
+  color: rgb(167, 167, 167);
+  font-weight: 600;
+  text-align: center;
 }
 
 .patch-notes::-webkit-scrollbar {
