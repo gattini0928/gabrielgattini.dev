@@ -418,6 +418,17 @@ img {
   text-align: center;
 }
 
+.notification-count {
+  display: flex;
+  position: relative;
+  z-index: 999;
+  top: 0;
+  right: 1rem;
+  color: white;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
 .patch-notes::-webkit-scrollbar {
   width: 1rem;
 }

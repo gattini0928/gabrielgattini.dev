@@ -4,6 +4,7 @@ from django.conf.urls.i18n import set_language
 
 urlpatterns = [
     path('', homepage, name='homepage'),
+    path("notifications/mark_seen/", mark_notifications_as_seen, name="mark_notifications_as_seen"),
     path('project/<int:project_id>', project, name='project'),
     path('profile/', profile, name='profile'),
     path('social-redirect/', social_login_redirect, name='social_redirect'),

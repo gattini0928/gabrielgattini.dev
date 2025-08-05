@@ -22,6 +22,9 @@ from django.template.loader import render_to_string
 from django.utils.html import strip_tags
 from django.utils import timezone
 from datetime import timedelta
+from django.http import JsonResponse
+from django.views.decorators.http import require_POST
+from django.views.decorators.csrf import csrf_exempt
 
 import logging
 logger = logging.getLogger(__name__)
@@ -34,6 +37,12 @@ def homepage(request):
     notifications = Notification.objects.all()
     return render(request, 'homepage.html', {'projects':projects, "notifications":notifications, 'bug_form': BugForm(),
         'comment_form': CommentForm(),})
+
+@require_POST
+@login_required
+def mark_notifications_as_seen(request):
+    UserNotification.objects.filter(user=request.user, seen=False).update(seen=True)
+    return JsonResponse({'success': True})
 
 def social_login_redirect(request):
     return render(request, 'forms.html', {'next_page': reverse('homepage')})

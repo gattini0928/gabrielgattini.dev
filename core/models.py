@@ -4,6 +4,10 @@ from django.contrib.auth.models import AbstractUser
 class User(AbstractUser):
     email = models.EmailField(unique=True)
     profile_picture = models.ImageField(upload_to='profile_pictures/', blank=True, null=True, default='profile_pictures/default.jpg')
+    notifications = models.ManyToManyField("Notification", through='UserNotification', related_name="notified_users")
+
+    def unseen_notifications_count(self):
+        return self.notifications_link.filter(seen=False).count()
 
     def __str__(self):
         return self.username
@@ -68,9 +72,23 @@ class Notification(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     link = models.CharField(max_length=255, blank=True, null=True)
 
+    # Preciso chamar essa função cada vez que eu criar no admin a notificação
+    def set_unseen_notifications(self):
+        for user in User.objects.all():
+            user.unseen_notifications += 1
+            user.save()
+        self.save()
+
     def __str__(self):
         return f"{self.title}-{self.created_at}"
-    
+
+class UserNotification(models.Model):
+    user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="user_notifications")
+    notification = models.ForeignKey(Notification, on_delete=models.CASCADE)
+    seen = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+
 class BlogPost(models.Model):
     title = models.CharField(max_length=200)
     content = models.TextField()
