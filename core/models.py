@@ -20,7 +20,7 @@ class User(AbstractUser):
 class Project(models.Model):
     name = models.CharField(max_length=150)
     thumbnail = models.ImageField(upload_to="thumbs/")
-    description = models.TextField(max_length=500)
+    description = models.TextField()
     technologies = models.ManyToManyField("Technology", related_name='projects')
     code_url = models.URLField(null=True, blank=True)
     frontend = models.TextField(blank=True, null=True)  # pode armazenar o embed do YouTube
@@ -39,7 +39,7 @@ class Feedback(models.Model):
     RATING_CHOICES = [(i, str(i)) for i in range(6)]
 
     rating = models.IntegerField(choices=RATING_CHOICES, null=True, blank=True, default=0)
-    content = models.TextField(null=True, blank=True)
+    content = models.TextField(max_length=2000,null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(User, on_delete=models.SET_NULL, related_name='feedbacks', blank=True, null=True)
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name='feedbacks')
@@ -55,7 +55,7 @@ class Technology(models.Model):
         return self.name
 
 class Bug(models.Model):
-    content = models.TextField()
+    content = models.TextField(max_length=500)
     created_at = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(User, on_delete=models.SET_NULL, related_name='bugs', blank=True, null=True)
 
@@ -63,7 +63,7 @@ class Bug(models.Model):
         return self.content
 
 class Comment(models.Model):
-    content = models.TextField()
+    content = models.TextField(max_length=1500)
     created_at = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(User, on_delete=models.SET_NULL, related_name='comments', blank=True, null=True)
 
