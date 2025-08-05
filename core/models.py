@@ -3,11 +3,16 @@ from django.contrib.auth.models import AbstractUser
 
 class User(AbstractUser):
     email = models.EmailField(unique=True)
-    profile_picture = models.ImageField(upload_to='profile_pictures/', blank=True, null=True, default='profile_pictures/default.jpg')
+    profile_picture = models.ImageField(upload_to='profile_pictures/', blank=True, default='profile_pictures/default.jpg')
     notifications = models.ManyToManyField("Notification", through='UserNotification', related_name="notified_users")
 
     def unseen_notifications_count(self):
         return self.user_notifications.filter(seen=False).count()
+
+    def save(self, *args, **kwargs):
+        if not self.profile_picture or self.profile_picture.name == '':
+            self.profile_picture = 'profile_pictures/default.jpg'
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.username
