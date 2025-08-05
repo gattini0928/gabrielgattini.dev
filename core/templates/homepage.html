@@ -21,7 +21,7 @@ Gabriel Gattini
       class="fa-solid fa-user" aria-hidden="true" role="img"></i></a>
     <a class="a-user" href="{% url 'logout' %}">{% trans "Logout" %} <i id="logout-icon" class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
     {% else %}
-    <h3 class="welcome">{% trans "Bem-Vindo" %}</h3>
+      <a class="a-user" href="{% url 'profile' %}">{% trans "Perfil" %} <i id="perfil-icon"class="fa-solid fa-user" aria-hidden="true" role="img"></i></a>
       <a class="a-user" href="{% url 'login_and_signup' %}">{% trans "Entrar" %} <i id="login-icon"
           class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
       <a class="a-user" href="{% url 'login_and_signup' %}">{% trans "Criar Conta" %} <i id="create-icon"
