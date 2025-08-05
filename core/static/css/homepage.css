@@ -403,6 +403,11 @@ img {
   overflow-x: hidden;
 }
 
+.notification-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
 .anonymous-container-notification {
   display: flex;
   flex-direction: column;
@@ -420,14 +425,44 @@ img {
 
 .notification-count {
   display: flex;
-  position: relative;
-  z-index: 999;
-  top: 0;
-  right: 1rem;
-  color: white;
-  font-weight: 600;
-  font-size: 1rem;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  position: absolute;
+  z-index: 10;
+  top: -6px;
+  right: -6px;
+  color: goldenrod;
+  font-size: 0.85rem;
+  font-weight: bold;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  border: var(--border-light);
+  animation: pulse 2s infinite;
 }
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.18);
+  }
+  40% {
+    transform: scale(0.95);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  80% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
 
 .patch-notes::-webkit-scrollbar {
   width: 1rem;

@@ -331,27 +331,12 @@ p {
   position: relative;
   display: block;
   transition: all 0.3s ease-in-out;
-  z-index: 2;
   border: var(--border-light);
   background-color: var(--bg-primary);
 }
 
-.z-index-1 {
-  font-size: 1.6rem;
-  outline: none;
-  padding: 0.5rem 1rem;
-  margin: 0 auto;
-  color: goldenrod;
-  width: max-content;
-  box-shadow: var(--box-shadow-blue);
-  cursor: pointer;
-  transition: all 0.3s ease-in-out;
-  font-weight: 600;
-  display: block;
-  border-radius: 0.5rem;
-  z-index: -1;
-  border: var(--border-light);
-  background-color: var(--bg-primary);
+.btn-forgot {
+  font-size: 1.4rem;
 }
 
 .form-btn:hover,
@@ -415,6 +400,69 @@ p {
   transition: transform 0.2s ease, background-color 0.3s;
   cursor: pointer;
   background-color: transparent;
+}
+
+.forgot-login-container {
+  max-width: 600px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  background-color: var(--bg-primary);
+  border-radius: 0.5rem;
+  border: var(--border-light);
+}
+
+.fa-arrow-right {
+  color: rgb(102, 154, 251);
+  font-weight: 600;
+  font-size: 1.6rem;
+  animation: indicate 1.5s infinite;
+  margin-right: 0.3rem;
+}
+
+#login-icon-forgot {
+  margin-top: 0.3rem;
+}
+
+@keyframes indicate {
+  0%, 100% {
+    transform: translateX(0%);
+  }
+  30% {
+    transform: translateX(30%);
+  }
+  60% {
+    transform: translateX(0%);
+  }
+}
+
+.forgot-text {
+  font-size: 1.2rem;
+  background: var(--python-gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.login-btn-forgot {
+  padding: 0.5rem;
+  color: rgb(102, 154, 251);
+  font-weight: 600;
+  font-size: 1.2rem;
+  text-decoration: none;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.login-btn-forgot:hover {
+  color:rgb(149, 183, 248);
 }
 
 .background-color {

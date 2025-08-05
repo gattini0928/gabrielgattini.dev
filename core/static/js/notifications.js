@@ -1,15 +1,22 @@
 document.getElementById('bell-icon').addEventListener('click', () => {
+    const csrftoken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+
     fetch('/notifications/mark_seen/', {
         method: 'POST',
         headers: {
-            'X-CSRFToken': '{{ csrf_token }}'
+            'X-CSRFToken': csrftoken,
+            'Content-Type': 'application/json',
         }
     })
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            document.querySelector('.notification_count').style.display = "none";
+            const counter = document.querySelector('.notification_count');
+            if (counter) {
+                counter.style.display = "none";
+            }
         }
     });
 });
+
 

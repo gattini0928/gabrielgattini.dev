@@ -152,13 +152,15 @@ Gabriel Gattini
   <!-- Icones com modais -->
   {% if user.is_authenticated %}
   <div class="container-patch-notes">
-  <i class="fa-solid fa-bell" id="bell-icon" aria-hidden="true" role="img"></i>
-  {% if request.user.unseen_notifications_count > 0 %}
-  <span class="notification_count">
-        {{request.user.unseen_notifications_count}}
-  </span>
-  {% endif %}
-  <span></span>
+
+  <div class="notification-wrapper">
+    <i class="fa-solid fa-bell" id="bell-icon" aria-hidden="true" role="img"></i>
+    {% if request.user.unseen_notifications_count > 0 %}
+    <span class="notification-count">
+          {{request.user.unseen_notifications_count}}
+    </span>
+    {% endif %}
+  </div>
   <div class="patch-notes" id="patch-notes">
     <h4>{% trans "Notificações" %}</h4>
     <strong>{% trans "Notas de Atualizações" %}:</strong>
