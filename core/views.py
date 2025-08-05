@@ -34,8 +34,10 @@ load_dotenv()
 def homepage(request):
     activate(request.LANGUAGE_CODE)
     projects = Project.objects.all()
-    notifications = Notification.objects.all()
-    return render(request, 'homepage.html', {'projects':projects, "notifications":notifications, 'bug_form': BugForm(),
+    user_notifications = []
+    if request.user.is_authenticated:
+        user_notifications = Notification.objects.filter(usernotification__user=request.user, usernotification__seen=False).order_by("-created_at")
+    return render(request, 'homepage.html', {'projects':projects, "notifications":user_notifications, 'bug_form': BugForm(),
         'comment_form': CommentForm(),})
 
 @require_POST

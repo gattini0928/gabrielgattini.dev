@@ -7,7 +7,7 @@ class User(AbstractUser):
     notifications = models.ManyToManyField("Notification", through='UserNotification', related_name="notified_users")
 
     def unseen_notifications_count(self):
-        return self.notifications_link.filter(seen=False).count()
+        return self.user_notifications.filter(seen=False).count()
 
     def __str__(self):
         return self.username
@@ -71,13 +71,6 @@ class Notification(models.Model):
     description = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
     link = models.CharField(max_length=255, blank=True, null=True)
-
-    # Preciso chamar essa função cada vez que eu criar no admin a notificação
-    def set_unseen_notifications(self):
-        for user in User.objects.all():
-            user.unseen_notifications += 1
-            user.save()
-        self.save()
 
     def __str__(self):
         return f"{self.title}-{self.created_at}"
