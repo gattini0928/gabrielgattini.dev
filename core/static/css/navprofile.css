@@ -42,7 +42,8 @@
     justify-content: center;
     gap: 2rem;
     flex-direction: row;
-    width: 20%;
+    max-width: 400px;
+    width: auto;
     margin: 0 auto;
     height: auto;
     padding: 1rem;

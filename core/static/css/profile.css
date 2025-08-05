@@ -658,6 +658,69 @@ border-radius: 0.2rem;
 }
 
 
+.create-account-login-container {
+  max-width: 600px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  margin: 0 auto;
+  padding: 0.5rem 1rem;
+  background-color: var(--bg-primary);
+  border-radius: 0.5rem;
+  border: var(--border-light);
+}
+
+#login-icon {
+  margin-top: 0.3rem;
+}
+
+.create-account-text {
+  font-size: 1.8rem;
+  background: var(--python-gradient-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.login-btn {
+  padding: 0.5rem;
+  color: rgb(102, 154, 251);
+  font-weight: 600;
+  font-size: 1.6rem;
+  text-decoration: none;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  animation: pulse 2s infinite;
+}
+
+.login-btn{
+  color:rgb(149, 183, 248);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.18);
+  }
+  40% {
+    transform: scale(0.95);
+  }
+  60% {
+    transform: scale(1.12);
+  }
+  80% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+
 @media (max-width: 768px) {
   .form-feedback {
     flex-direction: column;

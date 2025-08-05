@@ -67,9 +67,14 @@
     </form>
     {% else %}
       <div class="img-wrapper anonymous">
-        <img id="profile-img" src="{% static 'images\default.jpg' %}" alt="Foto de perfil anonima">
+        <img id="profile-img" src="{% static 'images/default.jpg' %}" alt="Foto de perfil anonima">
       </div>
-      <span class="profile-create-account-span">{% trans "Crie sua Conta" %} <a class="create-account-link" href="{% url 'login_and_signup' %}">{% trans "Aqui" %}</a></span>
+      <div class="create-account-login-container">
+        <span class="create-account-text">Crie sua conta aqui</span>
+        <a href="{% url 'login_and_signup' %}" class="login-btn">
+            <i id="login-icon" class="fa-solid fa-power-off" aria-hidden="true" role="img"></i>
+        </a>
+      </div>
     {% endif %}
   </div>
 
