@@ -11,7 +11,7 @@ document.getElementById('bell-icon').addEventListener('click', () => {
     .then(response => response.json())
     .then(data => {
         if (data.success) {
-            const counter = document.querySelector('.notification_count');
+            const counter = document.querySelector('.notification-count');
             if (counter) {
                 counter.style.display = "none";
             }
