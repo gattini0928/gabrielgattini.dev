@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 {% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
 {% block title %}
 Gabriel Gattini
 {% endblock %}
@@ -42,7 +43,7 @@ Gabriel Gattini
         <div class="card-content">
           <div class="technologies">
             {% for technology in project.technologies.all %}
-            <img src="{{ technology.technology_img }}" loading="lazy" />
+            <img src="{{ technology.technology_img }}" alt="" loading="lazy" />
             {% endfor %}
           </div>
           {% if project.code_url %}
@@ -71,12 +72,12 @@ Gabriel Gattini
         <p style="font-size: 12px; font-weigth:600;">Em Desenvolvimento!</p>
         <h4>{{project.name}}</h4>
         <div class="card-img">
-          <img class="project-image" src="{{project.thumbnail.url}}" alt="Projeto" loading="lazy"/>
+          <img class="project-image" src="{{project.thumbnail.url}}" alt="" loading="lazy"/>
         </div>
         <div class="card-content">
           <div class="technologies">
             {% for technology in project.technologies.all %}
-            <img src="{{ technology.technology_img }}" loading="lazy" />
+            <img src="{{ technology.technology_img }}" alt="" loading="lazy" />
             {% endfor %}
           </div>
           <div class="code">
@@ -156,7 +157,7 @@ Gabriel Gattini
     <i class="fa-solid fa-bell" id="bell-icon" aria-hidden="true" role="img"></i>
     {% if request.user.unseen_notifications_count > 0 %}
     <span class="notification-count">
-          {{request.user.unseen_notifications_count}}
+        {{request.user.unseen_notifications_count}}
     </span>
     {% endif %}
   </div>
@@ -165,16 +166,28 @@ Gabriel Gattini
     <strong>{% trans "Notas de Atualizações" %}:</strong>
     {% if notifications %}
     {% for notification in notifications %}
+      {% if LANGUAGE_CODE == 'pt-br' %}
       <p>{{ notification.created_at|date:"d/m/Y" }}</p>
-      <p>{{ notification.title }}:</p>
-
+      <p>{{ notification.title_pt }}:</p>
       {% if notification.link %}
-        <a href="{{ notification.link }}" class="tooltip a-notification" data-tooltip="{{ notification.title }}" target="_blank">
-          {{ notification.description }}
+        <a href="{{ notification.link }}" class="tooltip a-notification" data-tooltip="{{ notification.title_pt }}" target="_blank">
+          {{ notification.description_pt }}
         </a>
       {% else %}
-        <span class="tooltip a-notification" data-tooltip="{{ notification.title }}">
-          {{ notification.description }}
+        <span class="tooltip a-notification" data-tooltip="{{ notification.title_pt }}">
+          {{ notification.description_pt }}
+        </span>
+      {% endif %}
+      {% else %}
+      <p>{{ notification.created_at|date:"m/d/Y" }}</p>
+      <p>{{ notification.title_en }}:</p>
+      {% if notification.link %}
+        <a href="{{ notification.link }}" class="tooltip a-notification" data-tooltip="{{ notification.title_en }}" target="_blank">
+          {{ notification.description_en }}
+        </a>
+      {% else %}
+        <span class="tooltip a-notification" data-tooltip="{{ notification.title_en }}">
+          {{ notification.description_en }}
         </span>
       {% endif %}
     {% endfor %}
