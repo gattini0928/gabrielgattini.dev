@@ -3,7 +3,7 @@
 {% load i18n %}
 {% get_current_language as LANGUAGE_CODE %}
 {% block title %}
-    {{project.name}}
+    {{project.name_translated}}
 {% endblock %}
 {% block css %}
 <link rel="stylesheet" href="{% static 'css/navprojects.css' %}" />
@@ -12,7 +12,7 @@
 {% block content %}
 {% include 'navprojects.html' %}
 <main>
-    <h1>{{project.name}}</h1>
+    <h1>{{project.name_translated}}</h1>
     <div class="container-project">
         <div class="video-card">
             <h2>{% trans 'Vídeo de Apresentação' %}</h2>
@@ -47,7 +47,7 @@
             <h2>Descrição do Projeto</h2>
             <i class="fa-solid fa-laptop-code"></i>
         </div>
-        <span class="description">{{project.description}}</span>
+        <span class="description">{{project.description_translated}}</span>
         <span class="finished-date"><i class="fa-solid fa-calendar-days"></i> {{project.created_at|date:"d/m/Y"}}</span>
     </div>
     {% include 'feedback.html' %}

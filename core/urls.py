@@ -2,7 +2,7 @@ from django.urls import path
 from .views import *
 from django.conf.urls.i18n import set_language
 from django.contrib.sitemaps.views import sitemap
-from .sitemaps import StaticViewSiteMap
+# from .sitemaps import StaticViewSiteMap
 from django.views.generic.base import TemplateView
 
 # sitemaps = {"static": StaticViewSiteMap}

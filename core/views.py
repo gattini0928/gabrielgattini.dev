@@ -42,6 +42,7 @@ def homepage(request):
 @require_POST
 @login_required
 def mark_notifications_as_seen(request):
+    activate(request.LANGUAGE_CODE)
     UserNotification.objects.filter(user=request.user, seen=False).update(seen=True)
     return JsonResponse({'success': True})
 
@@ -49,6 +50,7 @@ def social_login_redirect(request):
     return render(request, 'forms.html', {'next_page': reverse('homepage')})
 
 def login_and_signup(request):
+    activate(request.LANGUAGE_CODE)
     signup_errors = {}
     form_errors = {}
     temp_username = ''
@@ -115,6 +117,7 @@ def update_profile_picture(request):
     return redirect('profile')
 
 def forgot_password(request):
+    activate(request.LANGUAGE_CODE)
     if request.method == 'POST':
         email = request.POST.get('email')
         user = User.objects.filter(email=email).first()
@@ -142,6 +145,7 @@ def forgot_password(request):
     return render(request, 'forgot_password.html')
 
 def reset_password(request, uidb64, token):
+    activate(request.LANGUAGE_CODE)
     try:
         uid = force_str(urlsafe_base64_decode(uidb64))
         user = User.objects.get(pk=uid)
@@ -166,6 +170,7 @@ def password_reseted(request):
 
 #Implementar Cache
 def project(request, project_id):
+    activate(request.LANGUAGE_CODE)
     project = get_object_or_404(Project, pk=project_id)
     
     if request.method == "POST":
@@ -215,6 +220,7 @@ def project(request, project_id):
     })
 
 def bug(request):
+    activate(request.LANGUAGE_CODE)
     if request.method == 'POST':
         form = BugForm(request.POST)
         if form.is_valid():
@@ -276,6 +282,7 @@ def bug(request):
     return redirect(request.META.get('HTTP_REFERER', 'homepage'))
 
 def comment(request):
+    activate(request.LANGUAGE_CODE)
     if request.method == 'POST':
         form = CommentForm(request.POST)
         if form.is_valid():
@@ -331,6 +338,7 @@ def comment(request):
     return redirect(request.META.get('HTTP_REFERER', 'homepage'))
 
 def profile(request):
+    activate(request.LANGUAGE_CODE)
     user = request.user
     if request.method == "POST":
         username = request.POST.get("username")

@@ -36,7 +36,7 @@ Gabriel Gattini
       {% for project in projects %}
       {% if project.status %}
       <div class="card">
-        <h4>{{project.name}}</h4>
+        <h4>{{project.name_translated}}</h4>
         <div class="card-img">
           <img class="project-image" src="{{project.thumbnail.url}}" alt="" loading="lazy"/>
         </div>
@@ -70,7 +70,7 @@ Gabriel Gattini
       {% else %}
       <div class="card">
         <p style="font-size: 12px; font-weigth:600;">Em Desenvolvimento!</p>
-        <h4>{{project.name}}</h4>
+        <h4>{{project.name_translated}}</h4>
         <div class="card-img">
           <img class="project-image" src="{{project.thumbnail.url}}" alt="" loading="lazy"/>
         </div>
@@ -168,28 +168,20 @@ Gabriel Gattini
     {% for notification in notifications %}
       {% if LANGUAGE_CODE == 'pt-br' %}
       <p>{{ notification.created_at|date:"d/m/Y" }}</p>
-      <p>{{ notification.title_pt }}:</p>
+      {% else %}
+      <p>{{ notification.created_at|date:"m/d/Y" }}</p>
+      {% endif %}
+      <p>{{ notification.title_translated }}:</p>
       {% if notification.link %}
-        <a href="{{ notification.link }}" class="tooltip a-notification" data-tooltip="{{ notification.title_pt }}" target="_blank">
-          {{ notification.description_pt }}
+        <a href="{{ notification.link }}" class="tooltip a-notification" data-tooltip="{{ notification.title_translated }}" target="_blank">
+          {{ notification.description_translated }}
         </a>
       {% else %}
         <span class="tooltip a-notification" data-tooltip="{{ notification.title_pt }}">
-          {{ notification.description_pt }}
+          {{ notification.description_translated }}
         </span>
       {% endif %}
-      {% else %}
-      <p>{{ notification.created_at|date:"m/d/Y" }}</p>
-      <p>{{ notification.title_en }}:</p>
-      {% if notification.link %}
-        <a href="{{ notification.link }}" class="tooltip a-notification" data-tooltip="{{ notification.title_en }}" target="_blank">
-          {{ notification.description_en }}
-        </a>
-      {% else %}
-        <span class="tooltip a-notification" data-tooltip="{{ notification.title_en }}">
-          {{ notification.description_en }}
-        </span>
-      {% endif %}
+    {% endif %}
     {% endfor %}
     {% else %}
       <p style="text-align: center;">Nenhuma atualização no momento</p>

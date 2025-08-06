@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
+from django.utils import translation
 
 class User(AbstractUser):
     email = models.EmailField(unique=True)
@@ -18,19 +19,37 @@ class User(AbstractUser):
         return self.username
 
 class Project(models.Model):
-    name = models.CharField(max_length=150)
+    name_pt = models.CharField(max_length=150)
+    name_en = models.CharField(max_length=150)
     thumbnail = models.ImageField(upload_to="thumbs/")
-    description = models.TextField()
+    description_pt = models.TextField()
+    description_en = models.TextField()
     technologies = models.ManyToManyField("Technology", related_name='projects')
     code_url = models.URLField(null=True, blank=True)
-    frontend = models.TextField(blank=True, null=True)  # pode armazenar o embed do YouTube
-    backend = models.TextField(blank=True, null=True)  # pode armazenar o embed do YouTube
-    introduction = models.TextField(blank=True, null=True)  # pode armazenar o embed do YouTube
+    frontend = models.TextField(blank=True, null=True)
+    backend = models.TextField(blank=True, null=True)
+    introduction = models.TextField(blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
     status = models.BooleanField(default=False)
 
+    def get_name(self, lang):
+        return self.name_pt if lang == "pt" else self.name_en
+
+    def get_description(self, lang):
+        return self.description_pt if lang == "pt" else self.description_en
+
+    @property
+    def name_translated(self):
+        lang = translation.get_language()
+        return self.get_name(lang)
+
+    @property
+    def description_translated(self):
+        lang = translation.get_language()
+        return self.get_description(lang) 
+
     def __str__(self):
-        return self.name
+        return self.name_pt
 
 class Feedback(models.Model):
     class Meta:
@@ -70,15 +89,32 @@ class Comment(models.Model):
     def __str__(self):
         return self.content
 
-
 class Notification(models.Model):
-    title = models.CharField()
-    description = models.TextField()
+    title_pt = models.CharField(max_length=255)
+    title_en = models.CharField(max_length=255)
+    description_pt = models.TextField()
+    description_en = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
     link = models.CharField(max_length=255, blank=True, null=True)
 
+    def get_title(self, lang):
+        return self.title_pt if lang == "pt" else self.title_en
+    
+    def get_description(self, lang):
+        return self.description_pt if lang == "pt" else self.description_en
+
+    @property 
+    def title_translated(self):
+        lang = translation.get_language()
+        return self.get_title(lang)
+    
+    @property 
+    def description_translated(self):
+        lang = translation.get_language()
+        return self.get_description(lang)
+
     def __str__(self):
-        return f"{self.title}-{self.created_at}"
+        return f"{self.title_pt}-{self.created_at}"
 
 class UserNotification(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="user_notifications")

@@ -88,7 +88,11 @@
         <div class="feedback">
           <div class="feedback-info">
             <span class="feedback-date">{% trans "Data" %}:</span>
+            {% if LANGUAGE_CODE == 'pt-br' %}
             <p>{{ feedback.created_at|date:"d/m/Y" }}</p>
+            {% else %}
+            <p>{{ feedback.created_at|date:"m/d/Y" }}</p>
+            {% endif %}
             <span class="feedback-type">{% trans "Projeto" %}:</span>
             <p>{{ feedback.project }}</p>
           </div>
@@ -133,7 +137,11 @@
         <div class="feedback">
           <div class="feedback-info">
             <span class="feedback-date">{% trans "Data" %}:</span>
+            {% if LANGUAGE_CODE == 'pt-br' %}
             <p>{{ comment.created_at|date:"d/m/Y" }}</p>
+            {% else %}
+            <p>{{ comment.created_at|date:"m/d/Y" }}</p>
+            {% endif %}
             <span class="feedback-type">{% trans "Comentário" %}:</span>
           </div>
 

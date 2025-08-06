@@ -32,7 +32,7 @@
         <a class="a-nav" href="#contacts">{% trans "Contato" %}</a>
         <i id="icon" class="fa-solid fa-at" aria-hidden="true" role="img"></i>
       </div>
-      <form action="{% url 'set_language' %}" method="post">
+      <form action="{% url 'set_language' %}" method="post" id="language-form">
         {% csrf_token %}
         <input type="hidden" name="next" value="{{ request.get_full_path }}">
         <button class="nav-btn" type="submit" name="language" value="pt-br">
