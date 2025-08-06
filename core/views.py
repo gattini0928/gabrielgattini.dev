@@ -164,9 +164,7 @@ def reset_password(request, uidb64, token):
 def password_reseted(request):
     return render(request, "password_reseted.html")
 
-def blog(request):
-    return render(request, "blog.html")
-
+#Implementar Cache
 def project(request, project_id):
     project = get_object_or_404(Project, pk=project_id)
     
@@ -406,3 +404,7 @@ def logout(request):
     return render(request, 'forms.html', {
     'next_page': reverse('login_and_signup')
 })
+
+#Futuramente
+def blog(request):
+    return render(request, "blog.html")

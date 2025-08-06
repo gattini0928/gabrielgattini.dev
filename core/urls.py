@@ -1,6 +1,11 @@
 from django.urls import path
 from .views import *
 from django.conf.urls.i18n import set_language
+from django.contrib.sitemaps.views import sitemap
+from .sitemaps import StaticViewSiteMap
+from django.views.generic.base import TemplateView
+
+# sitemaps = {"static": StaticViewSiteMap}
 
 urlpatterns = [
     path('', homepage, name='homepage'),
@@ -22,5 +27,5 @@ urlpatterns = [
     path('logout/', logout, name='logout'),
     path('i18n/setlang/', set_language, name='set_language'),
     path('blog/', blog, name='blog'),
-    
+    path('robots.txt', TemplateView.as_view(template_name='robots.txt', content_type="text/plain")),
 ]
