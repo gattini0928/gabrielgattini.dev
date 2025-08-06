@@ -35,19 +35,17 @@
     padding: 1rem;
   }
 
-
   #navbar {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 2rem;
     flex-direction: row;
-    width: 80%;
+    width: 100%;
     margin: 0 auto;
     height: auto;
     padding: 2rem;
   }
-
 
 .a-user i {
     margin-top: 0.5rem;

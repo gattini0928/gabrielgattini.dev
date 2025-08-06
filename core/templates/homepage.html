@@ -151,52 +151,55 @@ Gabriel Gattini
   </section>
   {% include 'footer.html' %}
   <!-- Icones com modais -->
-  {% if user.is_authenticated %}
+ {% if user.is_authenticated %}
   <div class="container-patch-notes">
-  <div class="notification-wrapper">
-    <i class="fa-solid fa-bell" id="bell-icon" aria-hidden="true" role="img"></i>
-    {% if request.user.unseen_notifications_count > 0 %}
-    <span class="notification-count">
-        {{request.user.unseen_notifications_count}}
-    </span>
-    {% endif %}
-  </div>
-  <div class="patch-notes" id="patch-notes">
-    <h4>{% trans "Notificações" %}</h4>
-    <strong>{% trans "Notas de Atualizações" %}:</strong>
-    {% if notifications %}
-    {% for notification in notifications %}
-      {% if LANGUAGE_CODE == 'pt-br' %}
-      <p>{{ notification.created_at|date:"d/m/Y" }}</p>
-      {% else %}
-      <p>{{ notification.created_at|date:"m/d/Y" }}</p>
-      {% endif %}
-      <p>{{ notification.title_translated }}:</p>
-      {% if notification.link %}
-        <a href="{{ notification.link }}" class="tooltip a-notification" data-tooltip="{{ notification.title_translated }}" target="_blank">
-          {{ notification.description_translated }}
-        </a>
-      {% else %}
-        <span class="tooltip a-notification" data-tooltip="{{ notification.title_pt }}">
-          {{ notification.description_translated }}
+    <div class="notification-wrapper">
+      <i class="fa-solid fa-bell" id="bell-icon" aria-hidden="true" role="img"></i>
+      {% if request.user.unseen_notifications_count > 0 %}
+        <span class="notification-count">
+          {{ request.user.unseen_notifications_count }}
         </span>
       {% endif %}
-    {% endif %}
-    {% endfor %}
-    {% else %}
-      <p style="text-align: center;">Nenhuma atualização no momento</p>
-    {% endif %}
-    <button class="patch-notes-btn">{% trans "Fechar" %}</button>
+    </div>
+
+    <div class="patch-notes" id="patch-notes">
+      <h4>{% trans "Notificações" %}</h4>
+      <strong>{% trans "Notas de Atualizações" %}:</strong>
+
+      {% if notifications %}
+        {% for notification in notifications %}
+          {% if LANGUAGE_CODE == 'pt-br' %}
+            <p>{{ notification.created_at|date:"d/m/Y" }}</p>
+          {% else %}
+            <p>{{ notification.created_at|date:"m/d/Y" }}</p>
+          {% endif %}
+          <p>{{ notification.title_translated }}:</p>
+          {% if notification.link %}
+            <a href="{{ notification.link }}" class="tooltip a-notification" data-tooltip="{{ notification.title_translated }}" target="_blank">
+              {{ notification.description_translated }}
+            </a>
+          {% else %}
+            <span class="tooltip a-notification" data-tooltip="{{ notification.title_pt }}">
+              {{ notification.description_translated }}
+            </span>
+          {% endif %}
+        {% endfor %}
+      {% else %}
+        <p style="text-align: center;">Nenhuma atualização no momento</p>
+      {% endif %}
+
+      <button class="patch-notes-btn">{% trans "Fechar" %}</button>
+    </div>
   </div>
-</div>
-  {% else %}
+{% else %}
   <div class="container-patch-notes">
-  <div class="anonymous-container-notification">
-    <i class="fa-solid fa-bell-slash" id="bell-icon" aria-hidden="true" role="img"></i>
-    <span>Faça Login para receber notifações</span>
-  </div>
+    <div class="anonymous-container-notification">
+      <i class="fa-solid fa-bell-slash" id="bell-icon" aria-hidden="true" role="img"></i>
+      <span>Faça Login para receber notifações</span>
+    </div>
   </div>
 {% endif %}
+
 </div>
   {% include "bugandfeedback.html" %}
 </main>

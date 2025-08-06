@@ -19,11 +19,11 @@ class User(AbstractUser):
         return self.username
 
 class Project(models.Model):
-    name_pt = models.CharField(max_length=150)
-    name_en = models.CharField(max_length=150)
+    name_pt = models.CharField(max_length=150, default="Sem nome")
+    name_en = models.CharField(max_length=150, default="No name")
     thumbnail = models.ImageField(upload_to="thumbs/")
-    description_pt = models.TextField()
-    description_en = models.TextField()
+    description_pt = models.TextField(default='Sem descrição')
+    description_en = models.TextField(default='No description')
     technologies = models.ManyToManyField("Technology", related_name='projects')
     code_url = models.URLField(null=True, blank=True)
     frontend = models.TextField(blank=True, null=True)
@@ -90,10 +90,10 @@ class Comment(models.Model):
         return self.content
 
 class Notification(models.Model):
-    title_pt = models.CharField(max_length=255)
-    title_en = models.CharField(max_length=255)
-    description_pt = models.TextField()
-    description_en = models.TextField()
+    title_pt = models.CharField(max_length=255, default="Sem título")
+    title_en = models.CharField(max_length=255, default="No title")
+    description_pt = models.TextField(default="Sem descrição")
+    description_en = models.TextField(default="No description")
     created_at = models.DateTimeField(auto_now_add=True)
     link = models.CharField(max_length=255, blank=True, null=True)
 
