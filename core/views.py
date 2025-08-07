@@ -137,10 +137,10 @@ def forgot_password(request):
                 'Redefinição de Senha', text_content, settings.DEFAULT_FROM_EMAIL, [user.email])
             email_content.attach_alternative(message, 'text/html')
             email_content.send()
-            messages.success(request,f"Link para redefinição de senha enviado para {email}")
+            messages.success(request,_("Link para redefinição de senha enviado para %(email)s") % {"email": request.user.email})
             return redirect("forgot_password")
         else:
-            messages.error(request, "Nenhum usuário com este e-mail.")
+            messages.error(request, "Nenhum usuário com este email")
             return redirect("forgot_password")
     return render(request, 'forgot_password.html')
 
@@ -192,8 +192,10 @@ def project(request, project_id):
             feedback_ids.append(feedback.id)
             request.session["anon_feedback_ids"] = feedback_ids
 
-            msg = f"Obrigado pelo seu feedback {request.user.username}" if request.user.is_authenticated else "Obrigado pelo seu feedback!"
-            messages.success(request, msg)
+            if request.user.is_authenticated:
+                messages.success(request, _("Obrigado pelo seu feedback" '@%(username)s') % {"username":request.user.username})
+            else:
+                messages.success(request, "Obrigado pelo seu feedback!")
             send_mail(
                 subject=f"⭐ {request.user.username if request.user.is_authenticated else 'Anônimo'}",
                 message = (
@@ -233,7 +235,7 @@ def bug(request):
                     created_at__gte=last_3days
                 ).count()
                 if bugs_count >= 2:
-                    messages.error(request, "Você já enviou 2 bugs nos últimos 3 dias.")
+                    messages.error(request, "Você já enviou 2 bugs nos últimos 3 dias")
                     return redirect(request.META.get('HTTP_REFERER', 'homepage'))
 
             # Limite para anônimos
@@ -251,7 +253,7 @@ def bug(request):
                     except Bug.DoesNotExist:
                         continue
                 if len(recent_bug_ids) >= 2:
-                    messages.error(request, "Você já enviou 2 bugs como anônimo nos últimos 3 dias.")
+                    messages.error(request, "Você já enviou 2 bugs nos últimos 3 dias")
                     return redirect(request.META.get('HTTP_REFERER', 'homepage'))
 
             # Salva o bug
@@ -273,7 +275,10 @@ def bug(request):
                 recipient_list=[os.getenv("EMAIL_HOST_USER")],
                 fail_silently=False,
             )
-            messages.success(request, f"Obrigado {request.user.username if request.user.is_authenticated else 'amigo'} pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!")
+            if request.user.is_authenticated:
+                messages.success(request, _("Obrigado @%(username)s pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!") % {"username":request.user.username})
+            else:
+                messages.success(request, "Obrigado pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!")
         else:
             print("Form inválido")
             print(form.errors)
@@ -294,7 +299,7 @@ def comment(request):
                     created_at__gte=last_3days
                 ).count()
                 if comments_count >= 2:
-                    messages.error(request, "Você enviou comentários demais nos últimos 3 dias.")
+                    messages.error(request, "Você enviou comentários demais nos últimos 3 dias")
                     return redirect(request.META.get('HTTP_REFERER', 'homepage'))
             else:
                 now = timezone.now()
@@ -309,7 +314,7 @@ def comment(request):
                     except Comment.DoesNotExist:
                         continue
                 if len(recent_comment_ids) >= 2:
-                    messages.error(request, "Você enviou comentários demais como anônimo nos últimos 3 dias.")
+                    messages.error(request, "Você enviou comentários demais nos últimos 3 dias")
                     return redirect(request.META.get('HTTP_REFERER', 'homepage'))
             # Salva o comentário
             comment = form.save(commit=False)
@@ -384,7 +389,7 @@ def delete_feedback(request, feedback_id):
     feedback = get_object_or_404(Feedback, pk=feedback_id)
     if request.method == "POST":
         feedback.delete()
-        messages.success(request, 'Feedback deletado com sucesso')
+        messages.success(request, 'Feedback removido com sucesso')
     return redirect("profile")
 
 def update_comment(request, comment_id):
@@ -393,7 +398,7 @@ def update_comment(request, comment_id):
         content = request.POST.get('content')
         comment.content = content
         comment.save()
-        messages.success(request, 'Comentário atualizado com sucesso')
+        messages.success(request, 'Comentário removido com sucesso')
     return redirect("profile")
 
 def delete_comment(request, comment_id):

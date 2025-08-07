@@ -1,6 +1,5 @@
 :root {
   --bg-primary: #060c10;
-  --bg-secondary:#dbe8ff;
 }
 
 
@@ -24,7 +23,8 @@ body {
   align-items: center;
   justify-content: center;
   flex-direction: column;
-  background-image: url("/static/images/background-dark.gif");
+  background-image: url("/static/images/stardust.png");
+  background-color: #090f14;
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;

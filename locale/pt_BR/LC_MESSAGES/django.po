@@ -312,6 +312,84 @@ msgstr "Você ainda não publicou nenhum feedback"
 msgid "You haven't posted any comment yet"
 msgstr "Você ainda não publicou nenhum comentário"
 
+msgid "Project Image"
+msgstr "Imagem do Projeto"
+
+msgid "Programming Language or Framework"
+msgstr "Linguagem de Programação ou Framework"
+
+msgid "Private Code"
+msgstr "Código Privado"
+
+msgid "In Development"
+msgstr "Em Desenvolvimento"
+
+msgid "No updates at the moment"
+msgstr "Nenhuma no atualização no momento"
+
+msgid "Log in to receive notifications"
+msgstr "Faça Login para receber notificações"
+
+msgid "Password Changed"
+msgstr "Senha Alterada"
+
+msgid "Password changed with success!"
+msgstr "Senha alterada com sucesso"
+
+msgid "Now log in here"
+msgstr "Agora faço login aqui"
+
+msgid "Passowrd change link is invalid or expired"
+msgstr "O link de redefinição é inválido ou expirou."
+
+msgid "Forgot my Password"
+msgstr "Esqueci minha Senha"
+
+msgid "Change your password"
+msgstr "Redefina sua senha"
+
+msgid "Create your account here"
+msgstr "Crie sua conta aqui"
+
+msgid "Project Description"
+msgstr "Descrição do Projeto"
+
+msgid "No user found with this email"
+msgstr "Nenhum usuário com este email"
+
+msgid "Thank for your feedback!"
+msgstr "Obrigado pelo seu feedback!"
+
+msgid "Thank for your feedback @%(username)s"
+msgstr "Obrigado pelo seu feedback @%(username)s"
+
+msgid "Password change link sent to %(email)s"
+msgstr "Link para redefinição de senha enviado para %(email)s"
+
+msgid "You have already sent 2 bug reports in the last 3 days"
+msgstr "Você já enviou 2 bugs nos últimos 3 dias"
+
+msgid "You sent too many comments over the last 3 days"
+msgstr "Você enviou comentários demais nos últimos 3 dias"
+
+msgid "Thanks @%(username)s for your help, the bug has been sent to Gabriel and will be fixed soon!"
+msgstr "Obrigado @%(username)s pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!"
+
+msgid "Changes saved successfully"
+msgstr "Alterações feitas com sucesso!"
+
+msgid "Feedback successfully updated"
+msgstr "Feedback atualizado com sucesso"
+
+msgid "Feedback successfully removed"
+msgstr "Feedback removido com sucesso"
+
+msgid "Comment successfully updated"
+msgstr "Comentário atualizado com sucesso"
+
+msgid "Comment successfully removed"
+msgstr "Comentário removido com sucesso"
+
 #: .\gattini0928\Lib\site-packages\django\contrib\messages\apps.py:16
 msgid "Messages"
 msgstr ""

@@ -10,7 +10,8 @@
         <form action="{% url 'project' project.id %}" id="project-feedback-form" method="POST">
             {% csrf_token %}
             <label class="label-feedback-project" for="content">Feedback</label>
-            <textarea class="textarea-feedback-project" name="content" id="feedback-desktop" placeholder="{% trans 'O que você achou do projeto?' %}"></textarea>
+            <textarea class="textarea-feedback-project" name="content" id="content" placeholder="{% trans 'O que você achou do projeto?' %}" maxlength="2000" oninput="updateCount()"></textarea>
+            <div id="char_count">0 / 2000</div>
             <div class="container-stars">
                 <input type="hidden" class="rating-value" name="rating">
                 <i data-value="1" class="fa-solid fa-star star"></i>
@@ -26,5 +27,23 @@
 
 {% endblock %}
 {% block js %}
-    <script src="{% static 'js/stars.js' %}"></script>
+<script>
+    function updateCount() {
+    const textarea = document.getElementById('content');
+    const counter = document.getElementById('char_count');
+    const maxLength = parseInt(textarea.getAttribute('maxlength'));
+    const currentLength = textarea.value.length;
+
+    counter.innerText = `${textarea.value.length} / ${maxLength}`;
+
+    if(currentLength >= maxLength) {
+        counter.style.color = "#ff4c31ff"
+    }
+    else {
+        counter.style.color = "#666"
+    }
+  }
+  updateCount();
+</script>
+<script src="{% static 'js/stars.js' %}"></script>
 {% endblock %}
