@@ -370,11 +370,17 @@ msgstr "Password change link sent to %(email)s"
 msgid "Você já enviou 2 bugs nos últimos 3 dias"
 msgstr "You have already sent 2 bug reports in the last 3 days"
 
-msgid "Você enviou comentários demais nos últimos 3 dias"
+msgid "Você enviou muitos comentários nos últimos 3 dias"
 msgstr "You sent too many comments over the last 3 days"
 
 msgid "Obrigado @%(username)s pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!"
 msgstr "Thanks @%(username)s for your help, the bug has been sent to Gabriel and will be fixed soon!"
+
+msgid "Obrigado pelo comentário @%(username)s comentário!"
+msgstr "Thanks @%(username)s for your comment!"
+
+msgid "Thanks for your comment!"
+msgstr "Obrigado pelo comentário!"
 
 msgid "Alterações feitas com sucesso!"
 msgstr "Changes saved successfully"

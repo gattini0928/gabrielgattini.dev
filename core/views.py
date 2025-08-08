@@ -299,7 +299,7 @@ def comment(request):
                     created_at__gte=last_3days
                 ).count()
                 if comments_count >= 2:
-                    messages.error(request, "Você enviou comentários demais nos últimos 3 dias")
+                    messages.error(request, "Você enviou muitos comentários nos últimos 3 dias")
                     return redirect(request.META.get('HTTP_REFERER', 'homepage'))
             else:
                 now = timezone.now()
@@ -314,7 +314,7 @@ def comment(request):
                     except Comment.DoesNotExist:
                         continue
                 if len(recent_comment_ids) >= 2:
-                    messages.error(request, "Você enviou comentários demais nos últimos 3 dias")
+                    messages.error(request, "Você enviou muitos comentários nos últimos 3 dias")
                     return redirect(request.META.get('HTTP_REFERER', 'homepage'))
             # Salva o comentário
             comment = form.save(commit=False)
@@ -334,7 +334,10 @@ def comment(request):
                 recipient_list=[os.getenv("EMAIL_HOST_USER")],
                 fail_silently=False,
             )
-            messages.success(request, f"Obrigado pelo comentário {request.user.username}" if request.user.is_authenticated else "Obrigado pelo comentário!")
+            if request.user.is_authenticated:
+                messages.success(request, _("Obrigado pelo comentário @%(username)s comentário!"))
+            else:
+                messages.success(request, "Obrigado pelo comentário!")
         else:
             print("Form inválido")
             print(form.errors)
