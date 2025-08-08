@@ -11,7 +11,6 @@ Gabriel Gattini
 <link rel="stylesheet" href="{% static 'css/footer.css' %}" />
 {% endblock %}
 {% block content %}
-
 {% include 'navbar.html' %}
 <main>
   <!-- Login e Criar Conta -->
@@ -38,12 +37,12 @@ Gabriel Gattini
       <div class="card">
         <h4>{{project.name_translated}}</h4>
         <div class="card-img">
-          <img class="project-image" src="{{project.thumbnail.url}}" alt="" loading="lazy"/>
+          <img class="project-image" src="{{project.thumbnail.url}}" alt="{% trans 'Imagem do Projeto' %}" loading="lazy"/>
         </div>
         <div class="card-content">
           <div class="technologies">
             {% for technology in project.technologies.all %}
-            <img src="{{ technology.technology_img }}" alt="" loading="lazy" />
+            <img src="{{ technology.technology_img }}" alt="{% trans 'Linguagem de Programação ou Framework' %}" loading="lazy" />
             {% endfor %}
           </div>
           {% if project.code_url %}
@@ -57,7 +56,7 @@ Gabriel Gattini
           </div>
           {% else %}
           <div class="code">
-            <a target="_blank" class="a-projects" href="#">Código Privado</a>
+            <a target="_blank" class="a-projects" href="#">{% trans "Código Privado" %}</a>
             <i class="fa-brands fa-github" aria-hidden="true" role="img"></i>
           </div>
           <div class="video">
@@ -69,7 +68,7 @@ Gabriel Gattini
       </div>
       {% else %}
       <div class="card">
-        <p style="font-size: 12px; font-weigth:600;">Em Desenvolvimento!</p>
+        <p style="font-size: 12px; font-weigth:600;">{% trans "Em Desenvolvimento!" %}</p>
         <h4>{{project.name_translated}}</h4>
         <div class="card-img">
           <img class="project-image" src="{{project.thumbnail.url}}" alt="" loading="lazy"/>
@@ -185,9 +184,8 @@ Gabriel Gattini
           {% endif %}
         {% endfor %}
       {% else %}
-        <p style="text-align: center;">Nenhuma atualização no momento</p>
+        <p style="text-align: center;">{% trans "Nenhuma atualização no momento" %}</p>
       {% endif %}
-
       <button class="patch-notes-btn">{% trans "Fechar" %}</button>
     </div>
   </div>
@@ -195,7 +193,7 @@ Gabriel Gattini
   <div class="container-patch-notes">
     <div class="anonymous-container-notification">
       <i class="fa-solid fa-bell-slash" id="bell-icon" aria-hidden="true" role="img"></i>
-      <span>Faça Login para receber notifações</span>
+      <span>{% trans  "Faça Login para receber notificações" %}</span>
     </div>
   </div>
 {% endif %}

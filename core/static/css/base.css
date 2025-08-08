@@ -2,7 +2,6 @@
   --bg-primary: #060c10;
 }
 
-
 * {
   margin: 0;
   padding: 0;
@@ -60,7 +59,7 @@ body::before {
 
 .container-messages {
   position: fixed;
-  top: 2rem;
+  top: 2rem !important;
   left: 50%;
   transform: translateX(-50%);
   display: flex;
@@ -81,7 +80,6 @@ body::before {
   align-items: center;
   justify-content: space-between;
   margin: 0 auto;
-  top: 5rem;
   position: relative;
   padding: 1rem;
   border-radius: 0.5rem;
@@ -107,9 +105,9 @@ body::before {
 
 .error-msg {
   border-radius: 0.5rem;
-  border: solid 1px whitesmoke;
+  border: solid 1px rgb(112, 4, 4);
   background-color: rgb(161, 3, 3);
-  color: rgb(250, 124, 124);
+  color: rgb(252, 156, 156);
   font-weight: bold;
 }
 
