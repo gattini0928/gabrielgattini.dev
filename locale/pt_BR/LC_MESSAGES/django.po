@@ -12,16 +12,16 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 #: .\core\form_validators.py:14
-msgid "O nome de usuário não pode conter espaços"
-msgstr ""
+msgid "Username cannot contain spaces"
+msgstr "O nome de usuário não pode conter espaços"
 
 #: .\core\form_validators.py:19
-msgid "O nome de usuário deve ter pelo menos 6 caracteres"
-msgstr ""
+msgid "Username must be at least 6 characters long" 
+msgstr "O nome de usuário deve ter pelo menos 6 caracteres"
 
 #: .\core\form_validators.py:24
 msgid "O nome de usuário deve ter no máximo 30 caracteres"
-msgstr ""
+msgstr "Username must be a maximum of 30 characters"
 
 #: .\core\form_validators.py:28
 #, python-format
@@ -35,98 +35,94 @@ msgstr "%(email)s já está em uso"
 
 #: .\core\forms.py:42 .\core\forms.py:59
 msgid "As senhas não conferem"
-msgstr ""
+msgstr "The passwords don't match"
 
 #: .\core\password_validators.py:18
-#, fuzzy, python-format
-#| msgid "Your password must contain at least %(min_length)d characters."
-msgid "Sua senha deve conter no mínimo %(min_length)d caracteres."
+msgid "Your password must contain at least %(min_length)d characters."
 msgstr "Sua senha deve conter no mínimo %(min_length)d caracteres."
 
 #: .\core\password_validators.py:25
 msgid "Sua senha deve ter pelo menos uma letra maíscula"
-msgstr ""
+msgstr "Your password must have at least one capital letter"
 
 #: .\core\password_validators.py:31
 msgid "Sua senha deve ter pelo menos uma letra minúscula"
-msgstr ""
+msgstr "Your password must contain at least one lowercase letter."
 
 #: .\core\password_validators.py:37
 msgid "Sua senha deve ter pelo menos um dígito"
-msgstr ""
+msgstr "Your password must have at least one digit"
 
 #: .\core\password_validators.py:43
 msgid "Sua senha deve ter pelo menos um caractere especial"
-msgstr ""
+msgstr "Your password must contain at least one special character"
 
 #: .\core\password_validators.py:50
 msgid "Pelo menos uma maíscula"
-msgstr ""
+msgstr "At least one uppercase"
 
 #: .\core\password_validators.py:52
 msgid "Pelo menos uma minúscula"
-msgstr ""
+msgstr "At least one lowercase"
 
 #: .\core\password_validators.py:54
 msgid "Pelo menos um digito"
-msgstr ""
+msgstr "At least one digit"
 
 #: .\core\password_validators.py:56
 msgid "Pelo menos um caractere especial"
-msgstr ""
+msgstr "At least one special character"
 
 #: .\core\password_validators.py:58
-msgid "Senha precisa ter os seguintes requisitos: "
-msgstr ""
+msgid "Senha precisa ter os seguintes requisitos:"
+msgstr "Password must meet the following requirements:"
 
 #: .\core\templates\bugandfeedback.html:12 .\core\templates\profile.html:145
-#, fuzzy
-#| msgid "Comment"
-msgid "Comentário"
+msgid "Comment"
 msgstr "Comentário"
 
 #: .\core\templates\bugandfeedback.html:14
 msgid "Descreva o que achou até aqui."
-msgstr ""
+msgstr "Describe what you think so far."
 
 #: .\core\templates\bugandfeedback.html:15
 #: .\core\templates\bugandfeedback.html:28 .\core\templates\feedback.html:23
 msgid "Enviar"
-msgstr ""
+msgstr "Send"
 
 #: .\core\templates\bugandfeedback.html:25
 msgid "Reportar Bug"
-msgstr ""
+msgstr "Bug Report"
 
 #: .\core\templates\bugandfeedback.html:27
 msgid "Descreva com detalhes o erro que você encontrou."
-msgstr ""
+msgstr "Describe in detail the error you encountered."
 
 #: .\core\templates\feedback.html:13
 msgid "O que você achou do projeto?"
-msgstr ""
+msgstr "What did you think of the project?"
 
 #: .\core\templates\footer.html:13
 msgid "Currículo"
-msgstr ""
+msgstr "Resume"
 
 #: .\core\templates\footer.html:16
 msgid "Todos os direitos reservados."
-msgstr ""
+msgstr "All rights reserved."
 
 #: .\core\templates\forgot_password.html:4
 #: .\core\templates\forgot_password.html:18
 #: .\core\templates\reset_password.html:6
 msgid "Esqueci minha Senha"
-msgstr ""
+msgstr "I forgot my password"
 
 #: .\core\templates\forgot_password.html:12
 msgid "Relembrou sua senha?"
-msgstr ""
+msgstr "Remembered your password?"
 
 #: .\core\templates\forgot_password.html:14
 msgid "Volte para o login aqui"
-msgstr ""
+msgstr "Return to login here"
 
 #: .\core\templates\forgot_password.html:23
 msgid "Digite seu E-mail"
@@ -136,61 +132,6 @@ msgstr "Type your E-mail"
 msgid "Enviar Link de Recuperação"
 msgstr "Send Recovery Link"
 
-#: .\core\templates\forms.html:8
-msgid "Login e Cadastro"
-msgstr ""
-
-#: .\core\templates\forms.html:19 .\core\templates\homepage.html:25
-#: .\core\templates\navbar.html:13 .\core\templates\navbar.html:54
-#: .\core\templates\navbarprofile.html:10 .\core\templates\navprojects.html:12
-msgid "Entrar"
-msgstr ""
-
-#: .\core\templates\forms.html:24
-msgid "Nome de usuário ou E-mail"
-msgstr ""
-
-#: .\core\templates\forms.html:32 .\core\templates\forms.html:80
-#: .\core\templates\reset_password.html:22
-msgid "Senha"
-msgstr ""
-
-#: .\core\templates\forms.html:43
-msgid "Manter-me conectado"
-msgstr ""
-
-#: .\core\templates\forms.html:51
-msgid "Esqueci minha senha"
-msgstr ""
-
-#: .\core\templates\forms.html:55 .\core\templates\homepage.html:27
-#: .\core\templates\navbar.html:15 .\core\templates\navbar.html:56
-#: .\core\templates\navbarprofile.html:13 .\core\templates\navprojects.html:14
-msgid "Criar Conta"
-msgstr ""
-
-#: .\core\templates\forms.html:61
-msgid "Nome de usuário"
-msgstr ""
-
-#: .\core\templates\forms.html:69
-msgid "E-mail"
-msgstr ""
-
-#: .\core\templates\forms.html:92 .\core\templates\reset_password.html:34
-msgid "Confirme sua Senha"
-msgstr ""
-
-#: .\core\templates\homepage.html:19
-msgid "Bem-Vindo"
-msgstr ""
-
-#: .\core\templates\homepage.html:20 .\core\templates\homepage.html:24
-#: .\core\templates\navbar.html:10 .\core\templates\navbar.html:51
-#: .\core\templates\navprojects.html:7 .\core\templates\profile.html:6
-msgid "Perfil"
-msgstr ""
-
 #: .\core\templates\homepage.html:22 .\core\templates\navbar.html:11
 #: .\core\templates\navbar.html:52 .\core\templates\navbarprofile.html:8
 #: .\core\templates\navprojects.html:8
@@ -198,169 +139,125 @@ msgid "Logout"
 msgstr "Sair"
 
 #: .\core\templates\homepage.html:33 .\core\templates\navbar.html:24
-#: .\core\templates\navbar.html:62 .\core\templates\navbar.html:95
-#, fuzzy
-#| msgid "Projects"
-msgid "Projetos"
+#: .\core\templates\navbar.html:62 .\core\templates\navbar.html:95 
+msgid "Projects"
 msgstr "Projetos"
 
 #: .\core\templates\homepage.html:40
 msgid "Imagem do Projeto"
-msgstr ""
+msgstr "Project Image"
 
 #: .\core\templates\homepage.html:45
 msgid "Linguagem de Programação ou Framework"
-msgstr ""
+msgstr "Programming Language or Framework"
 
 #: .\core\templates\homepage.html:50 .\core\templates\homepage.html:83
 msgid "Código"
-msgstr ""
+msgstr "Code"
 
 #: .\core\templates\homepage.html:59
 msgid "Código Privado"
-msgstr ""
+msgstr "Private Code"
 
-#: .\core\templates\homepage.html:71
-#, fuzzy
-#| msgid "evolve"
-msgid "Em Desenvolvimento!"
-msgstr "evoluir"
-
-#: .\core\templates\homepage.html:98 .\core\templates\navbar.html:20
-#: .\core\templates\navbar.html:99
-msgid "Sobre Mim"
-msgstr ""
 
 #: .\core\templates\homepage.html:101
 msgid "Bem-vindo me chamo"
-msgstr ""
+msgstr "Welcome"
 
-#: .\core\templates\homepage.html:102
-#, fuzzy
-#| msgid "evolve"
-msgid "desenvolvedor"
+msgid "evolve"
 msgstr "evoluir"
 
 #: .\core\templates\homepage.html:103
-#, fuzzy
-#| msgid "specialized in"
-msgid "especializado em"
+msgid "specialized in"
 msgstr "especializado em"
 
 #: .\core\templates\homepage.html:104
-msgid ""
-"Meu objetivo é conquistar minha primeira oportunidade na área e evoluir "
-"constantemente como programador."
-msgstr ""
+msgid "Meu objetivo é conquistar minha primeira oportunidade na área e evoluir constantemente como programador."
+msgstr "My goal is to get my first opportunity in the field and constantly evolve as a programmer."
 
 #: .\core\templates\homepage.html:105
 msgid "Tenho experiência com"
-msgstr ""
+msgstr "I have experience with"
 
 #: .\core\templates\homepage.html:108
 msgid "e aprendendo atualmente"
-msgstr ""
+msgstr "and currently learning"
 
 #: .\core\templates\homepage.html:109
 msgid "e estou sempre aprendendo novas tecnologias."
-msgstr ""
+msgstr "and I am always learning new technologies"
 
 #: .\core\templates\homepage.html:110
-msgid ""
-"Gosto de desafios, resolver problemas e criar aplicações eficientes e bem "
-"estruturadas."
-msgstr ""
+msgid "Gosto de desafios, resolver problemas e criar aplicações eficientes e bem estruturadas."
+msgstr "I enjoy challenges, solving problems, and creating efficient and well-structured applications."
 
 #: .\core\templates\homepage.html:111
 msgid "Além da programação, sou apaixonado por"
-msgstr ""
+msgstr "Besides programming, i am passionate about"
 
 #: .\core\templates\homepage.html:112
 msgid "musculação, nutrição, psicologia."
-msgstr ""
+msgstr "weight training, nutrition, psychology."
 
 #: .\core\templates\homepage.html:113
-msgid ""
-"Estou sempre buscando melhorar e construir projetos que fazem a diferença."
-msgstr ""
+msgid "Estou sempre buscando melhorar e construir projetos que fazem a diferença."
+msgstr "I am always looking to improve and build projects that make a difference."
 
 #: .\core\templates\homepage.html:119
 msgid "Habilidades Comportamentais"
-msgstr ""
+msgstr "Behavioral Skills"
 
 #: .\core\templates\homepage.html:122
 msgid "Possuo uma ótima"
-msgstr ""
+msgstr "I have great"
 
 #: .\core\templates\homepage.html:122
-#, fuzzy
-#| msgid "communication"
-msgid "comunicação"
+msgid "communication"
 msgstr "comunicação"
 
 #: .\core\templates\homepage.html:123
-msgid ""
-"e sigo aprendendo sobre comportamento humano tanto no ambiente profissional "
-"quanto pessoal,"
-msgstr ""
+msgid "e sigo aprendendo sobre comportamento humano tanto no ambiente profissional quanto pessoal,"
+msgstr "and I keep learning about human behavior both in professional and personal environments,"
 
 #: .\core\templates\homepage.html:124
-#, fuzzy
-#| msgid "empathy"
-msgid "empatia"
+msgid "empathy"
 msgstr "empatia"
 
 #: .\core\templates\homepage.html:125
-msgid ""
-"é o que me ajudou a saber lidar com opiniões e crenças diferentes, acredito "
-"que isso seja um diferencial,"
-msgstr ""
+msgid "é o que me ajudou a saber lidar com opiniões e crenças diferentes, acredito que isso seja um diferencial,"
+msgstr "is what helped me deal with different opinions and beliefs, I believe this is a differentiator,"
 
 #: .\core\templates\homepage.html:126
 msgid "sou uma pessoa"
-msgstr ""
+msgstr "I am a person"
 
 #: .\core\templates\homepage.html:126
-#, fuzzy
-#| msgid "resilient"
-msgid "resiliente"
+msgid "resilient"
 msgstr "resiliente"
 
 #: .\core\templates\homepage.html:127
 msgid "e"
-msgstr ""
+msgstr "and"
 
 #: .\core\templates\homepage.html:127
-#, fuzzy
-#| msgid "disciplined"
-msgid "disciplinada"
+msgid "disciplined"
 msgstr "disciplinada"
 
 #: .\core\templates\homepage.html:128
 msgid "que nunca foge de um desafio por mais díficil que possa ser."
-msgstr ""
+msgstr "who never backs down from a challenge, no matter how difficult it may be."
 
 #: .\core\templates\homepage.html:129
-msgid ""
-"Desejo ingressar nesta área para resolver desafios, construir sistemas novos "
-"e ajudar a equipe e a empresa em que estou empregado a"
-msgstr ""
-
-#: .\core\templates\homepage.html:130
-#, fuzzy
-#| msgid "evolve"
-msgid "evoluir"
-msgstr "evoluir"
+msgid "Desejo ingressar nesta área para resolver desafios, construir sistemas novos e ajudar a equipe e a empresa em que estou empregado a"
+msgstr "I wish to enter this field to solve challenges, build new systems, and help the team and company I work for to"
 
 #: .\core\templates\homepage.html:165
-#, fuzzy
-#| msgid "Notifications"
-msgid "Notificações"
+msgid "Notifications"
 msgstr "Notificações"
 
 #: .\core\templates\homepage.html:166
 msgid "Notas de Atualizações"
-msgstr ""
+msgstr "Patch Notes"
 
 #: .\core\templates\homepage.html:187
 msgid "Nenhuma atualização no momento"
@@ -368,12 +265,10 @@ msgstr "No updates at the moment"
 
 #: .\core\templates\homepage.html:189
 msgid "Fechar"
-msgstr ""
+msgstr "Close"
 
 #: .\core\templates\homepage.html:196
-#, fuzzy
-#| msgid "Log in to receive notifications"
-msgid "Faça Login para receber notificações"
+msgid "Log in to receive notifications"
 msgstr "Faça Login para receber notificações"
 
 #: .\core\templates\invalid_token.html:4
@@ -382,94 +277,77 @@ msgstr "Expired Link"
 
 #: .\core\templates\invalid_token.html:9
 msgid "O link de redefinição é inválido ou expirou."
-msgstr ""
+msgstr "The reset link is invalid or expired."
 
 #: .\core\templates\navbar.html:28 .\core\templates\navbar.html:66
 #: .\core\templates\navbar.html:103
 msgid "Habilidades"
-msgstr ""
+msgstr "Skills"
 
 #: .\core\templates\navbar.html:32 .\core\templates\navbar.html:70
 #: .\core\templates\navbar.html:107
-#, fuzzy
-#| msgid "Contact"
 msgid "Contato"
-msgstr "Contato"
+msgstr "Contact" 
 
 #: .\core\templates\navbar.html:91
 msgid "Desenvolvedor Full Stack"
-msgstr ""
+msgstr "Full Stack Developer"
 
 #: .\core\templates\profile.html:50
-msgid "Username"
-msgstr "Nome de usuário"
-
-#: .\core\templates\profile.html:61 .\core\templates\profile.html:63
-#: .\core\templates\profile.html:106 .\core\templates\profile.html:154
-msgid "Atualizar"
-msgstr ""
+msgid "Nome de usuário"
+msgstr "Username"
 
 #: .\core\templates\profile.html:61
-msgid "Alterar Senha"
-msgstr ""
+msgid "Change Password"
+msgstr "Alterar Senha"
 
 #: .\core\templates\profile.html:83
-#, fuzzy
-#| msgid "Your Feedbacks"
-msgid "Seus Feedbacks"
+msgid "Your Feedbacks"
 msgstr "Seus Feedbacks"
 
 #: .\core\templates\profile.html:90 .\core\templates\profile.html:139
-msgid "Data"
-msgstr ""
+msgid "Date"
+msgstr "Data"
 
 #: .\core\templates\profile.html:96
-#, fuzzy
-#| msgid "Project"
-msgid "Projeto"
+msgid "Project"
 msgstr "Projeto"
 
 #: .\core\templates\profile.html:108 .\core\templates\profile.html:155
-#, fuzzy
-#| msgid "Remove"
-msgid "Remover"
+msgid "Remove"
 msgstr "Remover"
 
 #: .\core\templates\profile.html:118 .\core\templates\profile.html:165
-msgid "Tem certeza que deseja remover esse feedback?"
-msgstr ""
+msgid "Are you sure you want to remove this feedback?"
+msgstr "Tem certeza que deseja remover esse feedback?"
 
 #: .\core\templates\profile.html:120 .\core\templates\profile.html:167
-msgid "Sim"
-msgstr ""
+msgid "Yes"
+msgstr "Sim"
 
 #: .\core\templates\profile.html:121 .\core\templates\profile.html:168
-#, fuzzy
-#| msgid "No"
-msgid "Não"
+msgid "No"
 msgstr "Não"
 
 #: .\core\templates\profile.html:129
-msgid "Você ainda não publicou nenhum feedback"
-msgstr ""
+msgid "You haven't posted any feedback yet"
+msgstr "Você ainda não publicou nenhum feedback"
 
 #: .\core\templates\profile.html:132
-#, fuzzy
 #| msgid "Your Comments"
-msgid "Seus Comentários"
-msgstr "Seus Comentários"
+msgstr "Seus Comentários""Você ainda não publicou nenhum feedback"
 
 #: .\core\templates\profile.html:176
 msgid "Você ainda não publicou nenhum comentário"
-msgstr ""
+msgstr "You haven't posted any comments yet."
 
 #: .\core\templates\project.html:18
 msgid "Vídeo de Apresentação"
-msgstr ""
+msgstr "You haven't posted any comments yet"
 
 #: .\core\templates\project.html:47
 msgid "Descrição do Projeto"
-msgstr ""
+msgstr "Project Description"
 
 #: .\core\templates\reset_email.html:6
 #, python-format
@@ -478,1286 +356,49 @@ msgid ""
 "          Olá %(username)s\n"
 "        "
 msgstr ""
+"\n"
+"          Hello %(username)s\n"
+"        "
 
 #: .\core\templates\reset_email.html:14
-msgid "Clique no botão abaixo para redefinir sua senha:"
-msgstr "Click on the button below to reset your password:"
+msgid "Click on the button below to reset your password:"
+msgstr "Clique no botão abaixo para redefinir sua senha:"
 
 #: .\core\templates\reset_email.html:33
-msgid "Clique aqui para alterar sua senha"
-msgstr "Click here to change your password"
+msgid "Click here to change your password"
+msgstr "Clique aqui para alterar sua senha"
 
 #: .\core\templates\reset_email.html:39
-msgid "Se você não solicitou isso, ignore este e-mail."
-msgstr "If you did not request this, please ignore this email."
+msgid "If you did not request this, please ignore this email."
+msgstr "Se você não solicitou isso, ignore este e-mail."
 
 #: .\core\templates\reset_password.html:13
-msgid "Redefina sua senha"
-msgstr ""
+msgstr "Reset your password"
+msgstr "Redefina sua senha"
 
 #: .\core\views.py:77
-#, fuzzy, python-format
-#| msgid "@%(username)s logged in successfully, welcome to the site!"
+msgid "@%(username)s logged in successfully, welcome to the site!"
 msgid "@%(username)s logado com sucesso, bem vindo ao site!"
-msgstr "@%(username)s logado com sucesso, bem vindo ao site!"
 
 #: .\core\views.py:94
-#, fuzzy, python-format
-#| msgid "@%(username)s logged in successfully, welcome to the site!"
+msgid @%(username)s successfully registered, welcome to the site!
 msgid "@%(username)s cadastrado com sucesso, bem vindo ao site!"
-msgstr "@%(username)s logado com sucesso, bem vindo ao site!"
 
 #: .\core\views.py:140
-#, python-format
 msgid "Link para redefinição de senha enviado para %(email)s"
-msgstr ""
+msgstr "Password reset link sent to %(email)s"
 
 #: .\core\views.py:196
-#, fuzzy, python-format
-#| msgid "Thank for your feedback @%(username)s"
-msgid "Obrigado pelo seu feedback@%(username)s"
+msgid "Thank for your feedback @%(username)s"
 msgstr "Obrigado pelo seu feedback @%(username)s"
 
 #: .\core\views.py:279
-#, python-format
-msgid ""
-"Obrigado @%(username)s pela ajuda, o bug foi enviado para o Gabriel e será "
-"corrigido em breve!"
-msgstr ""
-
-#: .\core\views.py:338
-#, python-format
-msgid "Obrigado pelo comentário @%(username)s!"
-msgstr "Thanks @%(username)s for your comment!"
+msgid "Thanks @%(username)s for your help, the bug has been sent to Gabriel and will be fixed soon!"
+msgstr "Obrigado @%(username)s pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!"
 
 #: .\core\views.py:417
-#, python-format
-msgid "%(username)s você foi deslogado com sucesso"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\contrib\messages\apps.py:16
-msgid "Messages"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\contrib\sitemaps\apps.py:8
-msgid "Site Maps"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\contrib\staticfiles\apps.py:9
-msgid "Static Files"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\contrib\syndication\apps.py:7
-msgid "Syndication"
-msgstr ""
-
-#. Translators: String used to replace omitted page numbers in elided page
-#. range generated by paginators, e.g. [1, 2, '…', 5, 6, 7, '…', 9, 10].
-#: .\gattini0928\Lib\site-packages\django\core\paginator.py:30
-msgid "…"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\paginator.py:32
-msgid "That page number is not an integer"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\paginator.py:33
-msgid "That page number is less than 1"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\paginator.py:34
-msgid "That page contains no results"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:22
-msgid "Enter a valid value."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:70
-msgid "Enter a valid domain name."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:155
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:768
-msgid "Enter a valid URL."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:216
-msgid "Enter a valid integer."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:227
-msgid "Enter a valid email address."
-msgstr ""
-
-#. Translators: "letters" means latin letters: a-z and A-Z.
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:310
-msgid ""
-"Enter a valid “slug” consisting of letters, numbers, underscores or hyphens."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:318
-msgid ""
-"Enter a valid “slug” consisting of Unicode letters, numbers, underscores, or "
-"hyphens."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:330
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:339
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:353
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2215
-#, python-format
-msgid "Enter a valid %(protocol)s address."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:332
-msgid "IPv4"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:341
-#: .\gattini0928\Lib\site-packages\django\utils\ipv6.py:43
-msgid "IPv6"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:355
-msgid "IPv4 or IPv6"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:396
-msgid "Enter only digits separated by commas."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:402
-#, python-format
-msgid "Ensure this value is %(limit_value)s (it is %(show_value)s)."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:437
-#, python-format
-msgid "Ensure this value is less than or equal to %(limit_value)s."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:446
-#, python-format
-msgid "Ensure this value is greater than or equal to %(limit_value)s."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:455
-#, python-format
-msgid "Ensure this value is a multiple of step size %(limit_value)s."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:462
-#, python-format
-msgid ""
-"Ensure this value is a multiple of step size %(limit_value)s, starting from "
-"%(offset)s, e.g. %(offset)s, %(valid_value1)s, %(valid_value2)s, and so on."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:494
-#, python-format
-msgid ""
-"Ensure this value has at least %(limit_value)d character (it has "
-"%(show_value)d)."
-msgid_plural ""
-"Ensure this value has at least %(limit_value)d characters (it has "
-"%(show_value)d)."
-msgstr[0] ""
-msgstr[1] ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:512
-#, python-format
-msgid ""
-"Ensure this value has at most %(limit_value)d character (it has "
-"%(show_value)d)."
-msgid_plural ""
-"Ensure this value has at most %(limit_value)d characters (it has "
-"%(show_value)d)."
-msgstr[0] ""
-msgstr[1] ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:535
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:359
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:398
-msgid "Enter a number."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:537
-#, python-format
-msgid "Ensure that there are no more than %(max)s digit in total."
-msgid_plural "Ensure that there are no more than %(max)s digits in total."
-msgstr[0] ""
-msgstr[1] ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:542
-#, python-format
-msgid "Ensure that there are no more than %(max)s decimal place."
-msgid_plural "Ensure that there are no more than %(max)s decimal places."
-msgstr[0] ""
-msgstr[1] ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:547
-#, python-format
-msgid ""
-"Ensure that there are no more than %(max)s digit before the decimal point."
-msgid_plural ""
-"Ensure that there are no more than %(max)s digits before the decimal point."
-msgstr[0] ""
-msgstr[1] ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:618
-#, python-format
-msgid ""
-"File extension “%(extension)s” is not allowed. Allowed extensions are: "
-"%(allowed_extensions)s."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\core\validators.py:680
-msgid "Null characters are not allowed."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\base.py:1572
-#: .\gattini0928\Lib\site-packages\django\forms\models.py:908
-msgid "and"
-msgstr "e"
-
-#: .\gattini0928\Lib\site-packages\django\db\models\base.py:1574
-#, python-format
-msgid "%(model_name)s with this %(field_labels)s already exists."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\constraints.py:22
-#, python-format
-msgid "Constraint “%(name)s” is violated."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:134
-#, python-format
-msgid "Value %(value)r is not a valid choice."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:135
-msgid "This field cannot be null."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:136
-msgid "This field cannot be blank."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:137
-#, python-format
-msgid "%(model_name)s with this %(field_label)s already exists."
-msgstr ""
-
-#. Translators: The 'lookup_type' is one of 'date', 'year' or
-#. 'month'. Eg: "Title must be unique for pub_date year"
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:141
-#, python-format
-msgid ""
-"%(field_label)s must be unique for %(date_field_label)s %(lookup_type)s."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:180
-#, python-format
-msgid "Field of type: %(field_type)s"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1156
-#, python-format
-msgid "“%(value)s” value must be either True or False."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1157
-#, python-format
-msgid "“%(value)s” value must be either True, False, or None."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1159
-msgid "Boolean (Either True or False)"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1209
-#, python-format
-msgid "String (up to %(max_length)s)"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1211
-msgid "String (unlimited)"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1320
-msgid "Comma-separated integers"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1421
-#, python-format
-msgid ""
-"“%(value)s” value has an invalid date format. It must be in YYYY-MM-DD "
-"format."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1425
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1560
-#, python-format
-msgid ""
-"“%(value)s” value has the correct format (YYYY-MM-DD) but it is an invalid "
-"date."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1429
-msgid "Date (without time)"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1556
-#, python-format
-msgid ""
-"“%(value)s” value has an invalid format. It must be in YYYY-MM-DD "
-"HH:MM[:ss[.uuuuuu]][TZ] format."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1564
-#, python-format
-msgid ""
-"“%(value)s” value has the correct format (YYYY-MM-DD HH:MM[:ss[.uuuuuu]]"
-"[TZ]) but it is an invalid date/time."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1569
-msgid "Date (with time)"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1696
-#, python-format
-msgid "“%(value)s” value must be a decimal number."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1698
-msgid "Decimal number"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1859
-#, python-format
-msgid ""
-"“%(value)s” value has an invalid format. It must be in [DD] "
-"[[HH:]MM:]ss[.uuuuuu] format."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1863
-msgid "Duration"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1915
-msgid "Email address"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:1940
-msgid "File path"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2018
-#, python-format
-msgid "“%(value)s” value must be a float."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2020
-msgid "Floating point number"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2060
-#, python-format
-msgid "“%(value)s” value must be an integer."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2062
-msgid "Integer"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2158
-msgid "Big (8 byte) integer"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2175
-msgid "Small integer"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2183
-msgid "IPv4 address"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2214
-msgid "IP address"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2305
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2306
-#, python-format
-msgid "“%(value)s” value must be either None, True or False."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2308
-msgid "Boolean (Either True, False or None)"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2359
-msgid "Positive big integer"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2374
-msgid "Positive integer"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2389
-msgid "Positive small integer"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2405
-#, python-format
-msgid "Slug (up to %(max_length)s)"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2441
-msgid "Text"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2521
-#, python-format
-msgid ""
-"“%(value)s” value has an invalid format. It must be in HH:MM[:ss[.uuuuuu]] "
-"format."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2525
-#, python-format
-msgid ""
-"“%(value)s” value has the correct format (HH:MM[:ss[.uuuuuu]]) but it is an "
-"invalid time."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2529
-msgid "Time"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2637
-msgid "URL"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2661
-msgid "Raw binary data"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2726
-#, python-format
-msgid "“%(value)s” is not a valid UUID."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\__init__.py:2728
-msgid "Universally unique identifier"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\files.py:244
-msgid "File"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\files.py:420
-msgid "Image"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\json.py:24
-msgid "A JSON object"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\json.py:26
-msgid "Value must be valid JSON."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\related.py:932
-#, python-format
-msgid "%(model)s instance with %(field)s %(value)r does not exist."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\related.py:934
-msgid "Foreign Key (type determined by related field)"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\related.py:1228
-msgid "One-to-one relationship"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\related.py:1285
-#, python-format
-msgid "%(from)s-%(to)s relationship"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\related.py:1287
-#, python-format
-msgid "%(from)s-%(to)s relationships"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\db\models\fields\related.py:1335
-msgid "Many-to-many relationship"
-msgstr ""
-
-#. Translators: If found as last label character, these punctuation
-#. characters will prevent the default label_suffix to be appended to the label
-#: .\gattini0928\Lib\site-packages\django\forms\boundfield.py:185
-msgid ":?.!"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:95
-msgid "This field is required."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:308
-msgid "Enter a whole number."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:479
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:1260
-msgid "Enter a valid date."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:502
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:1261
-msgid "Enter a valid time."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:529
-msgid "Enter a valid date/time."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:563
-msgid "Enter a valid duration."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:564
-#, python-brace-format
-msgid "The number of days must be between {min_days} and {max_days}."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:633
-msgid "No file was submitted. Check the encoding type on the form."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:634
-msgid "No file was submitted."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:635
-msgid "The submitted file is empty."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:637
-#, python-format
-msgid "Ensure this filename has at most %(max)d character (it has %(length)d)."
-msgid_plural ""
-"Ensure this filename has at most %(max)d characters (it has %(length)d)."
-msgstr[0] ""
-msgstr[1] ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:642
-msgid "Please either submit a file or check the clear checkbox, not both."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:710
-msgid ""
-"Upload a valid image. The file you uploaded was either not an image or a "
-"corrupted image."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:882
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:968
-#: .\gattini0928\Lib\site-packages\django\forms\models.py:1592
-#, python-format
-msgid "Select a valid choice. %(value)s is not one of the available choices."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:970
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:1089
-#: .\gattini0928\Lib\site-packages\django\forms\models.py:1590
-msgid "Enter a list of values."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:1090
-msgid "Enter a complete value."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:1332
-msgid "Enter a valid UUID."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\fields.py:1362
-msgid "Enter a valid JSON."
-msgstr ""
-
-#. Translators: This is the default suffix added to form field labels
-#: .\gattini0928\Lib\site-packages\django\forms\forms.py:94
-msgid ":"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\forms.py:230
-#, python-format
-msgid "(Hidden field %(name)s) %(error)s"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\formsets.py:61
-#, python-format
-msgid ""
-"ManagementForm data is missing or has been tampered with. Missing fields: "
-"%(field_names)s. You may need to file a bug report if the issue persists."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\formsets.py:65
-#, python-format
-msgid "Please submit at most %(num)d form."
-msgid_plural "Please submit at most %(num)d forms."
-msgstr[0] ""
-msgstr[1] ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\formsets.py:70
-#, python-format
-msgid "Please submit at least %(num)d form."
-msgid_plural "Please submit at least %(num)d forms."
-msgstr[0] ""
-msgstr[1] ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\formsets.py:484
-#: .\gattini0928\Lib\site-packages\django\forms\formsets.py:491
-msgid "Order"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\formsets.py:499
-msgid "Delete"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\models.py:901
-#, python-format
-msgid "Please correct the duplicate data for %(field)s."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\models.py:906
-#, python-format
-msgid "Please correct the duplicate data for %(field)s, which must be unique."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\models.py:913
-#, python-format
-msgid ""
-"Please correct the duplicate data for %(field_name)s which must be unique "
-"for the %(lookup)s in %(date_field)s."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\models.py:922
-msgid "Please correct the duplicate values below."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\models.py:1359
-msgid "The inline value did not match the parent instance."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\models.py:1450
-msgid "Select a valid choice. That choice is not one of the available choices."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\models.py:1594
-#, python-format
-msgid "“%(pk)s” is not a valid value."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\utils.py:227
-#, python-format
-msgid ""
-"%(datetime)s couldn’t be interpreted in time zone %(current_timezone)s; it "
-"may be ambiguous or it may not exist."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\widgets.py:461
-msgid "Clear"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\widgets.py:462
-msgid "Currently"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\widgets.py:463
-msgid "Change"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\widgets.py:800
-msgid "Unknown"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\forms\widgets.py:801
-msgid "Yes"
-msgstr "Sim"
-
-#: .\gattini0928\Lib\site-packages\django\forms\widgets.py:802
-msgid "No"
-msgstr "Não"
-
-#. Translators: Please do not add spaces around commas.
-#: .\gattini0928\Lib\site-packages\django\template\defaultfilters.py:873
-msgid "yes,no,maybe"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\template\defaultfilters.py:903
-#: .\gattini0928\Lib\site-packages\django\template\defaultfilters.py:920
-#, python-format
-msgid "%(size)d byte"
-msgid_plural "%(size)d bytes"
-msgstr[0] ""
-msgstr[1] ""
-
-#: .\gattini0928\Lib\site-packages\django\template\defaultfilters.py:922
-#, python-format
-msgid "%s KB"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\template\defaultfilters.py:924
-#, python-format
-msgid "%s MB"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\template\defaultfilters.py:926
-#, python-format
-msgid "%s GB"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\template\defaultfilters.py:928
-#, python-format
-msgid "%s TB"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\template\defaultfilters.py:930
-#, python-format
-msgid "%s PB"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dateformat.py:74
-msgid "p.m."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dateformat.py:75
-msgid "a.m."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dateformat.py:80
-msgid "PM"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dateformat.py:81
-msgid "AM"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dateformat.py:153
-msgid "midnight"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dateformat.py:155
-msgid "noon"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:7
-msgid "Monday"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:8
-msgid "Tuesday"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:9
-msgid "Wednesday"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:10
-msgid "Thursday"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:11
-msgid "Friday"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:12
-msgid "Saturday"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:13
-msgid "Sunday"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:16
-msgid "Mon"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:17
-msgid "Tue"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:18
-msgid "Wed"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:19
-msgid "Thu"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:20
-msgid "Fri"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:21
-msgid "Sat"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:22
-msgid "Sun"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:25
-msgid "January"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:26
-msgid "February"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:27
-msgid "March"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:28
-msgid "April"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:29
-msgid "May"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:30
-msgid "June"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:31
-msgid "July"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:32
-msgid "August"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:33
-msgid "September"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:34
-msgid "October"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:35
-msgid "November"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:36
-msgid "December"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:39
-msgid "jan"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:40
-msgid "feb"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:41
-msgid "mar"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:42
-msgid "apr"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:43
-msgid "may"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:44
-msgid "jun"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:45
-msgid "jul"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:46
-msgid "aug"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:47
-msgid "sep"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:48
-msgid "oct"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:49
-msgid "nov"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:50
-msgid "dec"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:53
-msgctxt "abbrev. month"
-msgid "Jan."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:54
-msgctxt "abbrev. month"
-msgid "Feb."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:55
-msgctxt "abbrev. month"
-msgid "March"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:56
-msgctxt "abbrev. month"
-msgid "April"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:57
-msgctxt "abbrev. month"
-msgid "May"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:58
-msgctxt "abbrev. month"
-msgid "June"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:59
-msgctxt "abbrev. month"
-msgid "July"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:60
-msgctxt "abbrev. month"
-msgid "Aug."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:61
-msgctxt "abbrev. month"
-msgid "Sept."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:62
-msgctxt "abbrev. month"
-msgid "Oct."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:63
-msgctxt "abbrev. month"
-msgid "Nov."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:64
-msgctxt "abbrev. month"
-msgid "Dec."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:67
-msgctxt "alt. month"
-msgid "January"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:68
-msgctxt "alt. month"
-msgid "February"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:69
-msgctxt "alt. month"
-msgid "March"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:70
-msgctxt "alt. month"
-msgid "April"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:71
-msgctxt "alt. month"
-msgid "May"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:72
-msgctxt "alt. month"
-msgid "June"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:73
-msgctxt "alt. month"
-msgid "July"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:74
-msgctxt "alt. month"
-msgid "August"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:75
-msgctxt "alt. month"
-msgid "September"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:76
-msgctxt "alt. month"
-msgid "October"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:77
-msgctxt "alt. month"
-msgid "November"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\dates.py:78
-msgctxt "alt. month"
-msgid "December"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\ipv6.py:20
-msgid "This is not a valid IPv6 address."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\text.py:75
-#, python-format
-msgctxt "String to return when truncating text"
-msgid "%(truncated_text)s…"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\text.py:286
-msgid "or"
-msgstr ""
-
-#. Translators: This string is used as a separator between list elements
-#: .\gattini0928\Lib\site-packages\django\utils\text.py:305
-#: .\gattini0928\Lib\site-packages\django\utils\timesince.py:135
-msgid ", "
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\timesince.py:8
-#, python-format
-msgid "%(num)d year"
-msgid_plural "%(num)d years"
-msgstr[0] ""
-msgstr[1] ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\timesince.py:9
-#, python-format
-msgid "%(num)d month"
-msgid_plural "%(num)d months"
-msgstr[0] ""
-msgstr[1] ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\timesince.py:10
-#, python-format
-msgid "%(num)d week"
-msgid_plural "%(num)d weeks"
-msgstr[0] ""
-msgstr[1] ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\timesince.py:11
-#, python-format
-msgid "%(num)d day"
-msgid_plural "%(num)d days"
-msgstr[0] ""
-msgstr[1] ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\timesince.py:12
-#, python-format
-msgid "%(num)d hour"
-msgid_plural "%(num)d hours"
-msgstr[0] ""
-msgstr[1] ""
-
-#: .\gattini0928\Lib\site-packages\django\utils\timesince.py:13
-#, python-format
-msgid "%(num)d minute"
-msgid_plural "%(num)d minutes"
-msgstr[0] ""
-msgstr[1] ""
-
-#: .\gattini0928\Lib\site-packages\django\views\csrf.py:29
-msgid "Forbidden"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\csrf.py:30
-msgid "CSRF verification failed. Request aborted."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\csrf.py:34
-msgid ""
-"You are seeing this message because this HTTPS site requires a “Referer "
-"header” to be sent by your web browser, but none was sent. This header is "
-"required for security reasons, to ensure that your browser is not being "
-"hijacked by third parties."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\csrf.py:40
-msgid ""
-"If you have configured your browser to disable “Referer” headers, please re-"
-"enable them, at least for this site, or for HTTPS connections, or for “same-"
-"origin” requests."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\csrf.py:45
-msgid ""
-"If you are using the <meta name=\"referrer\" content=\"no-referrer\"> tag or "
-"including the “Referrer-Policy: no-referrer” header, please remove them. The "
-"CSRF protection requires the “Referer” header to do strict referer checking. "
-"If you’re concerned about privacy, use alternatives like <a "
-"rel=\"noreferrer\" …> for links to third-party sites."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\csrf.py:54
-msgid ""
-"You are seeing this message because this site requires a CSRF cookie when "
-"submitting forms. This cookie is required for security reasons, to ensure "
-"that your browser is not being hijacked by third parties."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\csrf.py:60
-msgid ""
-"If you have configured your browser to disable cookies, please re-enable "
-"them, at least for this site, or for “same-origin” requests."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\csrf.py:66
-msgid "More information is available with DEBUG=True."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\generic\dates.py:44
-msgid "No year specified"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\generic\dates.py:64
-#: .\gattini0928\Lib\site-packages\django\views\generic\dates.py:115
-#: .\gattini0928\Lib\site-packages\django\views\generic\dates.py:214
-msgid "Date out of range"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\generic\dates.py:94
-msgid "No month specified"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\generic\dates.py:147
-msgid "No day specified"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\generic\dates.py:194
-msgid "No week specified"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\generic\dates.py:349
-#: .\gattini0928\Lib\site-packages\django\views\generic\dates.py:380
-#, python-format
-msgid "No %(verbose_name_plural)s available"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\generic\dates.py:652
-#, python-format
-msgid ""
-"Future %(verbose_name_plural)s not available because "
-"%(class_name)s.allow_future is False."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\generic\dates.py:692
-#, python-format
-msgid "Invalid date string “%(datestr)s” given format “%(format)s”"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\generic\detail.py:56
-#, python-format
-msgid "No %(verbose_name)s found matching the query"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\generic\list.py:70
-msgid "Page is not “last”, nor can it be converted to an int."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\generic\list.py:77
-#, python-format
-msgid "Invalid page (%(page_number)s): %(message)s"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\generic\list.py:169
-#, python-format
-msgid "Empty list and “%(class_name)s.allow_empty” is False."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\static.py:49
-msgid "Directory indexes are not allowed here."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\static.py:51
-#, python-format
-msgid "“%(path)s” does not exist"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\static.py:68
-#: .\gattini0928\Lib\site-packages\django\views\templates\directory_index.html:8
-#: .\gattini0928\Lib\site-packages\django\views\templates\directory_index.html:11
-#, python-format
-msgid "Index of %(directory)s"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\templates\default_urlconf.html:7
-#: .\gattini0928\Lib\site-packages\django\views\templates\default_urlconf.html:204
-msgid "The install worked successfully! Congratulations!"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\templates\default_urlconf.html:206
-#, python-format
-msgid ""
-"View <a href=\"https://docs.djangoproject.com/en/%(version)s/releases/\" "
-"target=\"_blank\" rel=\"noopener\">release notes</a> for Django %(version)s"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\templates\default_urlconf.html:208
-#, python-format
-msgid ""
-"You are seeing this page because <a href=\"https://docs.djangoproject.com/en/"
-"%(version)s/ref/settings/#debug\" target=\"_blank\" "
-"rel=\"noopener\">DEBUG=True</a> is in your settings file and you have not "
-"configured any URLs."
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\templates\default_urlconf.html:217
-msgid "Django Documentation"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\templates\default_urlconf.html:218
-msgid "Topics, references, &amp; how-to’s"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\templates\default_urlconf.html:226
-msgid "Tutorial: A Polling App"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\templates\default_urlconf.html:227
-msgid "Get started with Django"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\templates\default_urlconf.html:235
-msgid "Django Community"
-msgstr ""
-
-#: .\gattini0928\Lib\site-packages\django\views\templates\default_urlconf.html:236
-msgid "Connect, get help, or contribute"
-msgstr ""
+msgid "%(username)s you have been successfully logged out"
+msgstr "%(username)s você foi deslogado com sucesso"
 
 #: .\portfolio\settings.py:134
 msgid "English"
@@ -1853,26 +494,17 @@ msgstr ""
 #~ "e sigo aprendendo sobre comportamento humano tanto no ambiente "
 #~ "profissional quanto pessoal,"
 
-#~ msgid ""
-#~ "is what helped me deal with different opinions and beliefs, I believe "
-#~ "this is a differentiator,"
-#~ msgstr ""
-#~ "é o que me ajudou a saber lidar com opiniões e crenças diferentes, "
-#~ "acredito que isso seja um diferencial,"
+#~ msgid "is what helped me deal with different opinions and beliefs, I believe this is a differentiator,"
+#~ msgstr "é o que me ajudou a saber lidar com opiniões e crenças diferentes, acredito que isso seja um diferencial,"
 
 #~ msgid "I am a person"
 #~ msgstr "sou uma pessoa"
 
-#~ msgid ""
-#~ "who never backs down from a challenge, no matter how difficult it may be."
+#~ msgid "who never backs down from a challenge, no matter how difficult it may be."
 #~ msgstr "que nunca foge de um desafio por mais díficil que possa ser."
 
-#~ msgid ""
-#~ "I wish to enter this field to solve challenges, build new systems, and "
-#~ "help the team and company I work for to"
-#~ msgstr ""
-#~ "Desejo ingressar nesta área para resolver desafios, construir sistemas "
-#~ "novos e ajudar a equipe e a empresa em que estou empregado a"
+#~ msgid "I wish to enter this field to solve challenges, build new systems, and help the team and company I work for to"
+#~ msgstr "Desejo ingressar nesta área para resolver desafios, construir sistemas novos e ajudar a equipe e a empresa em que estou empregado a"
 
 #~ msgid "Resume"
 #~ msgstr "Currículo"
@@ -1973,11 +605,8 @@ msgstr ""
 #~ msgid "The provided email is not valid."
 #~ msgstr "O e-mail fornecido não é válido."
 
-#~ msgid ""
-#~ "Please enter an email with an allowed domain (e.g., gmail.com, "
-#~ "outlook.com)."
-#~ msgstr ""
-#~ "Digite um e-mail com domínio permitido (ex: gmail.com, outlook.com)."
+#~ msgid "Please enter an email with an allowed domain (e.g., gmail.com, outlook.com)."
+#~ msgstr "Digite um e-mail com domínio permitido (ex: gmail.com, outlook.com)."
 
 #~ msgid "This email is already in use."
 #~ msgstr "Este e-mail já está em uso."
@@ -2111,3 +740,5 @@ msgstr ""
 
 #~ msgid "Olá {{ username }}"
 #~ msgstr "Hello {{ username }}"
+
+

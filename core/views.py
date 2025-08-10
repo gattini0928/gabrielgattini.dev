@@ -193,13 +193,13 @@ def project(request, project_id):
             request.session["anon_feedback_ids"] = feedback_ids
 
             if request.user.is_authenticated:
-                messages.success(request, _("Obrigado pelo seu feedback" '@%(username)s') % {"username":request.user.username})
+                messages.success(request, _("Obrigado pelo seu feedback " '@%(username)s') % {"username":request.user.username})
             else:
                 messages.success(request, "Obrigado pelo seu feedback!")
             send_mail(
                 subject=f"⭐ {request.user.username if request.user.is_authenticated else 'Anônimo'}",
                 message = (
-                    f"Novo feedback para o projeto: {project.name}\n"
+                    f"Novo feedback para o projeto: {project.name_translated}\n"
                     f"Usuário: {request.user.username if request.user.is_authenticated else 'Anônimo'}\n"
                     f"Nota: {feedback.rating}/5\n"
                     f"Conteúdo:\n{feedback.content or '[Sem comentário]'}"
