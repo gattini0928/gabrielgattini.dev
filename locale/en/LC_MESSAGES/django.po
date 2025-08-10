@@ -189,8 +189,8 @@ msgstr "Profile"
 #: .\core\templates\homepage.html:22 .\core\templates\navbar.html:11
 #: .\core\templates\navbar.html:52 .\core\templates\navbarprofile.html:8
 #: .\core\templates\navprojects.html:8
-msgid "Logout"
-msgstr ""
+msgid "Sair"
+msgstr "Logout"
 
 #: .\core\templates\homepage.html:33 .\core\templates\navbar.html:24
 #: .\core\templates\navbar.html:62 .\core\templates\navbar.html:95
@@ -529,9 +529,7 @@ msgstr ""
 #~ msgstr "The provided email is not valid."
 
 #~ msgid "Digite um e-mail com domínio permitido (ex: gmail.com, outlook.com)."
-#~ msgstr ""
-#~ "Please enter an email with an allowed domain (e.g., gmail.com, "
-#~ "outlook.com)."
+#~ msgstr "Please enter an email with an allowed domain (e.g., gmail.com, outlook.com).
 
 #~ msgid "Este e-mail já está em uso."
 #~ msgstr "This email is already in use."
@@ -584,23 +582,24 @@ msgstr ""
 #~ msgid "Comentário removido com sucesso"
 #~ msgstr "Comment successfully removed"
 
-#~ msgid "No updates at the moment"
-#~ msgstr "Nenhuma atualização no momento"
+#~ msgid "Nenhuma atualização no momento"
+#~ msgstr "No updates at the moment"
 
-#~ msgid "Expired Link"
-#~ msgstr "Link Expirado"
 
-#~ msgid "Send Recovery Link"
-#~ msgstr "Enviar Link de Recuperação"
+#~ msgid "Link Expirado"
+#~ msgstr "Expired Link"
 
-#~ msgid "Click on the button below to reset your password:"
-#~ msgstr "Clique no botão abaixo para redefinir sua senha:"
+#~ msgid "Enviar Link de Recuperação"
+#~ msgstr "Send Recovery Link"
+
+#~ msgid "Clique no botão abaixo para redefinir sua senha:"
+#~ msgstr "Click on the button below to reset your password:"
 
 #~ msgid "Click here to change your password"
 #~ msgstr "Clique aqui para alterar sua senha"
 
-#~ msgid "If you did not request this, please ignore this email."
-#~ msgstr "Se você não solicitou isso, ignore este e-mail."
+#~ msgid "Se você não solicitou isso, ignore este e-mail."
+#~ msgstr "If you did not request this, please ignore this email."
 
-#~ msgid "Hello {{ username }}"
-#~ msgstr "Olá {{ username }}"
+#~ msgid "Olá {{ username }}"
+#~ msgstr "Hello {{ username }}"
