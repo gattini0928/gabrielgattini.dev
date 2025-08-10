@@ -33,19 +33,25 @@ class Project(models.Model):
     status = models.BooleanField(default=False)
 
     def get_name(self, lang):
-        return self.name_pt if lang == "pt" else self.name_en
+        if lang.startswith('pt'):
+            return self.name_pt
+        return  self.name_en
 
     def get_description(self, lang):
-        return self.description_pt if lang == "pt" else self.description_en
+        if lang.startswith("pt"):
+            return self.description_pt
+        return self.description_en
 
     @property
     def name_translated(self):
         lang = translation.get_language()
+        print("LANG ATIVO:", lang)
         return self.get_name(lang)
 
     @property
     def description_translated(self):
         lang = translation.get_language()
+        print("LANG ATIVO:", lang)
         return self.get_description(lang) 
 
     def __str__(self):

@@ -4,7 +4,7 @@ from django.contrib.auth import login as auth_login
 from django.contrib.auth import authenticate
 from django.contrib.auth import logout as django_logout
 from django.shortcuts import get_object_or_404
-from django.utils.translation import activate
+from django.utils.translation import activate, get_language
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
 from django.utils.translation import gettext as _
@@ -170,8 +170,11 @@ def password_reseted(request):
 
 #Implementar Cache
 def project(request, project_id):
+    print(request.LANGUAGE_CODE)
     activate(request.LANGUAGE_CODE)
+    print("get_language() após activate:", get_language())
     project = get_object_or_404(Project, pk=project_id)
+    print("project.description_translated:", project.description_translated)
     
     if request.method == "POST":
         print("POST RECEBIDO")
@@ -219,6 +222,7 @@ def project(request, project_id):
         'bug_form': BugForm(),
         'comment_form': CommentForm(),
         'feedback_form': form,
+        'LANGUAGE_CODE': request.LANGUAGE_CODE
     })
 
 def bug(request):

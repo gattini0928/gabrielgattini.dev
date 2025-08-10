@@ -186,12 +186,6 @@ msgstr "Welcome"
 msgid "Perfil"
 msgstr "Profile"
 
-#: .\core\templates\homepage.html:22 .\core\templates\navbar.html:11
-#: .\core\templates\navbar.html:52 .\core\templates\navbarprofile.html:8
-#: .\core\templates\navprojects.html:8
-msgid "Sair"
-msgstr "Logout"
-
 #: .\core\templates\homepage.html:33 .\core\templates\navbar.html:24
 #: .\core\templates\navbar.html:62 .\core\templates\navbar.html:95
 msgid "Projetos"
@@ -340,10 +334,6 @@ msgstr "Close"
 msgid "Faça Login para receber notificações"
 msgstr "Log in to receive notifications"
 
-#: .\core\templates\invalid_token.html:4
-msgid "Link Expirado"
-msgstr "Expired Link"
-
 #: .\core\templates\invalid_token.html:9
 msgid "O link de redefinição é inválido ou expirou."
 msgstr "Password change link is invalid or expired"
@@ -442,10 +432,6 @@ msgstr "Click the button below to reset your password:"
 msgid "Clique aqui para alterar sua senha"
 msgstr "Click here to change your password" 
 
-#: .\core\templates\reset_email.html:39
-msgid "Se você não solicitou isso, ignore este e-mail."
-msgstr "If you did not request this, please ignore this email."
-
 #: .\core\templates\reset_password.html:13
 msgid "Redefina sua senha"
 msgstr "Confirm your password"
@@ -529,7 +515,7 @@ msgstr ""
 #~ msgstr "The provided email is not valid."
 
 #~ msgid "Digite um e-mail com domínio permitido (ex: gmail.com, outlook.com)."
-#~ msgstr "Please enter an email with an allowed domain (e.g., gmail.com, outlook.com).
+#~ msgstr "Please enter an email with an allowed domain (e.g., gmail.com, outlook.com)."
 
 #~ msgid "Este e-mail já está em uso."
 #~ msgstr "This email is already in use."
@@ -582,18 +568,8 @@ msgstr ""
 #~ msgid "Comentário removido com sucesso"
 #~ msgstr "Comment successfully removed"
 
-#~ msgid "Nenhuma atualização no momento"
-#~ msgstr "No updates at the moment"
-
-
 #~ msgid "Link Expirado"
 #~ msgstr "Expired Link"
-
-#~ msgid "Enviar Link de Recuperação"
-#~ msgstr "Send Recovery Link"
-
-#~ msgid "Clique no botão abaixo para redefinir sua senha:"
-#~ msgstr "Click on the button below to reset your password:"
 
 #~ msgid "Click here to change your password"
 #~ msgstr "Clique aqui para alterar sua senha"

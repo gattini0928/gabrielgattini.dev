@@ -48,7 +48,11 @@
             <i class="fa-solid fa-laptop-code"></i>
         </div>
         <span class="description">{{project.description_translated}}</span>
-        <span class="finished-date"><i class="fa-solid fa-calendar-days"></i> {{project.created_at|date:"d/m/Y"}}</span>
+        {% if LANGUAGE_CODE == "pt-br" %}
+            <span class="finished-date"><i class="fa-solid fa-calendar-days"></i> {{project.created_at|date:"d/m/Y"}}</span>
+        {% else %}
+            <span class="finished-date"><i class="fa-solid fa-calendar-days"></i> {{project.created_at|date:"m/d/Y"}}</span>
+        {% endif %}
     </div>
     {% include 'feedback.html' %}
   </div>

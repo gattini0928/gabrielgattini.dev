@@ -1,0 +1,7 @@
+from django.test import TestCase, RequestFactory
+from django.contrib.auth import get_user_model
+from allauth.socialaccount.models import SocialAccount, SocialLogin
+from allauth.account.models import EmailAddress
+from ..adapters import SocialAccountAdapter
+
+User = get_user_model()

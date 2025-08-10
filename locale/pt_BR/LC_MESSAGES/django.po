@@ -7,17 +7,10 @@ msgid ""
 msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2025-08-08 16:08-0300\n"
-"Language: en\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
-
-msgid ""
-msgstr ""
-"Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-08-08 16:08-0300\n"
 "Language: pt_BR\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
 
 msgid "Username cannot contain spaces"
 msgstr "O nome de usuário não pode conter espaços"
@@ -128,9 +121,6 @@ msgstr "Esqueci minha senha"
 msgid "Sign Up"
 msgstr "Criar Conta"
 
-msgid "Username"
-msgstr "Nome de usuário"
-
 msgid "E-mail"
 msgstr "E-mail"
 
@@ -142,12 +132,6 @@ msgstr "Bem-Vindo"
 
 msgid "Profile"
 msgstr "Perfil"
-
-#: .\core\templates\homepage.html:22 .\core\templates\navbar.html:11
-#: .\core\templates\navbar.html:52 .\core\templates\navbarprofile.html:8
-#: .\core\templates\navprojects.html:8
-msgid "Logout"
-msgstr "Sair"
 
 #: .\core\templates\homepage.html:33 .\core\templates\navbar.html:24
 #: .\core\templates\navbar.html:62 .\core\templates\navbar.html:95
@@ -250,17 +234,11 @@ msgstr "Notificações"
 msgid "Patch Notes"
 msgstr "Notas de Atualizações"
 
-msgid "No updates at the moment"
-msgstr "Nenhuma atualização no momento"
-
 msgid "Close"
 msgstr "Fechar"
 
 msgid "Log in to receive notifications"
 msgstr "Faça Login para receber notificações"
-
-msgid "Expired Link"
-msgstr "Link Expirado"
 
 msgid "Password change link is invalid or expired"
 msgstr "O link de redefinição é inválido ou expirou."
@@ -332,12 +310,6 @@ msgstr ""
 msgid "Click the button below to reset your password:"
 msgstr "Clique no botão abaixo para redefinir sua senha:"
 
-msgid "Click here to change your password"
-msgstr "Clique aqui para alterar sua senha"
-
-msgid "If you did not request this, please ignore this email."
-msgstr "Se você não solicitou isso, ignore este e-mail."
-
 msgid "Reset your password"
 msgstr "Redefina sua senha"
 
@@ -380,9 +352,6 @@ msgstr ""
 #~ msgid "Logout"
 #~ msgstr "Sair"
 
-#~ msgid "School System"
-#~ msgstr "Sistema Escolar"
-
 #~ msgid "Portfolio Site"
 #~ msgstr "Site Portfólio"
 
@@ -407,7 +376,7 @@ msgstr ""
 #~ msgid "This username or email is already in use"
 #~ msgstr "Este nome de usuário ou e-mail já está em uso"
 
-msgid "The provided email is not valid."
+#~ msgid "The provided email is not valid."
 #~ msgstr "O e-mail fornecido não é válido."
 
 #~ msgid "Please enter an email with an allowed domain (e.g., gmail.com, outlook.com)."
