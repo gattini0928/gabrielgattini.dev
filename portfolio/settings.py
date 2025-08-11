@@ -156,6 +156,8 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'core/static')
 ]
 
+STATIC_ROOT = BASE_DIR / 'static'
+
 LOGIN_URL = 'login_and_signup'
 LOGIN_REDIRECT_URL = '/social-redirect/'
 
