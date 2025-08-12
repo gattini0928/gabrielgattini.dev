@@ -208,8 +208,6 @@ msgid "Código Privado"
 msgstr "Private Code"
 
 #: .\core\templates\homepage.html:71
-#, fuzzy
-#| msgid "Em Desenvolvimento"
 msgid "Em Desenvolvimento!"
 msgstr "In Development"
 
@@ -579,3 +577,6 @@ msgstr ""
 
 #~ msgid "Olá {{ username }}"
 #~ msgstr "Hello {{ username }}"
+
+#~ msgid "Seu feedback ultrapassou o tamanho máximo de caracteres"
+#~ msgstr "Your feedback exceeded the maximum character length"
