@@ -1,6 +1,8 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.utils import translation
+from django.utils.text import slugify
+from django.shortcuts import get_object_or_404
 
 class User(AbstractUser):
     email = models.EmailField(unique=True)
@@ -21,6 +23,8 @@ class User(AbstractUser):
 class Project(models.Model):
     name_pt = models.CharField(max_length=150, default="Sem nome")
     name_en = models.CharField(max_length=150, default="No name")
+    slug_pt = models.SlugField(unique=True, blank=True)
+    slug_en= models.SlugField(unique=True, blank=True)
     thumbnail = models.ImageField(upload_to="thumbs/")
     description_pt = models.TextField(default='Sem descrição')
     description_en = models.TextField(default='No description')
@@ -32,10 +36,21 @@ class Project(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     status = models.BooleanField(default=False)
 
+    @classmethod
+    def get_by_id_and_lang_slug(cls, project_id, slug):
+        lang = translation.get_language()
+        slug_field = 'slug_pt' if lang.startswith('pt') else 'slug_en'
+        return get_object_or_404(cls, pk=project_id, **{slug_field:slug})
+
     def get_name(self, lang):
         if lang.startswith('pt'):
             return self.name_pt
         return  self.name_en
+
+    def get_slug(self, lang):
+        if lang.startswith('pt'):
+            return self.slug_pt
+        return  self.slug_en
 
     def get_description(self, lang):
         if lang.startswith("pt"):
@@ -45,14 +60,24 @@ class Project(models.Model):
     @property
     def name_translated(self):
         lang = translation.get_language()
-        print("LANG ATIVO:", lang)
         return self.get_name(lang)
+
+    @property
+    def slug_translated(self):
+        lang = translation.get_language()
+        return self.get_slug(lang)
 
     @property
     def description_translated(self):
         lang = translation.get_language()
-        print("LANG ATIVO:", lang)
         return self.get_description(lang) 
+
+    def save(self, *args, **kwargs):
+        if not self.slug_pt:
+            self.slug_pt = slugify(self.name_pt)
+        if not self.slug_en:
+            self.slug_en = slugify(self.name_en)
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return self.name_pt

@@ -10,7 +10,7 @@ from django.views.generic.base import TemplateView
 urlpatterns = [
     path('', homepage, name='homepage'),
     path("notifications/mark_seen/", mark_notifications_as_seen, name="mark_notifications_as_seen"),
-    path('project/<int:project_id>', project, name='project'),
+    path('project/<int:project_id>/<slug:slug>/', project, name='project'),
     path('profile/', profile, name='profile'),
     path('social-redirect/', social_login_redirect, name='social_redirect'),
     path('update-feedback/<int:feedback_id>', update_feedback, name='update_feedback'),
@@ -26,6 +26,5 @@ urlpatterns = [
     path('forgot-password/', forgot_password, name='forgot_password'),
     path('logout/', logout, name='logout'),
     path('i18n/setlang/', set_language, name='set_language'),
-    path('blog/', blog, name='blog'),
     path('robots.txt', TemplateView.as_view(template_name='robots.txt', content_type="text/plain")),
 ]

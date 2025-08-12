@@ -169,16 +169,11 @@ def password_reseted(request):
     return render(request, "password_reseted.html")
 
 #Implementar Cache
-def project(request, project_id):
-    print(request.LANGUAGE_CODE)
+def project(request, project_id, slug):
     activate(request.LANGUAGE_CODE)
-    print("get_language() após activate:", get_language())
-    project = get_object_or_404(Project, pk=project_id)
-    print("project.description_translated:", project.description_translated)
-    
+    project = Project.get_by_id_and_lang_slug(project_id, slug)
+    form_errors = {}
     if request.method == "POST":
-        print("POST RECEBIDO")
-        print(request.POST)
         form = FeedbackProjectForm(request.POST)
         if form.is_valid():
             print(form.cleaned_data)
@@ -186,7 +181,6 @@ def project(request, project_id):
             if request.user.is_authenticated:
                 feedback.user = request.user
             feedback.project = project
-            print(request.POST.get('rating'))
             feedback.rating = request.POST.get("rating", 0)
             feedback.save()
 
@@ -196,7 +190,7 @@ def project(request, project_id):
             request.session["anon_feedback_ids"] = feedback_ids
 
             if request.user.is_authenticated:
-                messages.success(request, _("Obrigado pelo seu feedback " '@%(username)s') % {"username":request.user.username})
+                messages.success(request, _("Obrigado pelo seu feedback @%(username)s") % {"username":request.user.username})
             else:
                 messages.success(request, "Obrigado pelo seu feedback!")
             send_mail(
@@ -211,10 +205,9 @@ def project(request, project_id):
                 recipient_list=[os.getenv("EMAIL_HOST_USER")],
                 fail_silently=False
                 )
-            return redirect('project', project_id=project.id)
+            return redirect('project', project_id=project.id, slug=project.slug_translated)
         else:
-            print("FORM INVÁLIDO")
-            print(form.errors)
+            form_errors = form.errors
     else:
         form = FeedbackProjectForm()
     return render(request, 'project.html', {
@@ -222,7 +215,8 @@ def project(request, project_id):
         'bug_form': BugForm(),
         'comment_form': CommentForm(),
         'feedback_form': form,
-        'LANGUAGE_CODE': request.LANGUAGE_CODE
+        'LANGUAGE_CODE': request.LANGUAGE_CODE,
+        'form_errors':form_errors,
     })
 
 def bug(request):

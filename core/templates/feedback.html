@@ -12,6 +12,9 @@
             <label class="label-feedback-project" for="content">Feedback</label>
             <textarea class="textarea-feedback-project" name="content" id="content" placeholder="{% trans 'O que você achou do projeto?' %}" maxlength="2000" oninput="updateCount()"></textarea>
             <div id="char_count">0 / 2000</div>
+            {% if form_errors.content %}
+                <div class="form-error">{{ form_errors.content.0 }}</div>
+            {% endif %}
             <div class="container-stars">
                 <input type="hidden" class="rating-value" name="rating">
                 <i data-value="1" class="fa-solid fa-star star"></i>

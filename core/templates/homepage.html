@@ -60,7 +60,7 @@ Gabriel Gattini
             <i class="fa-brands fa-github" aria-hidden="true" role="img"></i>
           </div>
           <div class="video">
-            <a class="a-projects" href="{% url 'project' project.id %}">Video</a>
+            <a class="a-projects" href="{% url 'project' project.id project.slug_translated%}">Video</a>
             <i class="fa-solid fa-video" aria-hidden="true" role="img"></i>
           </div>
           {% endif %}
@@ -71,12 +71,12 @@ Gabriel Gattini
         <p style="font-size: 12px; font-weigth:600;">{% trans "Em Desenvolvimento!" %}</p>
         <h4>{{project.name_translated}}</h4>
         <div class="card-img">
-          <img class="project-image" src="{{project.thumbnail.url}}" alt="" loading="lazy"/>
+          <img class="project-image" src="{{project.thumbnail.url}}" alt="{% trans 'Imagem do Projeto' %}"
         </div>
         <div class="card-content">
           <div class="technologies">
             {% for technology in project.technologies.all %}
-            <img src="{{ technology.technology_img }}" alt="" loading="lazy" />
+            <img src="{{ technology.technology_img }}" alt="{% trans 'Linguagem de Programação ou Framework' %}" loading="lazy" />
             {% endfor %}
           </div>
           <div class="code">

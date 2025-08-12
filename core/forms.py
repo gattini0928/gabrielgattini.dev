@@ -83,3 +83,9 @@ class FeedbackProjectForm(forms.ModelForm):
         if rating is None:
             return None
         return rating
+    
+    def clean_content(self):
+        content = self.cleaned_data.get('content')
+        if len(content) > 2000:
+            raise ValidationError(_("Seu feedback ultrapassou o tamanho máximo de caracteres"))
+        return content
