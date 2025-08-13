@@ -589,3 +589,24 @@ msgstr ""
 
 #~ msgid "Redefinir Senha"
 #~ msgstr "Reset Passowrd"
+
+#~ msgid "Tente novamente"
+#~ msgstr "Try again"
+
+#~ msgid "ou entre em contato reportando como um bug abaixo."
+#~ msgstr "or contact me by reporting it as a bug below."
+
+#~ msgid "IMPORTANTE"
+#~ msgstr "IMPORTANT"
+
+#~ msgid "Como você não esta logado, peço que digite seu"
+#~ msgstr "Since you are not logged in, please enter your"
+
+#~ msgid "nome"
+#~ msgstr "name"
+
+#~ msgid "para eu entrar em contato!"
+#~ msgstr "so I can get in touch!"
+
+#~ msgid "Não vou deixar você na mão, eu prometo"
+#~ msgstr "I won't let you down, I promise"

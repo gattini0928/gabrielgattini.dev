@@ -11,7 +11,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-
 msgid "Username cannot contain spaces"
 msgstr "O nome de usuário não pode conter espaços"
 
@@ -465,3 +464,25 @@ msgstr ""
 
 #~ msgid "Reset Passowrd"
 #~ msgstr "Redefinir Senha"
+
+#~ msgid "Try again"
+#~ msgstr "Tente novamente"
+
+#~ msgid "or contact me by reporting it as a bug below."
+#~ msgstr "ou entre em contato reportando como um bug abaixo."
+
+#~ msgid "IMPORTANT"
+#~ msgstr "IMPORTANTE"
+
+#~ msgid "Since you are not logged in, please enter your"
+#~ msgstr "Como você não esta logado, peço que digite seu"
+
+#~ msgid "name"
+#~ msgstr "nome"
+
+
+#~ msgid "so I can get in touch!"
+#~ msgstr "para eu entrar em contato!"
+
+#~ msgid "I won't let you down, I promise"
+#~ msgstr "Não vou deixar você na mão, eu prometo"

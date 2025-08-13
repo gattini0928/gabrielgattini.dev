@@ -7,17 +7,17 @@
 {% block content %}
 <div class="container container-invalid-token">
     <h2 class="invalid-token-message">{% trans "O link de redefinição é inválido ou expirou." %}</h2>
-    <div class="link-and-text"><i class="fa-solid fa-arrow-right"></i><a href="{% url 'core:forgot_password' %}" class="invalid-token-link">Tente novamente</a> 
-        <span class="text">ou entre em contato reportando como um bug abaixo.</span>
+    <div class="link-and-text"><i class="fa-solid fa-arrow-right"></i><a href="{% url 'core:forgot_password' %}" class="invalid-token-link">{% trans 'Tente novamente' %}</a> 
+        <span class="text"> {% trans 'ou entre em contato reportando como um bug abaixo.' %}</span>
     </div>
     <div class="container-important">
         <div class="icon-important">
-            <i class="fa-solid fa-circle-exclamation"></i> IMPORTANTE
+            <i class="fa-solid fa-circle-exclamation"></i> {% trans 'IMPORTANT' %}
         </div> 
-        <span class="text">Como você não esta logado, peço que digite seu <strong class="underline">nome</strong> e <strong class="underline">email</strong> para eu entrar em contato!</span>
+        <span class="text">{% trans 'Como você não esta logado, peço que digite seu' %} <strong class="underline">{% trans 'name' %}</strong> {% trans 'e' %} <strong class="underline">email</strong> {% trans 'para eu entrar em contato!' %} </span>
     </div>
     <div class="icon-punch">
-        <span class="text">Não vou deixar você na mão, eu prometo</span> <i class="fa-solid fa-hand-fist"></i>
+        <span class="text">{% trans "Não vou deixar você na mão, eu prometo" %}</span> <i class="fa-solid fa-hand-fist"></i>
     </div>
 </div>
 {% include "core/partials/bugandfeedback.html" %}
