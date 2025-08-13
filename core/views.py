@@ -344,7 +344,7 @@ def comment(request):
                 fail_silently=False,
             )
             if request.user.is_authenticated:
-                messages.success(request, _("Obrigado pelo comentário @%(username)s!"))
+                messages.success(request, _("Obrigado pelo comentário @%(username)s!") % {"username":request.user.username})
             else:
                 messages.success(request, "Obrigado pelo comentário!")
         else:

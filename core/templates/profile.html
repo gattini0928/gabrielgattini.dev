@@ -101,7 +101,7 @@
           <form action="{% url 'update_feedback' feedback.id %}" method="post" class="form-feedback">
             {% csrf_token %}
             <label class="label-feedback" for="content">Feedback:</label>
-            <textarea class="textarea" name="content" rows="4" cols="50" required>{{ feedback.content }}</textarea>
+            <textarea class="textarea" name="content" rows="4" cols="50" required>{{ feedback.content|escape }}</textarea>
             <div class="form-feedback-btn-wrapper">
               <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}"></button>
                 <i class="fa-solid fa-pen-to-square"></i>
@@ -148,7 +148,7 @@
           <form action="{% url 'update_comment' comment.id %}" method="post" class="form-feedback">
             {% csrf_token %}
             <label class="label-feedback" for="content">{% trans Comentário %}</label>
-            <textarea class="textarea" name="content" rows="4" cols="50" required>{{ comment.content }}</textarea>
+            <textarea class="textarea" name="content" rows="4" cols="50" required>{{ comment.content|escape }}</textarea>
             <div class="form-feedback-btn-wrapper">
               <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}"><i class="fa-solid fa-pen-to-square"></i></button>
               <button type="button" class="btn-remove" data-text="{% trans 'Remover' %}">
