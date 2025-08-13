@@ -1,11 +1,24 @@
 {% extends 'core/partials/base.html' %}
 {% load static %}
+{% load i18n %}
 {% block title %} {% trans "Link Expirado" %} {% endblock %}
 {% block css %}
 <link rel="stylesheet" href="{% static 'css/pages/forms.css' %}">{% endblock %}
 {% block content %}
-<div class="container">
-    <h2 style="color: rgba(237, 123, 41, 1) !important; font-size: 19px;">{% trans "O link de redefinição é inválido ou expirou." %}</h2>
+<div class="container container-invalid-token">
+    <h2 class="invalid-token-message">{% trans "O link de redefinição é inválido ou expirou." %}</h2>
+    <div class="link-and-text"><i class="fa-solid fa-arrow-right"></i><a href="{% url 'core:forgot_password' %}" class="invalid-token-link">Tente novamente</a> 
+        <span class="text">ou entre em contato reportando como um bug abaixo.</span>
+    </div>
+    <div class="container-important">
+        <div class="icon-important">
+            <i class="fa-solid fa-circle-exclamation"></i> IMPORTANTE
+        </div> 
+        <span class="text">Como você não esta logado, peço que digite seu <strong class="underline">nome</strong> e <strong class="underline">email</strong> para eu entrar em contato!</span>
+    </div>
+    <div class="icon-punch">
+        <span class="text">Não vou deixar você na mão, eu prometo</span> <i class="fa-solid fa-hand-fist"></i>
+    </div>
 </div>
 {% include "core/partials/bugandfeedback.html" %}
 {% endblock %}
