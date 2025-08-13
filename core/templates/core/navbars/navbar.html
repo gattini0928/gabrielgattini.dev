@@ -7,12 +7,12 @@
     <div class="container-nav-links">
       <div class="mobile-user-manager">
         {% if user.is_authenticated %}
-          <a class="a-user" href="{% url 'profile' %}">{% trans "Perfil" %} <i id="perfil-icon" class="fa-solid fa-user"></i></a>
-          <a class="a-user" href="{% url 'logout' %}">{% trans "Logout" %} <i id="logout-icon" class="fa-solid fa-power-off"></i></a>
+          <a class="a-user" href="{% url 'core:profile' %}">{% trans "Perfil" %} <i id="perfil-icon" class="fa-solid fa-user"></i></a>
+          <a class="a-user" href="{% url 'core:logout' %}">{% trans "Logout" %} <i id="logout-icon" class="fa-solid fa-power-off"></i></a>
         {% else %}	
-          <a class="a-user" href="{% url 'login_and_signup' %}">{% trans "Entrar" %} <i id="login-icon"
+          <a class="a-user" href="{% url 'core:login_and_signup' %}">{% trans "Entrar" %} <i id="login-icon"
           class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
-          <a class="a-user" href="{% url 'login_and_signup' %}">{% trans "Criar Conta" %} <i id="create-icon"
+          <a class="a-user" href="{% url 'core:login_and_signup' %}">{% trans "Criar Conta" %} <i id="create-icon"
           class="fa-solid fa-user-plus" aria-hidden="true" role="img"></i></a>
         {% endif %}
       </div>
@@ -32,7 +32,7 @@
         <a class="a-nav" href="#contacts">{% trans "Contato" %}</a>
         <i id="icon" class="fa-solid fa-at" aria-hidden="true" role="img"></i>
       </div>
-      <form action="{% url 'set_language' %}" method="post" id="language-form">
+      <form action="{% url 'core:set_language' %}" method="post" id="language-form">
         {% csrf_token %}
         <input type="hidden" name="next" value="{{ request.get_full_path }}">
         <button class="nav-btn" type="submit" name="language" value="pt-br">
@@ -48,12 +48,12 @@
   <nav id="navbar-tablet">
     <div class="tablet-user-manager">
       {% if user.is_authenticated %}
-        <a class="a-user" href="{% url 'profile' %}">{% trans "Perfil" %} <i id="perfil-icon" class="fa-solid fa-user" aria-hidden="true" role="img"></i></a>
-        <a class="a-user" href="{% url 'logout' %}">{% trans "Logout" %} <i id="logout-icon" class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
+        <a class="a-user" href="{% url 'core:eprofile' %}">{% trans "Perfil" %} <i id="perfil-icon" class="fa-solid fa-user" aria-hidden="true" role="img"></i></a>
+        <a class="a-user" href="{% url 'core:logout' %}">{% trans "Logout" %} <i id="logout-icon" class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
       {% else %}
-        <a class="a-user" href="{% url 'login_and_signup' %}">{% trans "Entrar" %} <i id="login-icon"
+        <a class="a-user" href="{% url 'core:login_and_signup' %}">{% trans "Entrar" %} <i id="login-icon"
           class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
-        <a class="a-user" href="{% url 'login_and_signup' %}">{% trans "Criar Conta" %} <i id="create-icon"
+        <a class="a-user" href="{% url 'core:login_and_signup' %}">{% trans "Criar Conta" %} <i id="create-icon"
           class="fa-solid fa-user-plus" aria-hidden="true" role="img"></i></a>
     {% endif %}
     </div>
@@ -70,7 +70,7 @@
         <a class="a-nav" href="#contacts">{% trans "Contato" %}</a>
         <i id="icon" class="fa-solid fa-at" aria-hidden="true" role="img"></i>
       </div>
-      <form action="{% url 'set_language' %}" method="post">
+      <form action="{% url 'core:set_language' %}" method="post">
         {% csrf_token %}
         <input type="hidden" name="next" value="{{ request.get_full_path }}">
         <button class="nav-btn" type="submit" name="language" value="pt-br">
@@ -107,7 +107,7 @@
         <a class="a-nav" href="#contacts">{% trans "Contato" %}</a>
         <i id="icon" class="fa-solid fa-at" aria-hidden="true" role="img"></i>
       </div>
-      <form action="{% url 'set_language' %}" method="post">
+      <form action="{% url 'core:set_language' %}" method="post">
         {% csrf_token %}
         <input type="hidden" name="next" value="{{ request.get_full_path }}">
         <button class="nav-btn" type="submit" name="language" value="pt-br">
@@ -121,6 +121,5 @@
   </nav>
   <i id="menu-bar" class="fa-solid fa-bars" aria-hidden="true" role="img"></i>
 </header>
-<script src="{% static 'js/formPrevent.js' %}"></script>
 <script src="{% static 'js/navhome.js' %}" defer></script>
 <script src="{% static 'js/messages.js' %}" defer></script>

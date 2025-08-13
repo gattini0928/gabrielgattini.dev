@@ -1,11 +1,11 @@
-{% extends 'base.html' %}
+{% extends 'core/partials/base.html' %}
 {% load static %}
 {% block title %} {% trans "Link Expirado" %} {% endblock %}
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/forms.css' %}">{% endblock %}
+<link rel="stylesheet" href="{% static 'css/pages/forms.css' %}">{% endblock %}
 {% block content %}
 <div class="container">
     <h2 style="color: rgba(237, 123, 41, 1) !important; font-size: 19px;">{% trans "O link de redefinição é inválido ou expirou." %}</h2>
 </div>
-{% include "bugandfeedback.html" %}
+{% include "core/partials/bugandfeedback.html" %}
 {% endblock %}

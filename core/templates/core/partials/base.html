@@ -16,6 +16,7 @@
   <meta name="twitter:title" content="Gabriel Gattini" />
   <meta name="twitter:description" content="Gabriel Gattini Desenvolvedor Fullstack" />
   <meta name="twitter:image" content="https://gattini0928.dev/static/images/thumbnail.jpg" />
+  {% block meta %}{% endblock %}
   <link rel="icon" type="image/png" href="{% static 'favicons/favicon-96x96.png' %}" sizes="96x96" />
   <link rel="icon" type="image/svg+xml" href="{% static 'favicons/favicon.svg' %}" />
   <link rel="shortcut icon" href="{% static 'favicons/favicon.ico' %}" />
@@ -30,8 +31,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Noto+Sans+Warang+Citi&family=Orbitron:wght@400..900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto+Slab:wght@100..900&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="{% static 'css/base.css' %}" />
-  <link rel="stylesheet" href="{% static 'css/bugandfeedback.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/partials/base.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/partials/bugandfeedback.css' %}" />
   {% block css %}
   {% endblock %}
 </head>
@@ -45,13 +46,12 @@
   </script>
   {% endif %}
 
-  {% include 'messages_component.html' %}
+  {% include 'core/partials/messages_component.html' %}
     {% block content %}
     {% endblock %}
     {% block js %}
     {% endblock %}
 </body>
-<script src="{% static 'js/formPrevent.js' %}"></script>
 <script src="{% static 'js/modals.js' %}"></script>
 <script src="{% static 'js/navhome.js' %}"></script>
 <script src="{% static 'js/messages.js' %}"></script>

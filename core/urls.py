@@ -7,6 +7,8 @@ from django.views.generic.base import TemplateView
 
 # sitemaps = {"static": StaticViewSiteMap}
 
+app_name = 'core'
+
 urlpatterns = [
     path('', homepage, name='homepage'),
     path("notifications/mark_seen/", mark_notifications_as_seen, name="mark_notifications_as_seen"),

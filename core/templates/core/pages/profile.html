@@ -1,4 +1,4 @@
-{% extends "base.html" %}
+{% extends "core/partials/base.html" %}
 {% load static %}
 {% load i18n %}
 {% get_current_language as LANGUAGE_CODE %}
@@ -11,16 +11,16 @@
 {% endif %}
 {% endblock %}
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/navprofile.css' %}" />
-<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+<link rel="stylesheet" href="{% static 'css/navbars/navprofile.css' %}" />
+<link rel="stylesheet" href="{% static 'css/pages/profile.css' %}">
 {% endblock %}
 {% block content %}
-{% include 'navbarprofile.html' %}
+{% include 'core/navbars/navbarprofile.html' %}
 
 <div class="container-profile-page">
   <div class="container-profile-infos">
     {% if user.is_authenticated %}
-    <form action="{% url 'update_profile_picture' %}" method="post" enctype="multipart/form-data" class="form-profile-photo">
+    <form action="{% url 'core:update_profile_picture' %}" method="post" enctype="multipart/form-data" class="form-profile-photo">
       {% csrf_token %}
       <div class="img-wrapper">
         {% if user.profile_picture and user.profile_picture.url %}
@@ -42,7 +42,7 @@
       </div>
     </form>
     <!-- Formulário de edição de perfil -->
-    <form action="{% url 'profile' %}" method="post" class="form-profile">
+    <form action="{% url 'core:profile' %}" method="post" class="form-profile">
       {% csrf_token %}
       <div class="edit-infos">
         <div class="inputs-labels">
@@ -72,7 +72,7 @@
       </div>
       <div class="create-account-login-container">
         <span class="create-account-text">{% trans "Crie sua conta aqui" %}</span>
-        <a href="{% url 'login_and_signup' %}" class="login-btn">
+        <a href="{% url 'core:login_and_signup' %}" class="login-btn">
             <i id="login-icon" class="fa-solid fa-power-off" aria-hidden="true" role="img"></i>
         </a>
       </div>
@@ -98,7 +98,7 @@
           </div>
 
           <!-- Atualizar feedback -->
-          <form action="{% url 'update_feedback' feedback.id %}" method="post" class="form-feedback">
+          <form action="{% url 'core:update_feedback' feedback.id %}" method="post" class="form-feedback">
             {% csrf_token %}
             <label class="label-feedback" for="content">Feedback:</label>
             <textarea class="textarea" name="content" rows="4" cols="50" required>{{ feedback.content|escape }}</textarea>
@@ -113,7 +113,7 @@
 
           <!-- Confirmar remoção -->
           <div class="container-remove-feedback">
-            <form action="{% url 'delete_feedback' feedback.id %}" method="post" class="remove-content-form">
+            <form action="{% url 'core:delete_feedback' feedback.id %}" method="post" class="remove-content-form">
               {% csrf_token %}
               <p class="p-form-remove">{% trans "Tem certeza que deseja remover esse feedback?" %}</p>
               <div class="remove-content-btns">
@@ -145,7 +145,7 @@
             <span class="feedback-type">{% trans "Comentário" %}</span>
           </div>
 
-          <form action="{% url 'update_comment' comment.id %}" method="post" class="form-feedback">
+          <form action="{% url 'core:update_comment' comment.id %}" method="post" class="form-feedback">
             {% csrf_token %}
             <label class="label-feedback" for="content">{% trans Comentário %}</label>
             <textarea class="textarea" name="content" rows="4" cols="50" required>{{ comment.content|escape }}</textarea>
@@ -159,7 +159,7 @@
 
           <!-- Confirmar remoção -->
           <div class="container-remove-feedback">
-            <form action="{% url 'delete_comment' comment.id %}" method="post" id="remove-content-form" class="remove-content-form">
+            <form action="{% url 'core:delete_comment' comment.id %}" method="post" id="remove-content-form" class="remove-content-form">
               {% csrf_token %}
               <p class="p-form-remove">{% trans "Tem certeza que deseja remover esse feedback?" %}</p>
               <div class="remove-content-btns">
@@ -177,11 +177,10 @@
   </div>
 </div>
 
-{% include "bugandfeedback.html" %}
+{% include "core/partials/bugandfeedback.html" %}
 
 {% block js %}
 <script src="{% static 'js/modalProfileForm.js' %}" defer></script>
 <script src="{% static 'js/forms.js' %}" defer></script>
-<script src="{% static 'js/formPrevent.js' %}" defer></script>
 {% endblock %}
 {% endblock %}

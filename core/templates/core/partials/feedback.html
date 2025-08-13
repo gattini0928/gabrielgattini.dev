@@ -1,13 +1,13 @@
-{% extends 'base.html' %}
+{% extends 'core/partials/base.html' %}
 {% load static %}
 {% load i18n %}
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/feedback.css' %}">
+<link rel="stylesheet" href="{% static 'css/partials/feedback.css' %}">
 {% endblock %}
 {% block content %}
 <div class="container-feedback-project">
     <div class="feedback-wrapper">
-        <form action="{% url 'project' project.id project.slug_translated %}" id="project-feedback-form" method="POST">
+        <form action="{% url 'core:project' project.id project.slug_translated %}" id="project-feedback-form" method="POST">
             {% csrf_token %}
             <label class="label-feedback-project" for="content">Feedback</label>
             <textarea class="textarea-feedback-project" name="content" id="content" placeholder="{% trans 'O que você achou do projeto?' %}" maxlength="2000" oninput="updateCount()"></textarea>

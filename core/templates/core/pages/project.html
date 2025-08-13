@@ -1,16 +1,27 @@
-{% extends 'base.html' %}
+{% extends 'core/partials/base.html' %}
 {% load static %}
 {% load i18n %}
 {% get_current_language as LANGUAGE_CODE %}
+{% block meta %}
+<meta property="og:title" content="{{ project.name_pt }}">
+<meta property="og:description" content="{{ project.description_pt|truncatechars:160 }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+<meta property="og:image" content="{{ project.thumbnail.url }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ project.name_pt }}">
+<meta name="twitter:description" content="{{ project.description_pt|truncatechars:160 }}">
+<meta name="twitter:image" content="{{ project.thumbnail.url }}">
+{% endblock meta %}
 {% block title %}
     {{project.name_translated}}
 {% endblock %}
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/navprojects.css' %}" />
-<link rel="stylesheet" href="{% static 'css/project.css' %}">
+<link rel="stylesheet" href="{% static 'css/navbars/navprojects.css' %}" />
+<link rel="stylesheet" href="{% static 'css/pages/project.css' %}">
 {% endblock %}
 {% block content %}
-{% include 'navprojects.html' %}
+{% include 'core/navbars/navprojects.html' %}
 <main>
     <h1>{{project.name_translated}}</h1>
     <div class="container-project">
@@ -54,8 +65,8 @@
             <span class="finished-date"><i class="fa-solid fa-calendar-days"></i> {{project.created_at|date:"m/d/Y"}}</span>
         {% endif %}
     </div>
-    {% include 'feedback.html' %}
+    {% include 'core/partials/feedback.html' %}
   </div>
-    {% include "bugandfeedback.html" %}
+    {% include "core/partials/bugandfeedback.html" %}
 </main>
 {% endblock %}

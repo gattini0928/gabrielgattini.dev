@@ -586,3 +586,6 @@ msgstr ""
 
 #~ msgid "Você já enviou um feedback para este projeto"
 #~ msgstr "You have already given feedback for this project"
+
+#~ msgid "Redefinir Senha"
+#~ msgstr "Reset Passowrd"

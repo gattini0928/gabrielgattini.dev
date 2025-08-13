@@ -37,7 +37,7 @@ def homepage(request):
     user_notifications = []
     if request.user.is_authenticated:
         user_notifications = Notification.objects.filter(usernotification__user=request.user, usernotification__seen=False).order_by("-created_at")
-    return render(request, 'homepage.html', {'projects':projects, "notifications":user_notifications, 'bug_form': BugForm(),
+    return render(request, 'core/pages/homepage.html', {'projects':projects, "notifications":user_notifications, 'bug_form': BugForm(),
         'comment_form': CommentForm(),})
 
 @require_POST
@@ -48,7 +48,7 @@ def mark_notifications_as_seen(request):
     return JsonResponse({'success': True})
 
 def social_login_redirect(request):
-    return render(request, 'forms.html', {'next_page': reverse('homepage')})
+    return render(request, 'core/pages/forms.html', {'next_page': reverse('homepage')})
 
 def login_and_signup(request):
     activate(request.LANGUAGE_CODE)
@@ -76,12 +76,11 @@ def login_and_signup(request):
                     auth_login(request, user)
                     messages.success(request, _(
                         '@%(username)s logado com sucesso, bem vindo ao site!') % {'username': user.username})
-                    return render(request, 'forms.html', {
+                    return render(request, 'core/pages/forms.html', {
                                     'next_page': reverse('homepage')})
                 else:
                     form_errors = {'__all__': ['Usuário ou senha inválidos']}
-                    print(form_errors)
-                return render(request, 'forms.html',{'form':form ,'form_errors':form_errors})
+                return render(request, 'core/pages/forms.html',{'form':form ,'form_errors':form_errors})
 
         if form_type == 'signup':
             form = SignUpForm(request.POST)
@@ -93,13 +92,12 @@ def login_and_signup(request):
                 auth_login(request, user)
                 messages.success(request, _(
                         '@%(username)s cadastrado com sucesso, bem vindo ao site!') % {'username': user.username})
-                return render(request, 'forms.html', {'next_page': reverse('homepage')})
+                return render(request, 'core/pages/forms.html', {'next_page': reverse('homepage')})
             else:
                 signup_errors = form.errors
-                print(signup_errors)
                 temp_username = request.POST.get('create-account-username', '')
                 temp_email = request.POST.get('create-account-email', '')
-                return render(request, 'forms.html', {
+                return render(request, 'core/pages/forms.html', {
                         'form': form,
                         'signup_errors': signup_errors,
                         'temp_username': temp_username,
@@ -107,7 +105,7 @@ def login_and_signup(request):
                     })
     context = {'form_type': form_type,'bug_form': BugForm(),
         'comment_form': CommentForm(), }
-    return render(request, 'forms.html', context)        
+    return render(request, 'core/pages/forms.html', context)        
 
 def update_profile_picture(request):
     if request.method == 'POST':
@@ -129,7 +127,7 @@ def forgot_password(request):
                 reverse('reset_password', kwargs={
                         'uidb64': uid, 'token': token})
             )
-            message = render_to_string('reset_email.html', {
+            message = render_to_string('core/emails/reset_email.html', {
                 'user': user,
                 'link': link
             })
@@ -143,7 +141,7 @@ def forgot_password(request):
         else:
             messages.error(request, "Nenhum usuário com este email")
             return redirect("forgot_password")
-    return render(request, 'forgot_password.html')
+    return render(request, 'core/forms/forgot_password.html')
 
 def reset_password(request, uidb64, token):
     activate(request.LANGUAGE_CODE)
@@ -163,11 +161,11 @@ def reset_password(request, uidb64, token):
                 return redirect('password_reseted')
             else:
                 form_errors = form.errors
-        return render(request, 'reset_password.html', {"form_errors":form_errors})
+        return render(request, 'core/forms/reset_password.html', {"form_errors":form_errors})
     return render(request, 'invalid_token.html')
 
 def password_reseted(request):
-    return render(request, "password_reseted.html")
+    return render(request, "core/forms/password_reseted.html")
 
 #Implementar Cache
 def project(request, project_id, slug):
@@ -221,7 +219,7 @@ def project(request, project_id, slug):
             form_errors = form.errors
     else:
         form = FeedbackProjectForm()
-    return render(request, 'project.html', {
+    return render(request, 'core/pages/project.html', {
         'project': project,
         'bug_form': BugForm(),
         'comment_form': CommentForm(),
@@ -288,9 +286,6 @@ def bug(request):
                 messages.success(request, _("Obrigado @%(username)s pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!") % {"username":request.user.username})
             else:
                 messages.success(request, "Obrigado pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!")
-        else:
-            print("Form inválido")
-            print(form.errors)
     else:
         form = BugForm()
     return redirect(request.META.get('HTTP_REFERER', 'homepage'))
@@ -347,9 +342,6 @@ def comment(request):
                 messages.success(request, _("Obrigado pelo comentário @%(username)s!") % {"username":request.user.username})
             else:
                 messages.success(request, "Obrigado pelo comentário!")
-        else:
-            print("Form inválido")
-            print(form.errors)
     else:
         form = CommentForm()
     return redirect(request.META.get('HTTP_REFERER', 'homepage'))
@@ -381,7 +373,7 @@ def profile(request):
         comment_ids = request.session.get("anon_comment_ids", [])
         comments = Comment.objects.filter(id__in=comment_ids)
 
-    return render(request, 'profile.html', {
+    return render(request, 'core/pages/profile.html', {
         'bug_form': BugForm(),
         'comment_form': CommentForm(),
         'feedbacks': feedbacks,
@@ -426,10 +418,10 @@ def logout(request):
     messages.success(request, _('%(username)s você foi deslogado com sucesso')
                       % {'username': user.username})
     django_logout(request)
-    return render(request, 'forms.html', {
+    return render(request, 'core/pages/forms.html', {
     'next_page': reverse('login_and_signup')
 })
 
 #Futuramente
-def blog(request):
-    return render(request, "blog.html")
+# def blog(request):
+#     return render(request, "blog/pages/feed.html")

@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'core/partials/base.html' %}
 {% load static %}
 {% load i18n %}
 {% load custom_filters %}
@@ -9,15 +9,15 @@
 {% endblock %}
 
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/forms.css' %}">
+<link rel="stylesheet" href="{% static 'css/pages/forms.css' %}">
 {% endblock %}
 {% block content %}
-<a href="{% url 'homepage' %}"><i class="fa-solid fa-house"></i></a>
+<a href="{% url 'core:homepage' %}"><i class="fa-solid fa-house"></i></a>
 <main>
     {% load socialaccount %}
     <div class="login-form">
         <h2 class="form-title">{% trans 'Entrar' %}</h2>
-        <form action="{% url 'login_and_signup' %}" method="post">
+        <form action="{% url 'core:login_and_signup' %}" method="post">
             {% csrf_token %}
             <div class="inputs-labels">
                 <input class="input" type="text" name='username' id="username" placeholder="" required>
@@ -48,12 +48,12 @@
                 <button type="submit" class="login-btn" name="form-type" value="login"><i id="login-icon"
                         class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></button>
             </div>
-            <a href="{% url 'forgot_password' %}" target="_blank" class="forgot-password">{% trans "Esqueci minha senha" %}</a>
+            <a href="{% url 'core:forgot_password' %}" target="_blank" class="forgot-password">{% trans "Esqueci minha senha" %}</a>
         </form>
     </div>
     <div class="create-account-form">
         <h2 class="form-title">{% trans 'Criar Conta' %}</h2>
-        <form action="{% url 'login_and_signup' %}" method="post">
+        <form action="{% url 'core:login_and_signup' %}" method="post">
             {% csrf_token %}
             <div class="inputs-labels">
                 <input class="input" type="text" name='username' id="create-account-username"
@@ -103,7 +103,7 @@
         </form>
     </div>
 </main>
-  {% include "bugandfeedback.html" %}
+  {% include "core/partials/bugandfeedback.html" %}
 {% block js %}
 <script src="{% static 'js/forms.js' %}" defer></script>
 {% endblock %}
