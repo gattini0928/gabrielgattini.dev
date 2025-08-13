@@ -7,7 +7,7 @@
         <div class="line-1"></div>
         <div class="line-2"></div>
       </div>
-      <form action="{% url 'comment' %}" id="feedback-form" method="post">
+      <form action="{% url 'core:comment' %}" id="feedback-form" method="post">
         {% csrf_token %}
         <label for="content">{% trans "Comentário" %}</label>
         <textarea class="textarea" name="content" id="feedback"
@@ -20,7 +20,7 @@
         <div class="line-1"></div>
         <div class="line-2"></div>
       </div>
-      <form action="{% url 'bug' %}" id="bug-report-form" method="post">
+      <form action="{% url 'core:bug' %}" id="bug-report-form" method="post">
         {% csrf_token %}
         <label for="content">{% trans "Reportar Bug" %}</label>
         <textarea class="textarea" name="content" id="bug-report"
