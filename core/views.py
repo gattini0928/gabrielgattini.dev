@@ -48,7 +48,7 @@ def mark_notifications_as_seen(request):
     return JsonResponse({'success': True})
 
 def social_login_redirect(request):
-    return render(request, 'core/pages/forms.html', {'next_page': reverse('homepage')})
+    return render(request, 'core/pages/forms.html', {'next_page': reverse('core:homepage')})
 
 def login_and_signup(request):
     activate(request.LANGUAGE_CODE)
@@ -77,7 +77,7 @@ def login_and_signup(request):
                     messages.success(request, _(
                         '@%(username)s logado com sucesso, bem vindo ao site!') % {'username': user.username})
                     return render(request, 'core/pages/forms.html', {
-                                    'next_page': reverse('homepage')})
+                                    'next_page': reverse('core:homepage')})
                 else:
                     form_errors = {'__all__': ['Usuário ou senha inválidos']}
                 return render(request, 'core/pages/forms.html',{'form':form ,'form_errors':form_errors})
@@ -92,7 +92,7 @@ def login_and_signup(request):
                 auth_login(request, user)
                 messages.success(request, _(
                         '@%(username)s cadastrado com sucesso, bem vindo ao site!') % {'username': user.username})
-                return render(request, 'core/pages/forms.html', {'next_page': reverse('homepage')})
+                return render(request, 'core/pages/forms.html', {'next_page': reverse('core:homepage')})
             else:
                 signup_errors = form.errors
                 temp_username = request.POST.get('create-account-username', '')
@@ -113,7 +113,7 @@ def update_profile_picture(request):
             user = request.user
             user.profile_picture = request.FILES['photo']
             user.save()
-    return redirect('profile')
+    return redirect('core:profile')
 
 def forgot_password(request):
     activate(request.LANGUAGE_CODE)
@@ -124,7 +124,7 @@ def forgot_password(request):
             token = default_token_generator.make_token(user)
             uid = urlsafe_base64_encode(force_bytes(user.pk))
             link = request.build_absolute_uri(
-                reverse('reset_password', kwargs={
+                reverse('core:reset_password', kwargs={
                         'uidb64': uid, 'token': token})
             )
             message = render_to_string('core/emails/reset_email.html', {
@@ -137,10 +137,10 @@ def forgot_password(request):
             email_content.attach_alternative(message, 'text/html')
             email_content.send()
             messages.success(request,_("Link para redefinição de senha enviado para %(email)s") % {"email": request.user.email})
-            return redirect("forgot_password")
+            return redirect("core:forgot_password")
         else:
             messages.error(request, "Nenhum usuário com este email")
-            return redirect("forgot_password")
+            return redirect("core:forgot_password")
     return render(request, 'core/forms/forgot_password.html')
 
 def reset_password(request, uidb64, token):
@@ -158,11 +158,11 @@ def reset_password(request, uidb64, token):
             if form.is_valid():
                 user.set_password(form.cleaned_data["password"])
                 user.save()
-                return redirect('password_reseted')
+                return redirect('core:password_reseted')
             else:
                 form_errors = form.errors
         return render(request, 'core/forms/reset_password.html', {"form_errors":form_errors})
-    return render(request, 'invalid_token.html')
+    return render(request, 'core/forms/invalid_token.html')
 
 def password_reseted(request):
     return render(request, "core/forms/password_reseted.html")
@@ -213,8 +213,8 @@ def project(request, project_id, slug):
             # Conectado com o models.py, usuário só pode ter 1 feedback por projeto
             except IntegrityError:
                 messages.error(request, 'Você já enviou um feedback para este projeto')
-                return redirect("project", project_id=project_id, slug=slug)
-            return redirect('project', project_id=project.id, slug=project.slug_translated)
+                return redirect("core:project", project_id=project_id, slug=slug)
+            return redirect('core:project', project_id=project.id, slug=project.slug_translated)
         else:
             form_errors = form.errors
     else:
@@ -243,7 +243,7 @@ def bug(request):
                 ).count()
                 if bugs_count >= 2:
                     messages.error(request, "Você já enviou 2 bugs nos últimos 3 dias")
-                    return redirect(request.META.get('HTTP_REFERER', 'homepage'))
+                    return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
 
             # Limite para anônimos
             else:
@@ -261,7 +261,7 @@ def bug(request):
                         continue
                 if len(recent_bug_ids) >= 2:
                     messages.error(request, "Você já enviou 2 bugs nos últimos 3 dias")
-                    return redirect(request.META.get('HTTP_REFERER', 'homepage'))
+                    return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
 
             # Salva o bug
             bug = form.save(commit=False)
@@ -288,7 +288,7 @@ def bug(request):
                 messages.success(request, "Obrigado pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!")
     else:
         form = BugForm()
-    return redirect(request.META.get('HTTP_REFERER', 'homepage'))
+    return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
 
 def comment(request):
     activate(request.LANGUAGE_CODE)
@@ -304,7 +304,7 @@ def comment(request):
                 ).count()
                 if comments_count >= 2:
                     messages.error(request, "Você enviou muitos comentários nos últimos 3 dias")
-                    return redirect(request.META.get('HTTP_REFERER', 'homepage'))
+                    return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
             else:
                 now = timezone.now()
                 last_3days = now - timedelta(days=3)
@@ -319,7 +319,7 @@ def comment(request):
                         continue
                 if len(recent_comment_ids) >= 2:
                     messages.error(request, "Você enviou muitos comentários nos últimos 3 dias")
-                    return redirect(request.META.get('HTTP_REFERER', 'homepage'))
+                    return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
             # Salva o comentário
             comment = form.save(commit=False)
             if request.user.is_authenticated:
@@ -344,7 +344,7 @@ def comment(request):
                 messages.success(request, "Obrigado pelo comentário!")
     else:
         form = CommentForm()
-    return redirect(request.META.get('HTTP_REFERER', 'homepage'))
+    return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
 
 def profile(request):
     activate(request.LANGUAGE_CODE)
@@ -387,14 +387,14 @@ def update_feedback(request, feedback_id):
         feedback.content = content
         feedback.save()
         messages.success(request, 'Feedback atualizado com sucesso')
-    return redirect("profile")
+    return redirect("core:profile")
 
 def delete_feedback(request, feedback_id):
     feedback = get_object_or_404(Feedback, pk=feedback_id)
     if request.method == "POST":
         feedback.delete()
         messages.success(request, 'Feedback removido com sucesso')
-    return redirect("profile")
+    return redirect("core:profile")
 
 def update_comment(request, comment_id):
     comment = get_object_or_404(Comment, pk=comment_id)
@@ -403,14 +403,14 @@ def update_comment(request, comment_id):
         comment.content = content
         comment.save()
         messages.success(request, 'Comentário removido com sucesso')
-    return redirect("profile")
+    return redirect("core:profile")
 
 def delete_comment(request, comment_id):
     comment = get_object_or_404(Comment, pk=comment_id)
     if request.method == "POST":
         comment.delete()
         messages.success(request, 'Comentário deletado com sucesso')
-    return redirect("profile")
+    return redirect("core:profile")
 
 @login_required
 def logout(request):
@@ -419,7 +419,7 @@ def logout(request):
                       % {'username': user.username})
     django_logout(request)
     return render(request, 'core/pages/forms.html', {
-    'next_page': reverse('login_and_signup')
+    'next_page': reverse('core:login_and_signup')
 })
 
 #Futuramente
