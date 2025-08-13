@@ -7,14 +7,14 @@
             <a class="a-user" href="{% url 'core:profile' %}">{% trans 'Perfil' %} <i id="login-icon" class="fa-solid fa-user" aria-hidden="true" role="img"></i></a>
             <a class="a-user" href="{% url 'core:logout' %}">{% trans 'Logout' %} <i id="logout-icon" class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
             <a href="{% url 'core:homepage' %}"><i class="fa-solid fa-house" aria-hidden="true" role="img"></i></a>
-            <a class="a-nav" href="#feedback">Feedback</a>
+            <a class="a-nav" href="#project-feedback-form">Feedback</a>
             {% else %}
             <a class="a-user" href="{% url 'core:login_and_signup' %}">{% trans "Entrar" %} <i id="login-icon"
                 class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
             <a class="a-user" href="{% url 'core:login_and_signup' %}">{% trans "Criar Conta" %} <i id="create-icon"
                 class="fa-solid fa-user-plus" aria-hidden="true" role="img"></i></a>
             <a href="{% url 'core:homepage' %}"><i class="fa-solid fa-house" aria-hidden="true" role="img"></i></a>
-            <a class="a-nav" href="#feedback">Feedback</a>
+            <a class="a-nav" href="#project-feedback-form">Feedback</a>
             {% endif %}
         </div>
     </nav>
