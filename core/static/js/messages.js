@@ -10,6 +10,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }, 3000);
     });
 
+    if (sessionStorage.getItem('formSubmitted')) {
+        const scrollPos = sessionStorage.getItem('scrollPosition');
+        if (scrollPos) {
+            setTimeout(() => {
+                window.scrollTo({
+                    top: parseInt(scrollPos),
+                    behavior: 'smooth'
+                });
+            }, 100);
+        }
+        sessionStorage.removeItem('formSubmitted');
+        sessionStorage.removeItem('scrollPosition');
+    }
+
     const closeBtns = document.querySelectorAll('.close-btn');
     closeBtns.forEach((btn) => {
         btn.addEventListener('click', (event) => {
