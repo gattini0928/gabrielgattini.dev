@@ -7,7 +7,6 @@ document.addEventListener('DOMContentLoaded', () => {
         'profile-form': document.getElementById('form-profile'),
         'photo-form': document.getElementById('form-profile-photo'),
         'language_form': document.getElementById('language-form'),
-        // "project-feedback-form": document.getElementById("project-feedback-form"),
     }
     for (const form of Object.values(forms)) {
         if (form) {

@@ -24,6 +24,7 @@ from django.utils import timezone
 from datetime import timedelta
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
+from django.db import IntegrityError
 
 import logging
 logger = logging.getLogger(__name__)
@@ -174,37 +175,47 @@ def project(request, project_id, slug):
     project = Project.get_by_id_and_lang_slug(project_id, slug)
     form_errors = {}
     if request.method == "POST":
-        form = FeedbackProjectForm(request.POST)
+        rating_value = request.POST.get('rating', "0")
+        if rating_value == "":
+            rating_value = 0
+        post_data = request.POST.copy()
+        post_data['rating'] = rating_value
+
+        form = FeedbackProjectForm(post_data)
         if form.is_valid():
-            print(form.cleaned_data)
-            feedback = form.save(commit=False)
-            if request.user.is_authenticated:
-                feedback.user = request.user
-            feedback.project = project
-            feedback.rating = request.POST.get("rating", 0)
-            feedback.save()
+            try:
+                feedback = form.save(commit=False)
+                if request.user.is_authenticated:
+                    feedback.user = request.user
+                feedback.project = project
+                feedback.save()
 
-            # Salva ID do feedback na sessão
-            feedback_ids = request.session.get("anon_feedback_ids", [])
-            feedback_ids.append(feedback.id)
-            request.session["anon_feedback_ids"] = feedback_ids
+                # Salva ID do feedback na sessão para anônimos
+                feedback_ids = request.session.get("anon_feedback_ids", [])
+                feedback_ids.append(feedback.id)
+                request.session["anon_feedback_ids"] = feedback_ids
 
-            if request.user.is_authenticated:
-                messages.success(request, _("Obrigado pelo seu feedback @%(username)s") % {"username":request.user.username})
-            else:
-                messages.success(request, "Obrigado pelo seu feedback!")
-            send_mail(
-                subject=f"⭐ {request.user.username if request.user.is_authenticated else 'Anônimo'}",
-                message = (
-                    f"Novo feedback para o projeto: {project.name_translated}\n"
-                    f"Usuário: {request.user.username if request.user.is_authenticated else 'Anônimo'}\n"
-                    f"Nota: {feedback.rating}/5\n"
-                    f"Conteúdo:\n{feedback.content or '[Sem comentário]'}"
-                ),
-                from_email=settings.DEFAULT_FROM_EMAIL,
-                recipient_list=[os.getenv("EMAIL_HOST_USER")],
-                fail_silently=False
-                )
+                if request.user.is_authenticated:
+                    messages.success(request, _("Obrigado pelo seu feedback @%(username)s") % {"username":request.user.username})
+                else:
+                    messages.success(request, "Obrigado pelo seu feedback!")
+                # Envindo E-mail para eu receber o feedback
+                send_mail(
+                    subject=f"⭐ {request.user.username if request.user.is_authenticated else 'Anônimo'}",
+                    message = (
+                        f"Novo feedback para o projeto: {project.name_translated}\n"
+                        f"Usuário: {request.user.username if request.user.is_authenticated else 'Anônimo'}\n"
+                        f"Nota: {feedback.rating}/5\n"
+                        f"Conteúdo:\n{feedback.content or '[Sem comentário]'}"
+                    ),
+                    from_email=settings.DEFAULT_FROM_EMAIL,
+                    recipient_list=[os.getenv("EMAIL_HOST_USER")],
+                    fail_silently=False
+                    )
+            # Conectado com o models.py, usuário só pode ter 1 feedback por projeto
+            except IntegrityError:
+                messages.error(request, 'Você já enviou um feedback para este projeto')
+                return redirect("project", project_id=project_id, slug=slug)
             return redirect('project', project_id=project.id, slug=project.slug_translated)
         else:
             form_errors = form.errors

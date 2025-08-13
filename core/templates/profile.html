@@ -145,8 +145,7 @@
             <span class="feedback-type">{% trans "Comentário" %}</span>
           </div>
 
-          <!-- Atualizar feedback -->
-          <form action="{% url 'update_comment' comment.id %}" method="post" class="form-feedback-update">
+          <form action="{% url 'update_comment' comment.id %}" method="post" class="form-feedback">
             {% csrf_token %}
             <label class="label-feedback" for="content">{% trans Comentário %}</label>
             <textarea class="textarea" name="content" rows="4" cols="50" required>{{ comment.content }}</textarea>
@@ -160,7 +159,7 @@
 
           <!-- Confirmar remoção -->
           <div class="container-remove-feedback">
-            <form action="{% url 'delete_comment' comment.id %}" method="post" id="remove-content-form">
+            <form action="{% url 'delete_comment' comment.id %}" method="post" id="remove-content-form" class="remove-content-form">
               {% csrf_token %}
               <p class="p-form-remove">{% trans "Tem certeza que deseja remover esse feedback?" %}</p>
               <div class="remove-content-btns">

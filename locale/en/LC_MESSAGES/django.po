@@ -580,3 +580,9 @@ msgstr ""
 
 #~ msgid "Seu feedback ultrapassou o tamanho máximo de caracteres"
 #~ msgstr "Your feedback exceeded the maximum character length"
+
+#~ msgid "Volte para o login aqui"
+#~ msgstr "Back to login here"
+
+#~ msgid "Você já enviou um feedback para este projeto"
+#~ msgstr "You have already given feedback for this project"

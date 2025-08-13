@@ -162,8 +162,7 @@
   box-shadow: 0px 0px 10px rgba(250, 250, 250, 0.2);
   transition: all 0.5s ease-in-out;
   padding: 5px;
-  background: linear-gradient(90deg, #05b1f4, #34c0f8, #ff9e28, #fcc245);
-  animation: borderAnimation 5s linear infinite;
+  border: var(--border-light);
 }
 
 .anonymous {
@@ -221,24 +220,6 @@
   text-decoration: none;
 }
 
-@keyframes borderAnimation {
-  0% {
-      background: linear-gradient(90deg, #05b1f4, #34c0f8, #ff9e28, #fcc245);
-  }
-  25% {
-      background: linear-gradient(90deg, #34c0f8, #ff9e28, #fcc245, #05b1f4);
-  }
-  50% {
-      background: linear-gradient(90deg, #ff9e28, #fcc245, #05b1f4, #34c0f8);
-  }
-  75% {
-      background: linear-gradient(90deg, #fcc245, #05b1f4, #34c0f8, #ff9e28);
-  }
-  100% {
-      background: linear-gradient(90deg, #05b1f4, #34c0f8, #ff9e28, #fcc245);
-  }
-}
-
 h3 {
   font-size: 3rem;
   text-align: center;
@@ -281,10 +262,12 @@ h3, .feedback-type, .feedback-date, .label-feedback {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-direction: row !important;
   gap: 2rem;
   padding: 1rem;
-  width: 90%;
+  width: 100%;
   height: auto;
+  margin: 0 auto;
 }
 
 .span-profile-emoji {
@@ -333,24 +316,24 @@ h3, .feedback-type, .feedback-date, .label-feedback {
   margin-top: 2rem;
 }
 
-.form-feedback .fa-pen-to-square, .fa-trash {
+.form-feedback-btn-wrapper .fa-pen-to-square, .fa-trash {
   cursor: pointer;
   margin-right: 1rem;
   font-size: 2rem;
-  transition: background-color 0.3s ease-in-out, transform 0.3s ease-in-out;
+  transition: all 0.3s ease-in-out;
 }
-.form-feedback .fa-pen-to-square {
+.form-feedback-btn-wrapper .fa-pen-to-square {
   color: rgba(81, 141, 250, 0.90);
 }
 
-.form-feedback .fa-trash {
+.form-feedback-btn-wrapper .fa-trash {
   color: rgba(218, 40, 40, 0.9);
 } 
-.form-feedback .fa-pen-to-square:hover {
+.form-feedback-btn-wrapper .fa-pen-to-square:hover {
   color: rgba(119, 166, 252, 0.9);
 }
 
-.form-feedback .fa-trash:hover {
+.form-feedback-btn-wrapper .fa-trash:hover {
   color: rgba(224, 75, 75, 0.906);
 } 
 
