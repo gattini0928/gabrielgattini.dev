@@ -1,0 +1,21 @@
+{% extends 'core/partials/base.html' %}
+{% load static %}
+{% block title %} Página não encontrada {% endblock %}
+{% block content %}
+<div class="container">
+    <div class="title-container">
+        <h1 class="title">
+            <img src="{% static 'images/signature.png' %}" alt="" class="signature">Página não encontrada <i class="fa-solid fa-face-sad-tear"></i></h1> 
+    </div>
+    <span class="text">A página que você procura não foi encontrada</span>
+    <span class="text down"><i class="fa-solid fa-arrow-down"></i> Abaixo os links disponíveis <i class="fa-solid fa-arrow-down"></i></span>
+    <ul>
+        <li class="flex padding li-color"><i class="fa-solid fa-link link-1"></i> <a href="{% url 'core:homepage' %}" class="link">https://gattini0928.dev</a></li>
+        <li class="flex padding li-color"><i class="fa-solid fa-link link-2"></i> <a href="{% url 'core:profile' %}" class="link">https://gattini0928.dev/profile</a></li>
+        <li class="flex padding li-color"><i class="fa-solid fa-link link-3"></i> <a href="{% url 'core:login_and_signup' %}" class="link">https://gattini0928.dev/login-create-account</a></li>
+        <li class="flex padding li-color"><i class="fa-solid fa-link link-4"></i> <a href="{% url 'core:forgot_password' %}" class="link">https://gattini0928.dev/forgot-password</a></li>
+        <li class="flex padding li-color large"><i class="fa-solid fa-link link-5"></i>Em <a href="{% url 'core:homepage' %}" class="link">https://gattini0928.dev</a> na seção de "Projetos", clique no link de Vídeo para ser redirecionado à página do projeto correspondente!</li>
+    </ul>
+    <span class="text final-message"><i class="fa-solid fa-circle-exclamation"></i>Não se preocupe esse "erro" é comum, obrigado por navegar pelo meu site, aprecio sua visita!  <i class="fa-solid fa-face-smile-wink"></i></span>
+</div>
+{% endblock %}
