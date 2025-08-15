@@ -13,7 +13,19 @@ SECRET_KEY = os.getenv('SECRET_KEY')
 
 DEBUG = True
 
+#Deploy
+# DEBUG = False
+# SECURE_SSL_REDIRECT = True
+# SESSION_COOKIE_SECURE = True
+# CSRF_COOKIE_SECURE = True
+# SECURE_HSTS_SECONDS = 31536000  # ativa só depois de testar; pode começar menor (e.g. 3600)
+# SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+# SECURE_HSTS_PRELOAD = True
+# X_FRAME_OPTIONS = 'DENY'
+
 ALLOWED_HOSTS = ['192.168.15.6', 'localhost', '127.0.0.1', '*']
+#Deploy
+# ALLOWED_HOSTS = ['gabrielgattini.dev', 'www.gabrielgattini.dev']
 
 
 INSTALLED_APPS = [
