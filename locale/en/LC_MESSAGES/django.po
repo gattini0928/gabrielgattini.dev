@@ -544,8 +544,8 @@ msgstr "You have already sent 2 bug reports in the last 3 days"
 msgid "Você enviou muitos comentários nos últimos 3 dias"
 msgstr "You sent too many comments over the last 3 days"
 
-msgid "Thanks for your comment!"
-msgstr "Obrigado pelo comentário!"
+msgid "Obrigado pelo comentário!"
+msgstr "Thanks for your comment!"
 
 msgid "Alterações feitas com sucesso!"
 msgstr "Changes saved successfully"

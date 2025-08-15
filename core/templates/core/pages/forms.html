@@ -35,7 +35,7 @@
             {% if form_errors %}
                 {% for key, errors in form_errors.items %}
                     {% if key == "__all__" %}
-                        <div class="form-error">{{ errors.0 }}</div>
+                        <div class="form-error">{% trans errors.0 %}</div>
                     {% endif %}
                 {% endfor %}
             {% endif %}

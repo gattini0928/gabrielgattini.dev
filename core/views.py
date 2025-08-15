@@ -25,9 +25,9 @@ from datetime import timedelta
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 from django.db import IntegrityError
-
-import logging
-logger = logging.getLogger(__name__)
+from django.http import HttpResponse
+from threading import Thread
+from .utils.emails.emails import send_email_async
 
 load_dotenv()
 
@@ -58,7 +58,6 @@ def login_and_signup(request):
     temp_email = ''
     form_type = ''
     if request.method == 'POST':
-        print(request.POST.dict())
         form_type = request.POST.get('form-type', '').lower()
         if form_type == 'login':
             form = LoginForm(request.POST)
@@ -79,7 +78,7 @@ def login_and_signup(request):
                     return render(request, 'core/pages/forms.html', {
                                     'next_page': reverse('core:homepage')})
                 else:
-                    form_errors = {'__all__': ['Usuário ou senha inválidos']}
+                    form_errors = {'__all__': [_('Usuário ou senha inválidos')]}
                 return render(request, 'core/pages/forms.html',{'form':form ,'form_errors':form_errors})
 
         if form_type == 'signup':
@@ -135,7 +134,8 @@ def forgot_password(request):
             email_content = EmailMultiAlternatives(
                 'Redefinição de Senha', text_content, settings.DEFAULT_FROM_EMAIL, [user.email])
             email_content.attach_alternative(message, 'text/html')
-            email_content.send()
+            t = Thread(target=send_email_async, args=(email_content,))
+            t.start()
             messages.success(request,_("Link para redefinição de senha enviado para %(email)s") % {"email": email})
             return redirect("core:forgot_password")
         else:
@@ -197,19 +197,15 @@ def project(request, project_id, slug):
                     messages.success(request, _("Obrigado pelo seu feedback @%(username)s") % {"username":request.user.username})
                 else:
                     messages.success(request, _("Obrigado pelo seu feedback!"))
-                # Envindo E-mail para eu receber o feedback
-                send_mail(
-                    subject=f"⭐ {request.user.username if request.user.is_authenticated else 'Anônimo'}",
-                    message = (
-                        f"Novo feedback para o projeto: {project.name_translated}\n"
-                        f"Usuário: {request.user.username if request.user.is_authenticated else 'Anônimo'}\n"
-                        f"Nota: {feedback.rating}/5\n"
-                        f"Conteúdo:\n{feedback.content or '[Sem comentário]'}"
-                    ),
-                    from_email=settings.DEFAULT_FROM_EMAIL,
-                    recipient_list=[os.getenv("EMAIL_HOST_USER")],
-                    fail_silently=False
-                    )
+                
+                subject=f"⭐ {request.user.username if request.user.is_authenticated else 'Anônimo'}",
+                message =f"Novo feedback para o projeto: {project.name_translated}\n"
+                recipient = os.getenv('EMAIL_HOST_USER') or settings.DEFAULT_FROM_EMAIL
+                to = [recipient]
+                email = EmailMultiAlternatives(subject=subject,body=message,from_email=settings.DEFAULT_FROM_EMAIL, to=to)
+                t = Thread(target=send_email_async, args=(email,))
+                t.daemon = True
+                t.start()
             # Conectado com o models.py, usuário só pode ter 1 feedback por projeto
             except IntegrityError:
                 messages.error(request, _('Você já enviou um feedback para este projeto'))
@@ -275,13 +271,26 @@ def bug(request):
                 recent_bug_ids.append(bug.id)
                 request.session["anon_bug_ids"] = recent_bug_ids
 
-            send_mail(
-                subject=f"🐞 Novo Bug Reportado por {request.user.username if request.user.is_authenticated else 'Anônimo'}",
-                message=f"Descrição do Bug:\n\n{bug.content}",
+            
+            subject = f"🐞 Novo Bug Reportado por {request.user.username if request.user.is_authenticated else 'Anônimo'}"
+            message = f"Descrição do Bug:\n\n{bug.content}"
+
+            # destinatário como lista; tenta pegar da env, senão usa DEFAULT_FROM_EMAIL
+            recipient = os.getenv("EMAIL_HOST_USER") or settings.DEFAULT_FROM_EMAIL
+            to = [recipient]
+
+            email = EmailMultiAlternatives(
+                subject=subject,
+                body=message,
                 from_email=settings.DEFAULT_FROM_EMAIL,
-                recipient_list=[os.getenv("EMAIL_HOST_USER")],
-                fail_silently=False,
+                to=to
             )
+
+            # dispara o envio em background (não bloqueia a request)
+            t = Thread(target=send_email_async, args=(email,))
+            t.daemon = True
+            t.start()
+            
             if request.user.is_authenticated:
                 messages.success(request, _("Obrigado @%(username)s pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!") % {"username":request.user.username})
             else:
@@ -331,13 +340,14 @@ def comment(request):
                 recent_comment_ids.append(comment.id)
                 request.session["anon_comment_ids"] = recent_comment_ids
 
-            send_mail(
-                subject=f"📰 Novo Comentário feito por {request.user.username if request.user.is_authenticated else 'Anônimo'}",
-                message=f"Comentário:\n\n{comment.content}",
-                from_email=settings.DEFAULT_FROM_EMAIL,
-                recipient_list=[os.getenv("EMAIL_HOST_USER")],
-                fail_silently=False,
-            )
+            subject=f"📰 Novo Comentário feito por {request.user.username if request.user.is_authenticated else 'Anônimo'}",
+            message=f"Comentário:\n\n{comment.content}",
+            recipient = os.getenv('EMAIL_HOST_USER') or settings.DEFAULT_FROM_EMAIL
+            to = [recipient]
+            email = EmailMultiAlternatives(subject=subject,body=message,from_email=settings.DEFAULT_FROM_EMAIL, to=to)
+            t = Thread(target=send_email_async, args=(email,))
+            t.daemon = True
+            t.start()
             if request.user.is_authenticated:
                 messages.success(request, _("Obrigado pelo comentário @%(username)s!") % {"username":request.user.username})
             else:
@@ -402,7 +412,7 @@ def update_comment(request, comment_id):
         content = request.POST.get('content')
         comment.content = content
         comment.save()
-        messages.success(request, _('Comentário removido com sucesso'))
+        messages.success(request, _('Comentário atualizado com sucesso'))
     return redirect("core:profile")
 
 def delete_comment(request, comment_id):
@@ -421,6 +431,10 @@ def logout(request):
     return render(request, 'core/pages/forms.html', {
     'next_page': reverse('core:login_and_signup')
 })
+
+def test_error_500(request):
+    1 / 0
+    return HttpResponse('Deu ruim puto')
 
 #Futuramente
 # def blog(request):
