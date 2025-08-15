@@ -136,10 +136,10 @@ def forgot_password(request):
                 'Redefinição de Senha', text_content, settings.DEFAULT_FROM_EMAIL, [user.email])
             email_content.attach_alternative(message, 'text/html')
             email_content.send()
-            messages.success(request,_("Link para redefinição de senha enviado para %(email)s") % {"email": request.user.email})
+            messages.success(request,_("Link para redefinição de senha enviado para %(email)s") % {"email": email})
             return redirect("core:forgot_password")
         else:
-            messages.error(request, "Nenhum usuário com este email")
+            messages.error(request, _("Nenhum usuário com este email"))
             return redirect("core:forgot_password")
     return render(request, 'core/forms/forgot_password.html')
 
@@ -196,7 +196,7 @@ def project(request, project_id, slug):
                 if request.user.is_authenticated:
                     messages.success(request, _("Obrigado pelo seu feedback @%(username)s") % {"username":request.user.username})
                 else:
-                    messages.success(request, "Obrigado pelo seu feedback!")
+                    messages.success(request, _("Obrigado pelo seu feedback!"))
                 # Envindo E-mail para eu receber o feedback
                 send_mail(
                     subject=f"⭐ {request.user.username if request.user.is_authenticated else 'Anônimo'}",
@@ -212,7 +212,7 @@ def project(request, project_id, slug):
                     )
             # Conectado com o models.py, usuário só pode ter 1 feedback por projeto
             except IntegrityError:
-                messages.error(request, 'Você já enviou um feedback para este projeto')
+                messages.error(request, _('Você já enviou um feedback para este projeto'))
                 return redirect("core:project", project_id=project_id, slug=slug)
             return redirect('core:project', project_id=project.id, slug=project.slug_translated)
         else:
@@ -242,7 +242,7 @@ def bug(request):
                     created_at__gte=last_3days
                 ).count()
                 if bugs_count >= 2:
-                    messages.error(request, "Você já enviou 2 bugs nos últimos 3 dias")
+                    messages.error(request, _("Você já enviou 2 bugs nos últimos 3 dias"))
                     return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
 
             # Limite para anônimos
@@ -260,7 +260,7 @@ def bug(request):
                     except Bug.DoesNotExist:
                         continue
                 if len(recent_bug_ids) >= 2:
-                    messages.error(request, "Você já enviou 2 bugs nos últimos 3 dias")
+                    messages.error(request, _("Você já enviou 2 bugs nos últimos 3 dias"))
                     return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
 
             # Salva o bug
@@ -285,7 +285,7 @@ def bug(request):
             if request.user.is_authenticated:
                 messages.success(request, _("Obrigado @%(username)s pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!") % {"username":request.user.username})
             else:
-                messages.success(request, "Obrigado pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!")
+                messages.success(request, _("Obrigado pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!"))
     else:
         form = BugForm()
     return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
@@ -303,7 +303,7 @@ def comment(request):
                     created_at__gte=last_3days
                 ).count()
                 if comments_count >= 2:
-                    messages.error(request, "Você enviou muitos comentários nos últimos 3 dias")
+                    messages.error(request, _("Você enviou muitos comentários nos últimos 3 dias"))
                     return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
             else:
                 now = timezone.now()
@@ -318,7 +318,7 @@ def comment(request):
                     except Comment.DoesNotExist:
                         continue
                 if len(recent_comment_ids) >= 2:
-                    messages.error(request, "Você enviou muitos comentários nos últimos 3 dias")
+                    messages.error(request, _("Você enviou muitos comentários nos últimos 3 dias"))
                     return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
             # Salva o comentário
             comment = form.save(commit=False)
@@ -341,7 +341,7 @@ def comment(request):
             if request.user.is_authenticated:
                 messages.success(request, _("Obrigado pelo comentário @%(username)s!") % {"username":request.user.username})
             else:
-                messages.success(request, "Obrigado pelo comentário!")
+                messages.success(request, _("Obrigado pelo comentário!"))
     else:
         form = CommentForm()
     return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
@@ -361,7 +361,7 @@ def profile(request):
         if password:
             user.set_password(password)
             update_session_auth_hash(request, user)
-        messages.success(request, f"Alterações feitas com sucesso!")
+        messages.success(request, _("Alterações feitas com sucesso!"))
         user.save()
 
     if request.user.is_authenticated:
@@ -386,14 +386,14 @@ def update_feedback(request, feedback_id):
         content = request.POST.get('content')
         feedback.content = content
         feedback.save()
-        messages.success(request, 'Feedback atualizado com sucesso')
+        messages.success(request, _('Feedback atualizado com sucesso'))
     return redirect("core:profile")
 
 def delete_feedback(request, feedback_id):
     feedback = get_object_or_404(Feedback, pk=feedback_id)
     if request.method == "POST":
         feedback.delete()
-        messages.success(request, 'Feedback removido com sucesso')
+        messages.success(request, _('Feedback removido com sucesso'))
     return redirect("core:profile")
 
 def update_comment(request, comment_id):
@@ -402,14 +402,14 @@ def update_comment(request, comment_id):
         content = request.POST.get('content')
         comment.content = content
         comment.save()
-        messages.success(request, 'Comentário removido com sucesso')
+        messages.success(request, _('Comentário removido com sucesso'))
     return redirect("core:profile")
 
 def delete_comment(request, comment_id):
     comment = get_object_or_404(Comment, pk=comment_id)
     if request.method == "POST":
         comment.delete()
-        messages.success(request, 'Comentário deletado com sucesso')
+        messages.success(request, _('Comentário deletado com sucesso'))
     return redirect("core:profile")
 
 @login_required

@@ -170,7 +170,7 @@ STATICFILES_DIRS = [
 
 STATIC_ROOT = BASE_DIR / 'static'
 
-LOGIN_URL = 'login_and_signup'
+LOGIN_URL = 'core:login_and_signup'
 LOGIN_REDIRECT_URL = '/social-redirect/'
 
 MEDIA_URL = '/media/'

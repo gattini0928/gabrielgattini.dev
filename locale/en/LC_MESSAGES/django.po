@@ -124,8 +124,8 @@ msgid "Agora faça login aqui"
 msgstr "Now log in here"
 
 #: .\core\templates\forgot_password.html:23
-msgid "Type your E-mail"
-msgstr "Digite seu E-mail"
+msgid "Digite seu E-mail"
+msgstr "Type your E-mail"
 
 #: .\core\templates\forgot_password.html:26
 msgid "Enviar Link de Recuperação"
@@ -430,10 +430,6 @@ msgstr "Click the button below to reset your password:"
 msgid "Clique aqui para alterar sua senha"
 msgstr "Click here to change your password" 
 
-#: .\core\templates\reset_password.html:13
-msgid "Redefina sua senha"
-msgstr "Confirm your password"
-
 #: .\core\views.py:77
 msgid "@%(username)s logado com sucesso, bem vindo ao site!"
 msgstr "@%(username)s logged in successfully, welcome to the site!"
@@ -470,143 +466,209 @@ msgstr ""
 msgid "Português (Brasil)"
 msgstr ""
 
-#~ msgid "Sair"
-#~ msgstr "Logout"
+msgid "Sair"
+msgstr "Logout"
 
-#~ msgid "Sistema Escolar"
-#~ msgstr "School System"
+msgid "Sistema Escolar"
+msgstr "School System"
 
-#~ msgid "Site Portfólio"
-#~ msgstr "Portfolio Site"
+msgid "Site Portfólio"
+msgstr "Portfolio Site"
 
-#~ msgid "Carregar"
-#~ msgstr "Upload"
+msgid "Carregar"
+msgstr "Upload"
 
-#~ msgid "Página de blog criada"
-#~ msgstr "Blog page created"
+msgid "Página de blog criada"
+msgstr "Blog page created"
 
-#~ msgid "Novo post na página de blog"
-#~ msgstr "New post in the blog page"
+msgid "Novo post na página de blog"
+msgstr "New post in the blog page"
 
-#~ msgid "Novo Projeto"
-#~ msgstr "New Project"
+msgid "Novo Projeto"
+msgstr "New Project"
 
-#~ msgid "Automatização Comercial Vendas"
-#~ msgstr "Commercial Automation Sales"
+msgid "Automatização Comercial Vendas"
+msgstr "Commercial Automation Sales"
 
-#~ msgid "Nova Página de Blog"
-#~ msgstr "Blog page"
+msgid "Nova Página de Blog"
+msgstr "Blog page"
 
-#~ msgid "Ver post publicado em"
-#~ msgstr "New post published"
+msgid "Ver post publicado em"
+msgstr "New post published"
 
-#~ msgid "Projeto novo lançado dia"
-#~ msgstr "New project launched"
+msgid "Projeto novo lançado dia"
+msgstr "New project launched"
 
-#~ msgid "Usuário ou senha inválidos"
-#~ msgstr "Invalid username or password"
+msgid "Usuário ou senha inválidos"
+msgstr "Invalid username or password"
 
-#~ msgid "Este nome de usuário ou e-mail já está em uso"
-#~ msgstr "This username or email is already in use"
+msgid "Este nome de usuário ou e-mail já está em uso"
+msgstr "This username or email is already in use"
 
-#~ msgid "O e-mail fornecido não é válido."
-#~ msgstr "The provided email is not valid."
+msgid "O e-mail fornecido não é válido."
+msgstr "The provided email is not valid."
 
-#~ msgid "Digite um e-mail com domínio permitido (ex: gmail.com, outlook.com)."
-#~ msgstr "Please enter an email with an allowed domain (e.g., gmail.com, outlook.com)."
+msgid "Digite um e-mail com domínio permitido (ex: gmail.com, outlook.com)."
+msgstr "Please enter an email with an allowed domain (e.g., gmail.com, outlook.com)."
 
-#~ msgid "Este e-mail já está em uso."
-#~ msgstr "This email is already in use."
+msgid "Este e-mail já está em uso."
+msgstr "This email is already in use."
 
-#~ msgid "Crie sua Conta"
-#~ msgstr "Create your account"
+msgid "Crie sua Conta"
+msgstr "Create your account"
 
-#~ msgid "Aqui"
-#~ msgstr "Here"
+msgid "Aqui"
+msgstr "Here"
 
-#~ msgid "Senha Alterada"
-#~ msgstr "Password Changed"
+msgid "Senha Alterada"
+msgstr "Password Changed"
 
-#~ msgid "Senha alterada com sucesso"
-#~ msgstr "Password changed with success!"
+msgid "Senha alterada com sucesso"
+msgstr "Password changed with success!"
 
-#~ msgid "Change your password"
-#~ msgstr "Redefina sua senha"
+msgid "Redefina sua senha"
+msgstr "Change your password"
 
-#~ msgid "Crie sua conta aqui"
-#~ msgstr "Create your account here"
+msgid "Crie sua conta aqui"
+msgstr "Create your account here"
 
-#~ msgid "Nenhum usuário com este email"
-#~ msgstr "No user found with this email"
+msgid "Nenhum usuário com este email"
+msgstr "No user found with this email"
 
-#~ msgid "Obrigado pelo seu feedback!"
-#~ msgstr "Thank for your feedback!"
+msgid "Obrigado pelo seu feedback!"
+msgstr "Thank for your feedback!"
 
-#~ msgid "Você já enviou 2 bugs nos últimos 3 dias"
-#~ msgstr "You have already sent 2 bug reports in the last 3 days"
+msgid "Você já enviou 2 bugs nos últimos 3 dias"
+msgstr "You have already sent 2 bug reports in the last 3 days"
 
-#~ msgid "Você enviou muitos comentários nos últimos 3 dias"
-#~ msgstr "You sent too many comments over the last 3 days"
+msgid "Você enviou muitos comentários nos últimos 3 dias"
+msgstr "You sent too many comments over the last 3 days"
 
-#~ msgid "Thanks for your comment!"
-#~ msgstr "Obrigado pelo comentário!"
+msgid "Thanks for your comment!"
+msgstr "Obrigado pelo comentário!"
 
-#~ msgid "Alterações feitas com sucesso!"
-#~ msgstr "Changes saved successfully"
+msgid "Alterações feitas com sucesso!"
+msgstr "Changes saved successfully"
 
-#~ msgid "Feedback atualizado com sucesso"
-#~ msgstr "Feedback successfully updated"
+msgid "Feedback atualizado com sucesso"
+msgstr "Feedback successfully updated"
 
-#~ msgid "Feedback removido com sucesso"
-#~ msgstr "Feedback successfully removed"
+msgid "Feedback removido com sucesso"
+msgstr "Feedback successfully removed"
 
-#~ msgid "Comentário atualizado com sucesso"
-#~ msgstr "Comment successfully updated"
+msgid "Comentário atualizado com sucesso"
+msgstr "Comment successfully updated"
 
-#~ msgid "Comentário removido com sucesso"
-#~ msgstr "Comment successfully removed"
+msgid "Comentário removido com sucesso"
+msgstr "Comment successfully removed"
 
-#~ msgid "Link Expirado"
-#~ msgstr "Expired Link"
+msgid "Link Expirado"
+msgstr "Expired Link"
 
-#~ msgid "Click here to change your password"
-#~ msgstr "Clique aqui para alterar sua senha"
+msgid "Click here to change your password"
+msgstr "Clique aqui para alterar sua senha"
 
-#~ msgid "Se você não solicitou isso, ignore este e-mail."
-#~ msgstr "If you did not request this, please ignore this email."
+msgid "Se você não solicitou isso, ignore este e-mail."
+msgstr "If you did not request this, please ignore this email."
 
-#~ msgid "Olá {{ username }}"
-#~ msgstr "Hello {{ username }}"
+msgid "Olá {{ username }}"
+msgstr "Hello {{ username }}"
 
-#~ msgid "Seu feedback ultrapassou o tamanho máximo de caracteres"
-#~ msgstr "Your feedback exceeded the maximum character length"
+msgid "Seu feedback ultrapassou o tamanho máximo de caracteres"
+msgstr "Your feedback exceeded the maximum character length"
 
-#~ msgid "Volte para o login aqui"
-#~ msgstr "Back to login here"
+msgid "Volte para o login aqui"
+msgstr "Back to login here"
 
-#~ msgid "Você já enviou um feedback para este projeto"
-#~ msgstr "You have already given feedback for this project"
+msgid "Você já enviou um feedback para este projeto"
+msgstr "You have already given feedback for this project"
 
-#~ msgid "Redefinir Senha"
-#~ msgstr "Reset Passowrd"
+msgid "Redefinir Senha"
+msgstr "Reset Passowrd"
 
-#~ msgid "Tente novamente"
-#~ msgstr "Try again"
+msgid "Tente novamente"
+msgstr "Try again"
 
-#~ msgid "ou entre em contato reportando como um bug abaixo."
-#~ msgstr "or contact me by reporting it as a bug below."
+msgid "IMPORTANTE"
+msgstr "IMPORTANT"
 
-#~ msgid "IMPORTANTE"
-#~ msgstr "IMPORTANT"
+msgid "Como você não esta logado, peço que digite seu"
+msgstr "Since you are not logged in, please enter your"
 
-#~ msgid "Como você não esta logado, peço que digite seu"
-#~ msgstr "Since you are not logged in, please enter your"
+msgid "nome"
+msgstr "name"
 
-#~ msgid "nome"
-#~ msgstr "name"
+msgid "para eu entrar em contato!"
+msgstr "so I can get in touch!"
 
-#~ msgid "para eu entrar em contato!"
-#~ msgstr "so I can get in touch!"
+msgid "ou entre em contato reportando como um bug abaixo."
+msgstr "or contact me reporting it as a bug below."
 
-#~ msgid "Não vou deixar você na mão, eu prometo"
-#~ msgstr "I won't let you down, I promise"
+msgid "Não vou deixar você na mão, eu prometo"
+msgstr "I won't leave you hanging, I promise"
+
+msgid "Página não encontrada"
+msgstr "Page not found"
+
+msgid "A página que você procura não foi encontrada"
+msgstr "The page you are looking for was not found"
+
+msgid "Abaixo os links disponíveis"
+msgstr "Below are the available links"
+
+msgid "Em"
+msgstr "In"
+
+msgid "na seção de *Projetos*, clique no link de Vídeo para ser redirecionado à página do projeto correspondente"
+msgstr "in the *Projects* section, click the Video link to be redirected to the corresponding project page"
+
+msgid "Não se preocupe esse problema é comum, obrigado por navegar pelo meu site, aprecio sua visita!"
+msgstr "Don't worry, this issue is common. Thanks for browsing my site, I appreciate your visit!"
+
+msgid "Acesso negado"
+msgstr "Access denied"
+
+msgid "Página inicial"
+msgstr "Homepage"
+
+msgid "Meu perfil"
+msgstr "My profile"
+
+msgid "Você não tem permissão para acessar esta página."
+msgstr "You do not have permission to access this page."
+
+msgid "Você pode navegar para estas páginas"
+msgstr "You can navigate to these pages"
+
+msgid "Este erro é comum quando o acesso é restrito. Tente fazer login ou navegar para outras páginas."
+msgstr "This error is common when access is restricted. Try logging in or navigating to other pages."
+
+msgid "Entrar / Criar conta"
+msgstr "Login / Create account"
+
+msgid "Solicitação inválida"
+msgstr "Invalid request"
+
+msgid "Houve um problema ao processar sua solicitação. Pode ser que o link esteja incorreto ou os dados enviados não sejam válidos."
+msgstr "There was a problem processing your request. The link might be incorrect or the data sent might be invalid."
+
+msgid "Você pode tentar novamente ou navegar para estas páginas"
+msgstr "You can try again or navigate to these pages"
+
+msgid "Este erro é comum quando há dados inválidos na solicitação. Não se preocupe, nada foi quebrado!"
+msgstr "This error is common when there is invalid data in the request. Don't worry, nothing is broken!"
+
+msgid "Erro interno"
+msgstr "Internal error"
+
+msgid "Oops! Algo deu errado"
+msgstr "Oops! Something went wrong"
+
+msgid "Parece que houve um problema no servidor. Não é culpa sua, estou trabalhando para corrigir. Tente novamente mais tarde."
+msgstr "It seems there was a server issue. It's not your fault, I am working to fix it. Please try again later."
+
+msgid "Enquanto isso, você pode acessar outras páginas"
+msgstr "Meanwhile, you can access other pages"
+
+msgid "Algo quebrou no servidor. Eu mesmo vou corrigir isso assim que possível. Obrigado pela paciência!"
+msgstr "Something broke on the server. I will fix it myself as soon as possible. Thanks for your patience!"

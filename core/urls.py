@@ -31,3 +31,4 @@ urlpatterns = [
     path('robots.txt', TemplateView.as_view(template_name='robots.txt', content_type="text/plain")),
     path('test-invalid-token/', lambda request: render(request, 'core/forms/invalid_token.html'), name='test_invalid_token')
 ]
+
