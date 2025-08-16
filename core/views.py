@@ -198,8 +198,12 @@ def project(request, project_id, slug):
                 else:
                     messages.success(request, _("Obrigado pelo seu feedback!"))
                 
-                subject=f"⭐ {request.user.username if request.user.is_authenticated else 'Anônimo'}",
-                message =f"Novo feedback para o projeto: {project.name_translated}\n"
+                subject= f"⭐ {request.user.username if request.user.is_authenticated else 'Anônimo'}"
+                message = (
+                f"Novo feedback para o projeto: {project.name_translated}\n"
+                f"Nota: {feedback.rating}\n"
+                f"Feedback:\n{feedback.content}\n"
+                f"Projeto (URL): {request.build_absolute_uri(reverse('core:project', kwargs={'project_id': project.id, 'slug': project.slug_translated}))}")
                 recipient = os.getenv('EMAIL_HOST_USER') or settings.DEFAULT_FROM_EMAIL
                 to = [recipient]
                 email = EmailMultiAlternatives(subject=subject,body=message,from_email=settings.DEFAULT_FROM_EMAIL, to=to)
@@ -271,7 +275,6 @@ def bug(request):
                 recent_bug_ids.append(bug.id)
                 request.session["anon_bug_ids"] = recent_bug_ids
 
-            
             subject = f"🐞 Novo Bug Reportado por {request.user.username if request.user.is_authenticated else 'Anônimo'}"
             message = f"Descrição do Bug:\n\n{bug.content}"
 
@@ -340,8 +343,8 @@ def comment(request):
                 recent_comment_ids.append(comment.id)
                 request.session["anon_comment_ids"] = recent_comment_ids
 
-            subject=f"📰 Novo Comentário feito por {request.user.username if request.user.is_authenticated else 'Anônimo'}",
-            message=f"Comentário:\n\n{comment.content}",
+            subject=f"📰 Novo Comentário feito por {request.user.username if request.user.is_authenticated else 'Anônimo'}"
+            message=f"Comentário:\n\n{comment.content}"
             recipient = os.getenv('EMAIL_HOST_USER') or settings.DEFAULT_FROM_EMAIL
             to = [recipient]
             email = EmailMultiAlternatives(subject=subject,body=message,from_email=settings.DEFAULT_FROM_EMAIL, to=to)
