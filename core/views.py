@@ -422,7 +422,7 @@ def delete_comment(request, comment_id):
     comment = get_object_or_404(Comment, pk=comment_id)
     if request.method == "POST":
         comment.delete()
-        messages.success(request, _('Comentário deletado com sucesso'))
+        messages.success(request, _('Comentário removido com sucesso'))
     return redirect("core:profile")
 
 @login_required

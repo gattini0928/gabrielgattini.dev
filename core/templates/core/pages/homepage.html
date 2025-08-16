@@ -47,21 +47,18 @@ Gabriel Gattini
           </div>
           {% if project.code_url %}
           <div class="code">
-            <a target="_blank" class="a-projects" href="{{project.code_url}}">{% trans "Código" %}</a>
-            <i class="fa-brands fa-github" aria-hidden="true" role="img"></i>
+            <a target="_blank" class="a-projects" href="{{project.code_url}}">{% trans "Código" %} <i class="fa-brands fa-github" aria-hidden="true" role="img"></i></a>
           </div>
           <div class="video">
-            <a class="a-projects" href="{% url 'core:project' project.id project.slug_translated  %}">Video</a>
-            <i class="fa-solid fa-video" aria-hidden="true" role="img"></i>
+            <a class="a-projects" href="{% url 'core:project' project.id project.slug_translated  %}">Video <i class="fa-solid fa-video" aria-hidden="true" role="img"></i></a>
           </div>
           {% else %}
           <div class="code">
-            <a target="_blank" class="a-projects" href="#">{% trans "Código Privado" %}</a>
+            <a target="_blank" class="a-projects" href="">{% trans "Código Privado" %}</a>
             <i class="fa-brands fa-github" aria-hidden="true" role="img"></i>
           </div>
           <div class="video">
-            <a class="a-projects" href="{% url 'core:project' project.id project.slug_translated %}">Video</a>
-            <i class="fa-solid fa-video" aria-hidden="true" role="img"></i>
+            <a class="a-projects" href="{% url 'core:project' project.id project.slug_translated %}">Video <i class="fa-solid fa-video" aria-hidden="true" role="img"></i></a>
           </div>
           {% endif %}
         </div>

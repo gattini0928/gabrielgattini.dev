@@ -16,12 +16,12 @@
                 <div class="form-error">{{ form_errors.content.0 }}</div>
             {% endif %}
             <div class="container-stars">
-                <input type="hidden" class="rating-value" name="rating">
-                <i data-value="1" class="fa-solid fa-star star"></i>
-                <i data-value="2" class="fa-solid fa-star star"></i>
-                <i data-value="3" class="fa-solid fa-star star"></i>
-                <i data-value="4" class="fa-solid fa-star star"></i>
-                <i data-value="5" class="fa-solid fa-star star"></i>
+                <input type="hidden" class="rating-value" name="rating" value="0">
+                <i data-value="1" class="fa-solid fa-star star" role="button" aria-label="1 estrela"></i>
+                <i data-value="2" class="fa-solid fa-star star" role="button" aria-label="2 estrela"></i>
+                <i data-value="3" class="fa-solid fa-star star" role="button" aria-label="3 estrela"></i>
+                <i data-value="4" class="fa-solid fa-star star" role="button" aria-label="4 estrela"></i>
+                <i data-value="5" class="fa-solid fa-star star" role="button" aria-label="5 estrela"></i>
             </div>
             <button type="submit" class="form-btn">{% trans 'Enviar' %}</button>
         </form>
@@ -30,23 +30,6 @@
 
 {% endblock %}
 {% block js %}
-<script>
-    function updateCount() {
-    const textarea = document.getElementById('content');
-    const counter = document.getElementById('char_count');
-    const maxLength = parseInt(textarea.getAttribute('maxlength'));
-    const currentLength = textarea.value.length;
-
-    counter.innerText = `${textarea.value.length} / ${maxLength}`;
-
-    if(currentLength >= maxLength) {
-        counter.style.color = "#ff4c31ff"
-    }
-    else {
-        counter.style.color = "#666"
-    }
-  }
-  updateCount();
-</script>
+<script src="{% static 'js/updateCount.js' %}"></script>
 <script src="{% static 'js/stars.js' %}"></script>
 {% endblock %}
