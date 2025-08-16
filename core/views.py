@@ -53,39 +53,33 @@ def social_login_redirect(request):
 def login_and_signup(request):
     activate(request.LANGUAGE_CODE)
     signup_errors = {}
-    form_errors = {}
-    temp_username = ''
-    temp_email = ''
     form_type = ''
+    login_form = LoginForm()
+    signup_form = SignUpForm()
     if request.method == 'POST':
         form_type = request.POST.get('form-type', '').lower()
         if form_type == 'login':
-            form = LoginForm(request.POST)
-            if form.is_valid():
-                username = form.cleaned_data.get('username')
-                password = form.cleaned_data.get('password')
-                remember_me = form.cleaned_data.get('remember_me')
-                user = authenticate(request, username=username, password=password)
-                if user is not None:
-                    if remember_me:
-                        request.session.set_expiry(1209600)
-                    else:
-                        request.session.set_expiry(0)
-                    user.backend = 'core.backends.EmailOrUsernameModelBackend'
-                    auth_login(request, user)
-                    messages.success(request, _(
-                        '@%(username)s logado com sucesso, bem vindo ao site!') % {'username': user.username})
-                    return render(request, 'core/pages/forms.html', {
-                                    'next_page': reverse('core:homepage')})
+            login_form = LoginForm(request.POST)
+            signup_form = SignUpForm()
+            if login_form.is_valid():
+                user = login_form.get_user()
+                remember_me = login_form.cleaned_data.get('remember_me')
+                if remember_me:
+                    request.session.set_expiry(1209600)
                 else:
-                    form_errors = {'__all__': [_('Usuário ou senha inválidos')]}
-                return render(request, 'core/pages/forms.html',{'form':form ,'form_errors':form_errors})
-
-        if form_type == 'signup':
-            form = SignUpForm(request.POST)
-            if form.is_valid():
-                user = form.save(commit=False)
-                user.set_password(form.cleaned_data['password'])
+                    request.session.set_expiry(0)
+                user.backend = 'core.backends.EmailOrUsernameModelBackend'
+                auth_login(request, user)
+                messages.success(request, _(
+                    '@%(username)s logado com sucesso, bem vindo ao site!') % {'username': user.username})
+                return render(request, 'core/pages/forms.html', {
+                    'next_page': reverse('core:homepage')})
+        elif form_type == 'signup':
+            signup_form = SignUpForm(request.POST)
+            login_form = LoginForm()
+            if signup_form.is_valid():
+                user = signup_form.save(commit=False)
+                user.set_password(signup_form.cleaned_data['password'])
                 user.save()
                 user.backend = 'core.backends.EmailOrUsernameModelBackend'  
                 auth_login(request, user)
@@ -93,16 +87,12 @@ def login_and_signup(request):
                         '@%(username)s cadastrado com sucesso, bem vindo ao site!') % {'username': user.username})
                 return render(request, 'core/pages/forms.html', {'next_page': reverse('core:homepage')})
             else:
-                signup_errors = form.errors
-                temp_username = request.POST.get('create-account-username', '')
-                temp_email = request.POST.get('create-account-email', '')
-                return render(request, 'core/pages/forms.html', {
-                        'form': form,
-                        'signup_errors': signup_errors,
-                        'temp_username': temp_username,
-                        'temp_email': temp_email
-                    })
-    context = {'form_type': form_type,'bug_form': BugForm(),
+                signup_errors = signup_form.errors
+    context = {'form_type': form_type, 
+               'login_form':login_form, 
+               'signup_form':signup_form,
+                'signup_errors':signup_errors,
+               'bug_form': BugForm(),
         'comment_form': CommentForm(), }
     return render(request, 'core/pages/forms.html', context)        
 

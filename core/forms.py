@@ -5,13 +5,32 @@ from django.core.exceptions import ValidationError
 from django import forms
 from django.utils.translation import gettext as _
 from .models import *
+from django.contrib.auth import authenticate
 
 class LoginForm(forms.Form):
     username = forms.CharField()
     password = forms.CharField()
     remember_me = forms.BooleanField(required=False)
 
-    fields = ['username', 'password']
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user_cache = None
+
+    def clean(self):
+        cleaned_data = super().clean()
+        username = cleaned_data.get('username')
+        password = cleaned_data.get('password')
+
+        if username and password:
+            user = authenticate(username=username, password=password)
+            if user is None:
+                self.add_error(None, _('Usuário ou senha inválidos'))
+            else:
+                self.user_cache = user
+        return cleaned_data
+    
+    def get_user(self):
+        return self.user_cache
 
 class SignUpForm(forms.ModelForm):
     username = forms.CharField()
@@ -21,7 +40,7 @@ class SignUpForm(forms.ModelForm):
 
     class Meta:
         model = User
-        fields = ['username', 'email', 'password', 'confirm_password']
+        fields = ['username', 'email', 'password']
 
     def clean_username(self):
         username = self.cleaned_data.get('username')

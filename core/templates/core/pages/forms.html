@@ -20,28 +20,26 @@
         <form action="{% url 'core:login_and_signup' %}" method="post">
             {% csrf_token %}
             <div class="inputs-labels">
-                <input class="input" type="text" name='username' id="username" placeholder="" required>
+                <input class="input" type="text" name='username' id="username" placeholder="" required value="{{ login_form.username.value|default:''|escape }}">
                 <label class="label" for="username">{% trans 'Nome de usuário ou E-mail' %}</label>
             </div>
             <div class="inputs-labels">
                 <div class="password-and-eye">
                     <input class="password input" type="password" name='password' id="password"
-                        placeholder="" required autocomplete="new-password">
+                        placeholder="" required autocomplete="current-password">
                     <i class="fa-solid fa-eye" aria-hidden="true" role="img"></i>
                     <i class="fa-solid fa-eye-slash" aria-hidden="true" role="img"></i>
                     <label class="label" for="password">{% trans 'Senha' %}</label>
                 </div>
             </div>
-            {% if form_errors %}
-                {% for key, errors in form_errors.items %}
-                    {% if key == "__all__" %}
-                        <div class="form-error">{% trans errors.0 %}</div>
-                    {% endif %}
+            {% if login_form.non_field_errors %}
+                {% for error in login_form.non_field_errors %}
+                <div class="form-error">{{ error }}</div>
                 {% endfor %}
             {% endif %}
             <div class="remember-wrapper">
                 <p class="p-remember">{% trans 'Manter-me conectado' %}</p>
-                <input type="checkbox" class="remember" name="remember_me">
+                <input type="checkbox" class="remember" name="remember_me" {% if login_form.remember_me.value %} checked {% endif %}>
             </div>
             <div class="form-btn-wrapper">
                 <a href="{% provider_login_url 'google' %}"><i class="fa-brands fa-google" aria-hidden="true" role="img"></i></a>
@@ -57,16 +55,16 @@
             {% csrf_token %}
             <div class="inputs-labels">
                 <input class="input" type="text" name='username' id="create-account-username"
-                    placeholder="" required value="{{temp_username}}">
-                <label class="label" for="username">{% trans 'Nome de usuário' %}</label>
+                    placeholder="" required value="{{ signup_form.username.value|default:''|escape }}">
+                <label class="label" for="create-account-username">{% trans 'Nome de usuário' %}</label>
             </div>
             {% if signup_errors.username %}
-                    <div class="form-error">{{ signup_errors.username.0 }}</div>
+                <div class="form-error">{{ signup_errors.username.0 }}</div>
             {% endif %}
             <div class="inputs-labels">
                 <input class="input" type="email" name='email' id="email" placeholder=""
-                    required value="{{temp_email}}">
-                <label class="label" for="email">{% trans 'E-mail' %}</label>
+                    required value="{{ signup_form.email.value|default:''|escape }}">
+                <label class="label" for="create-account-email">{% trans 'E-mail' %}</label>
             </div>
             {% if signup_errors.email %}
                 <div class="form-error">{{ signup_errors.email.0 }}</div>
@@ -77,7 +75,7 @@
                         id="create-account-password" placeholder="" required autocomplete="new-password">
                     <i class="fa-solid fa-eye" aria-hidden="true" role="img"></i>
                     <i class="fa-solid fa-eye-slash" aria-hidden="true" role="img"></i>
-                    <label class="label" for="password">{% trans 'Senha' %}</label>
+                    <label class="label" for="create-account-password">{% trans 'Senha' %}</label>
                 </div>
             </div>
             {% if signup_errors.password %}
@@ -86,10 +84,10 @@
             <div class="inputs-labels">
                 <div class="password-and-eye">
                     <input class="password input" type="password" name='confirm_password'
-                        id="confirm-password" placeholder="" required autocomplete="new-password">
+                        id="create-account-confirm-password" placeholder="" required autocomplete="new-password">
                     <i class="fa-solid fa-eye" aria-hidden="true" role="img"></i>
                     <i class="fa-solid fa-eye-slash" aria-hidden="true" role="img"></i>
-                    <label class="label" for="confirm_password">{% trans 'Confirme sua Senha' %}</label>
+                    <label class="label" for="create-account-confirm-password">{% trans 'Confirme sua Senha' %}</label>
                 </div>
                 {% if signup_errors.confirm_password %}
                     <div class="form-error">{{ signup_errors.confirm_password.0 }}</div>

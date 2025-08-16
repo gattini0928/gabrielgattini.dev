@@ -47,7 +47,7 @@
       <div class="edit-infos">
         <div class="inputs-labels">
           <input class="input" type="text" name="username" required placeholder=" " value="{{ user.username }}">
-          <label class="label" for="username">{% trans 'Username' %}:</label>
+          <label class="label" for="username">{% trans 'Nome de usuário' %}:</label>
         </div>
         <div class="inputs-labels">
           <input class="input" type="email" name="email" required placeholder=" " value="{{ user.email }}">
@@ -55,7 +55,7 @@
         </div>
         <div class="inputs-labels">
           <div class="password-and-eye">
-            <input class="password input" type="password" name="password" id="password" placeholder=" ">
+            <input class="password input" type="password" name="password" id="password" placeholder=" " autocomplete="new-password">
             <i class="fa-solid fa-eye" aria-hidden="true" role="img"></i>
             <i class="fa-solid fa-eye-slash" aria-hidden="true" role="img"></i>
             <label class="label" for="password" data-text="{% trans 'Atualizar' %}">{% trans 'Alterar Senha' %}</label>
