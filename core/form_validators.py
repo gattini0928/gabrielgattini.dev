@@ -7,12 +7,25 @@ User = get_user_model()
 def validate_username(username):
     """
     Validador customizado para verificar nomes de usuário duplicados ou inválidos.
+    Retorna o username "limpo" (strip).
     """
-    # Verifica se o nome de usuário contém espaços
-    len_username = username.split()
-    if len(len_username) >= 2:
-        raise ValidationError(_('O nome de usuário não pode conter espaços'))
+    if username is None:
+        raise ValidationError(_("Nome de usuário inválido"))
 
+    username_clean = username.strip()
+
+    if " " in username_clean:
+        raise ValidationError(_("O nome de usuário não pode conter espaços"))
+
+    try:
+            django_validate_email(username_clean)
+    except ValidationError:
+            # não é e-mail válido => OK
+        pass
+    else:
+    # é um e-mail válido => rejeitar
+        raise ValidationError(_('O nome de usuário não pode ser um e‑mail'))
+    
     # Verifica se o nome de usuário é muito curto
     if len(username) < 6:
         raise ValidationError(
@@ -23,19 +36,22 @@ def validate_username(username):
         raise ValidationError(
             _('O nome de usuário deve ter no máximo 30 caracteres'))
 
-    if User.objects.filter(username=username).exists():
+    if User.objects.filter(username__ixact=username_clean).exists():
         raise ValidationError(
             _('%(username)s is already in use'),
-            params={'username': username},
+            params={'username': username_clean},
         )
-    return username
-
+    return username_clean
 
 def validate_email(email):
     """
     Validador customizado para verificar e-mails duplicados e domínios permitidos.
     """
     # Valida o formato do e-mail usando o validador padrão do Django
+    if email is None:
+        raise ValidationError(_('E-mail inválido'))
+    email_clean = email.strip()
+
     try:
         django_validate_email(email)
     except ValidationError:
@@ -51,9 +67,9 @@ def validate_email(email):
             'Digite um e-mail com domínio permitido (ex: gmail.com, outlook.com).')
 
     # Verifica se o e-mail já está em uso
-    if User.objects.filter(email=email).exists():
+    if User.objects.filter(email__iexact=email_clean.strip()).exists():
         raise ValidationError(
             _('%(email)s is already in use'),
-            params={'email': email},
+            params={'email': email_clean},
         )
-    return email
+    return email_clean

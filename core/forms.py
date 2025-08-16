@@ -44,18 +44,25 @@ class SignUpForm(forms.ModelForm):
 
     def clean_username(self):
         username = self.cleaned_data.get('username')
-        validate_username(username)
-        return username
+        cleaned = validate_username(username)
+        return cleaned
 
     def clean_email(self):
         email = self.cleaned_data.get('email')
-        validate_email(email)
-        return email
+        return validate_email(email)
 
     def clean(self):
         cleaned_data = super().clean()
         password = cleaned_data.get('password')
         confirm_password = cleaned_data.get('confirm_password')
+        username = cleaned_data.get("username")
+        email = cleaned_data.get("email")
+
+        if username and email:
+            norm_username = username.strip().casefold()
+            norm_email = email.strip().casefold()
+            if norm_username == norm_email:
+                self.add_error('username', _('Nome de Usuário e E-mail não podem ser iguais'))
 
         if password and confirm_password and password != confirm_password:
             self.add_error('confirm_password', _('As senhas não conferem'))

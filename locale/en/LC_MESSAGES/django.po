@@ -672,3 +672,16 @@ msgstr "Meanwhile, you can access other pages"
 
 msgid "Algo quebrou no servidor. Eu mesmo vou corrigir isso assim que possível. Obrigado pela paciência!"
 msgstr "Something broke on the server. I will fix it myself as soon as possible. Thanks for your patience!"
+
+
+msgid "Nome de Usuário e E-mail não podem ser iguais"
+msgstr "Username and email cannot be the same"
+
+msgid "E-mail inválido"
+msgstr"Invalid e-mail"
+
+msgid "O nome de usuário não pode ser um e‑mail"
+msgstr "Username cannot be an email address."
+
+msgid "Nome de usuário inválido"
+msgstr "Invalid username"
