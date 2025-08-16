@@ -3,7 +3,7 @@ from django.contrib.auth.password_validation import validate_password
 from .models import User
 from django.core.exceptions import ValidationError
 from django import forms
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 from .models import *
 from django.contrib.auth import authenticate
 
