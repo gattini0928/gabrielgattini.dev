@@ -12,7 +12,7 @@ TEMPLATES_DIR = os.path.join(BASE_DIR, 'templates')
 SECRET_KEY = os.getenv('SECRET_KEY')
 
 #Teste de paginas erros
-DEBUG = False
+DEBUG = True
 ALLOWED_HOSTS = ['192.168.15.6','localhost', '127.0.0.1', '[::1]', '*']  # inclua o host que vai usar
 
 #Deploy
