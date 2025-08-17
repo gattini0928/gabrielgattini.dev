@@ -533,7 +533,6 @@ def delete_comment(request, comment_id):
             return redirect("core:profile")
         
         comment.deleted = True
-        comment.content = request.POST.get('content')
         comment.save()
         messages.success(request, _('Comentário removido com sucesso'))
 
