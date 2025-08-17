@@ -6,7 +6,7 @@
 <div class="container-status">
     <div class="title-container">
         <h1 class="title">
-            <img src="{% static 'images/signature.png' %}" alt="Brand Image" class="signature">
+            <a href="{% url 'core:homepage' %}"><img src="{% static 'images/signature.png' %}" alt="Brand Image" class="signature"></a>
             {% trans "Oops! Algo deu errado" %}
             <i class="fa-solid fa-virus"></i>
         </h1> 

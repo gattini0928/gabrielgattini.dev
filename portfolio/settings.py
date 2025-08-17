@@ -11,7 +11,9 @@ TEMPLATES_DIR = os.path.join(BASE_DIR, 'templates')
 
 SECRET_KEY = os.getenv('SECRET_KEY')
 
-DEBUG = True
+#Teste de paginas erros
+DEBUG = False
+ALLOWED_HOSTS = ['192.168.15.6','localhost', '127.0.0.1', '[::1]', '*']  # inclua o host que vai usar
 
 #Deploy
 # DEBUG = False
@@ -24,7 +26,7 @@ DEBUG = True
 # SECURE_HSTS_PRELOAD = True
 # X_FRAME_OPTIONS = 'DENY'
 
-ALLOWED_HOSTS = ['192.168.15.6', 'localhost', '127.0.0.1', '*']
+# ALLOWED_HOSTS = ['192.168.15.6', 'localhost', '127.0.0.1', '*']
 #Deploy
 # ALLOWED_HOSTS = ['gabrielgattini.dev', 'www.gabrielgattini.dev']
 
@@ -62,16 +64,17 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 
 MIDDLEWARE = [
-    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware', # logo após SecurityMiddleware
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware', # depois de Session, antes de Common
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'allauth.account.middleware.AccountMiddleware',
-    'core.middleware.error_log.CustomErrorMiddleware',
+    # 'core.middleware.error_log.CustomErrorMiddleware',
 ]
 
 ADMINS = [
@@ -174,7 +177,9 @@ STATICFILES_DIRS = [
     os.path.join(BASE_DIR, 'core/static')
 ]
 
-STATIC_ROOT = BASE_DIR / 'static'
+STATIC_ROOT = BASE_DIR / 'staticfiles'
+
+# STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
 LOGIN_URL = 'core:login_and_signup'
 LOGIN_REDIRECT_URL = '/social-redirect/'

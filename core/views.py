@@ -31,7 +31,20 @@ from .utils.emails.emails import send_email_async
 from .utils.client_ip.get_client_ip import get_client_ip
 import uuid
 from django.core.cache import cache
+from django.http import Http404
+from django.core.exceptions import PermissionDenied, SuspiciousFileOperation
 
+def trigger_404(request):
+    raise Http404("Teste 404")
+
+def trigger_403(request):
+    raise PermissionDenied("Teste 403")
+
+def trigger_400(request):
+    raise SuspiciousFileOperation("Teste 400")
+
+def trigger_500(request):
+    raise Exception("Teste 500")
 
 load_dotenv()
 
@@ -439,7 +452,7 @@ def profile(request):
 
     if request.user.is_authenticated:
         feedbacks = request.user.feedbacks.filter(deleted=False).order_by("-created_at")
-        comments = request.user.comments.filter(deleted=False).order_by("-createdat")
+        comments = request.user.comments.filter(deleted=False).order_by("-created_at")
     else:
         feedback_ids = request.session.get("anon_feedback_ids", [])
         feedbacks = Feedback.objects.filter(id__in=feedback_ids,deleted=False) if feedback_ids else Feedback.objects.none()

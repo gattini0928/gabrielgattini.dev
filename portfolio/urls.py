@@ -5,6 +5,12 @@ from django.conf.urls.static import static
 from django.conf.urls import handler404
 from django.http import HttpResponseNotFound
 from django.shortcuts import render
+import os
+from dotenv import load_dotenv
+from django.views.static import serve
+from django.urls import re_path
+
+load_dotenv()
 
 def custom_404_test(request):
     return render(request, "404.html", status=404)
@@ -30,7 +36,19 @@ urlpatterns = [
     path("test-500/", custom_500_test),
 ]
 
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL,
-                          document_root=settings.MEDIA_ROOT)
+# if settings.DEBUG:
+#     urlpatterns += static(settings.MEDIA_URL,
+#                           document_root=settings.MEDIA_ROOT)
+    
+# serve_media = os.getenv("SERVE_MEDIA", "0") in ("1", "true", "True")
+# if serve_media:
+#     urlpatterns += static(settings.MEDIA_URL,
+#                           document_root=settings.MEDIA_ROOT)
+    
+serve_media = os.getenv("SERVE_MEDIA", "0").lower() in ("1", "true", "True")
+if serve_media:
+    urlpatterns += [
+        path('media/<path:path>', serve, {'document_root': settings.MEDIA_ROOT}),
+    ]
+
     

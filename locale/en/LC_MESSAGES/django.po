@@ -691,3 +691,15 @@ msgstr "There is already anonymous feedback for this project"
 
 msgid "Muitas tentativas deste IP, Tente novamente mais tarde."
 msgstr "Too many attempts from this IP, Please try again later."
+
+msgid "Você não tem permissão para deletar feedback"
+msgstr "You do not have permission to delete feedback"
+
+msgid "Você não tem permissão para deletar comentário"
+msgstr "You do not have permission to delete comment"
+
+msgid "Você não tem permissão para editar este feedback"
+msgstr "You do not have permission to edit this feedback"
+
+msgid "Você não tem permissão para editar este comentário"
+msgstr "You do not have permission to edit this comment"

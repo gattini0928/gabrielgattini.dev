@@ -1,0 +1,132 @@
+:root {
+    --bg-primary: #060c10;
+    --bg-secondary:rgb(219, 232, 255);
+    --border-dark:solid 1px rgba(21, 65, 211, 0.50);
+    --blue-icons:#0f7bce;
+    --light-mode-text-color: rgb(19, 19, 19);
+    --python-color: linear-gradient(180deg, #306998, #dda013);
+    --border-light: solid 1px rgba(84, 84, 84, 0.2);
+    --python-gradient-text: linear-gradient(
+      90deg,
+      #05b1f4,
+      #34c0f8,
+      #ff9e28,
+      #fcc245
+    );
+    --python-gradient-text-hover: linear-gradient(
+      0deg,
+      #fcc245,
+      #ff9e28,
+      #34c0f8,
+      #05b1f4
+    );
+    --light-gradient-text: linear-gradient(
+      180deg,
+      #34c0f8,
+      #034560
+    );
+    --bg-project-light:rgba(255, 255, 255, 0.60);
+  }
+
+
+#header {
+    width: 100%;
+    height: auto;
+    padding: 1rem;
+  }
+
+  #navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-direction: row;
+    max-width: 400px;
+    width: auto;
+    margin: 0 auto;
+    height: auto;
+    padding: 1rem;
+  }
+
+
+
+.a-user i {
+    margin-top: 0.5rem;
+}
+
+.a-user{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 1rem;
+    background-image: var(--python-gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease-in-out;
+  }
+  .a-user:hover, .a-nav:hover {
+    border: solid 1px #ffcc00fc;
+  }
+
+.container-nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    width: 100%;
+    height: 5rem;
+    margin: 0 auto;
+    background-color: var(--bg-primary);
+    border: solid 1px rgba(33, 142, 243, 0.3);
+    border-radius: 0.4rem;
+    padding: 1rem;
+  }
+
+.a-nav {
+    text-decoration: none;
+    font-size: 1.8rem;
+    line-height: 1.4;
+    background-image: var(--python-gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .a-nav:hover {
+    background-image: var(--python-gradient-text-hover);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .fa-house {
+    text-decoration: none;
+    padding: 0.8rem;
+    color: rgb(51, 129, 225);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    border-radius: 0.5rem;
+}
+
+.fa-house:hover {
+  border: solid 1px #ffcc00fc;
+}
+
+
+.fa-face-smile {
+    color: rgb(225, 168, 22);
+    margin-top: 0.5rem;
+}
+
+@media (max-width: 842px) {
+  .container-nav-links {
+    width: 100%;
+  }
+}  
