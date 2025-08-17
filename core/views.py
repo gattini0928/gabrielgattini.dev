@@ -24,10 +24,14 @@ from django.utils import timezone
 from datetime import timedelta
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
-from django.db import IntegrityError
+from django.db import IntegrityError, transaction
 from django.http import HttpResponse
 from threading import Thread
 from .utils.emails.emails import send_email_async
+from .utils.client_ip.get_client_ip import get_client_ip
+import uuid
+from django.core.cache import cache
+
 
 load_dotenv()
 
@@ -163,48 +167,84 @@ def project(request, project_id, slug):
     project = Project.get_by_id_and_lang_slug(project_id, slug)
     form_errors = {}
     if request.method == "POST":
-        rating_value = request.POST.get('rating', "0")
-        if rating_value == "":
-            rating_value = 0
+        ip = get_client_ip(request)
+        key = f"fb_rate_{ip}_{project.id}"
+        limit = 3
+        window = 60 * 60
+        count = cache.get(key,0)
+        if count >= limit:
+            messages.error(request, _("Muitas tentativas deste IP, Tente novamente mais tarde."))
+            return redirect("core:project", project_id=project_id, slug=slug)
+
+        rating_value = request.POST.get('rating', "0") or "0"
         post_data = request.POST.copy()
         post_data['rating'] = rating_value
 
         form = FeedbackProjectForm(post_data)
         if form.is_valid():
+            # --- obter visitor_id do cookie (se houver) ---
+            visitor_id = request.COOKIES.get('visitor_id')
+
+            # PRE-CHECK: usuário autenticado
+            if request.user.is_authenticated:
+                if Feedback.objects.filter(user=request.user, project=project).exists():
+                    messages.error(request, _("Você já enviou um feedback para este projeto"))
+                    return redirect('core:project', project_id=project_id, slug=slug)
+            else:
+                # se já tivermos visitor_id, checar se esse visitante já enviou para este projeto
+                if visitor_id and Feedback.objects.filter(anon_uuid=visitor_id, project=project).exists():
+                    messages.error(request, _("Você já enviou um feedback para este projeto"))
+                    return redirect('core:project', project_id=project_id, slug=slug)
+
             try:
-                feedback = form.save(commit=False)
-                if request.user.is_authenticated:
-                    feedback.user = request.user
-                feedback.project = project
-                feedback.save()
+                with transaction.atomic():
+                    feedback = form.save(commit=False)
+                    if request.user.is_authenticated:
+                        feedback.user = request.user
+                    else:
+                        # se não tiver visitor_id, geramos um agora e vinculamos ao feedback
+                        if not visitor_id:
+                            visitor_id = str(uuid.uuid4())
+                        feedback.anon_uuid = visitor_id
 
-                # Salva ID do feedback na sessão para anônimos
-                feedback_ids = request.session.get("anon_feedback_ids", [])
-                feedback_ids.append(feedback.id)
-                request.session["anon_feedback_ids"] = feedback_ids
+                    feedback.project = project
+                    feedback.save()
+                    # Incremetando contagem de ip apenas após success
+                    cache.set(key, count + 1, timeout=window)
 
-                if request.user.is_authenticated:
-                    messages.success(request, _("Obrigado pelo seu feedback @%(username)s") % {"username":request.user.username})
-                else:
-                    messages.success(request, _("Obrigado pelo seu feedback!"))
-                
-                subject= f"⭐ {request.user.username if request.user.is_authenticated else 'Anônimo'}"
-                message = (
-                f"Novo feedback para o projeto: {project.name_translated}\n"
-                f"Nota: {feedback.rating}\n"
-                f"Feedback:\n{feedback.content}\n"
-                f"Projeto (URL): {request.build_absolute_uri(reverse('core:project', kwargs={'project_id': project.id, 'slug': project.slug_translated}))}")
-                recipient = os.getenv('EMAIL_HOST_USER') or settings.DEFAULT_FROM_EMAIL
-                to = [recipient]
-                email = EmailMultiAlternatives(subject=subject,body=message,from_email=settings.DEFAULT_FROM_EMAIL, to=to)
-                t = Thread(target=send_email_async, args=(email,))
-                t.daemon = True
-                t.start()
-            # Conectado com o models.py, usuário só pode ter 1 feedback por projeto
+                    # mensagens
+                    if request.user.is_authenticated:
+                        messages.success(request, _("Obrigado pelo seu feedback @%(username)s") % {"username": request.user.username})
+                    else:
+                        messages.success(request, _("Obrigado pelo seu feedback!"))
+
+                    # envio de e-mail (mantive seu código)
+                    subject = f"⭐ {request.user.username if request.user.is_authenticated else 'Anônimo'}"
+                    message = (
+                        f"Novo feedback para o projeto: {project.name_translated}\n"
+                        f"Nota: {feedback.rating}\n"
+                        f"Feedback:\n{feedback.content}\n"
+                        f"Projeto (URL): {request.build_absolute_uri(reverse('core:project', kwargs={'project_id': project.id, 'slug': project.slug_translated}))}"
+                    )
+                    recipient = os.getenv('EMAIL_HOST_USER') or settings.DEFAULT_FROM_EMAIL
+                    to = [recipient]
+                    email = EmailMultiAlternatives(subject=subject, body=message, from_email=settings.DEFAULT_FROM_EMAIL, to=to)
+                    t = Thread(target=send_email_async, args=(email,))
+                    t.daemon = True
+                    t.start()
+
             except IntegrityError:
-                messages.error(request, _('Você já enviou um feedback para este projeto'))
+                messages.error(request, _("Você já enviou um feedback para este projeto"))
                 return redirect("core:project", project_id=project_id, slug=slug)
-            return redirect('core:project', project_id=project.id, slug=project.slug_translated)
+
+            # --- preparar redirect e set_cookie se criamos um visitor_id novo ---
+            response = redirect("core:project", project_id=project.id, slug=project.slug_translated)
+            if not request.user.is_authenticated and visitor_id:
+                # cookie por 1 ano; ajuste secure/samesite conforme seu ambiente
+                response.set_cookie('visitor_id', visitor_id, max_age=60*60*24*365,
+                                    httponly=True, samesite='Lax')
+            return response
+
         else:
             form_errors = form.errors
     else:
@@ -215,7 +255,7 @@ def project(request, project_id, slug):
         'comment_form': CommentForm(),
         'feedback_form': form,
         'LANGUAGE_CODE': request.LANGUAGE_CODE,
-        'form_errors':form_errors,
+        'form_errors': form_errors,
     })
 
 def bug(request):

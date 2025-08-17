@@ -685,3 +685,9 @@ msgstr "Username cannot be an email address."
 
 msgid "Nome de usuário inválido"
 msgstr "Invalid username"
+
+msgid "Já existe um feedback anônimo para este projeto"
+msgstr "There is already anonymous feedback for this project"
+
+msgid "Muitas tentativas deste IP, Tente novamente mais tarde."
+msgstr "Too many attempts from this IP, Please try again later."

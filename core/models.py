@@ -1,8 +1,10 @@
 from django.db import models
+from django.db.models import Q, UniqueConstraint
 from django.contrib.auth.models import AbstractUser
 from django.utils import translation
 from django.utils.text import slugify
 from django.shortcuts import get_object_or_404
+
 
 class User(AbstractUser):
     email = models.EmailField(unique=True)
@@ -84,7 +86,12 @@ class Project(models.Model):
 
 class Feedback(models.Model):
     class Meta:
-        unique_together = ('user', 'project')
+        constraints = [
+            UniqueConstraint(fields=['user', 'project'], name="unique_feedback_user_project"),
+            UniqueConstraint(fields=['anon_uuid', 'project'],
+                             condition=Q(anon_uuid__isnull=False),
+                             name='unique_feedback_anon_uuid_project'),
+        ]
 
     RATING_CHOICES = [(i, str(i)) for i in range(6)]
 
@@ -93,9 +100,11 @@ class Feedback(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(User, on_delete=models.SET_NULL, related_name='feedbacks', blank=True, null=True)
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name='feedbacks')
+    anon_uuid = models.CharField(max_length=36, null=True, blank=True, db_index=True)
 
     def __str__(self):
-        return f"{self.user.username} - {self.project.name} ({self.rating})"
+        user_str = self.user.username if self.user else 'Anonymous'
+        return f'{user_str} - {self.project.name} {self.rating}'
 
 class Technology(models.Model):
     name = models.CharField(max_length=50)
