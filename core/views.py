@@ -34,18 +34,6 @@ from django.core.cache import cache
 from django.http import Http404
 from django.core.exceptions import PermissionDenied, SuspiciousFileOperation
 
-def trigger_404(request):
-    raise Http404("Teste 404")
-
-def trigger_403(request):
-    raise PermissionDenied("Teste 403")
-
-def trigger_400(request):
-    raise SuspiciousFileOperation("Teste 400")
-
-def trigger_500(request):
-    raise Exception("Teste 500")
-
 load_dotenv()
 
 def homepage(request):
@@ -566,9 +554,21 @@ def logout(request):
     'next_page': reverse('core:login_and_signup')
 })
 
-def test_error_500(request):
-    1 / 0
-    return HttpResponse('Deu ruim')
+# Testes de paginas de erro
+# def trigger_404(request):
+#     raise Http404("Teste 404")
+
+# def trigger_403(request):
+#     raise PermissionDenied("Teste 403")
+
+# def trigger_400(request):
+#     raise SuspiciousFileOperation("Teste 400")
+
+# def trigger_500(request):
+#     raise Exception("Teste 500")
+# def test_error_500(request):
+#     1 / 0
+#     return HttpResponse('Deu ruim')
 
 #Futuramente
 # def blog(request):

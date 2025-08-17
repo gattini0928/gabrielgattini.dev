@@ -31,12 +31,14 @@ urlpatterns = [
     path('robots.txt', TemplateView.as_view(template_name='robots.txt', content_type="text/plain")),
 ]
 
-urlpatterns += [
-    path('test-404/', trigger_404),
-    path('test-403/', trigger_403),
-    path('test-400/', trigger_400),
-    path('test-500/', trigger_500),
-    path('test-invalid-token/', lambda request: render(request, 'core/forms/invalid_token.html'), name='test_invalid_token'),
-    path('test-error-500/', test_error_500, name='test_error_500'),
-]
+# Teste para erros
+
+# urlpatterns += [
+#     path('test-404/', trigger_404),
+#     path('test-403/', trigger_403),
+#     path('test-400/', trigger_400),
+#     path('test-500/', trigger_500),
+#     path('test-invalid-token/', lambda request: render(request, 'core/forms/invalid_token.html'), name='test_invalid_token'),
+#     path('test-error-500/', test_error_500, name='test_error_500'),
+# ]
 
