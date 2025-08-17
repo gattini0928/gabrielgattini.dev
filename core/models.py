@@ -85,22 +85,22 @@ class Project(models.Model):
         return self.name_pt
 
 class Feedback(models.Model):
-    class Meta:
-        constraints = [
-            UniqueConstraint(fields=['user', 'project'], name="unique_feedback_user_project"),
-            UniqueConstraint(fields=['anon_uuid', 'project'],
-                             condition=Q(anon_uuid__isnull=False),
-                             name='unique_feedback_anon_uuid_project'),
-        ]
-
     RATING_CHOICES = [(i, str(i)) for i in range(6)]
-
     rating = models.IntegerField(choices=RATING_CHOICES, null=True, blank=True, default=0)
     content = models.TextField(max_length=2000,null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(User, on_delete=models.SET_NULL, related_name='feedbacks', blank=True, null=True)
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name='feedbacks')
     anon_uuid = models.CharField(max_length=36, null=True, blank=True, db_index=True)
+    deleted = models.BooleanField(default=False)
+
+    class Meta:
+        constraints = [
+            UniqueConstraint(fields=['user', 'project'], condition=Q(user__isnull=False, deleted=False) ,name="unique_feedback_user_project"),
+            UniqueConstraint(fields=['anon_uuid', 'project'],
+                             condition=Q(anon_uuid__isnull=False,deleted=False),
+                             name='unique_feedback_anon_uuid_project'),
+        ]
 
     def __str__(self):
         user_str = self.user.username if self.user else 'Anonymous'
@@ -125,6 +125,8 @@ class Comment(models.Model):
     content = models.TextField(max_length=1500)
     created_at = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(User, on_delete=models.SET_NULL, related_name='comments', blank=True, null=True)
+    anon_uuid = models.CharField(max_length=36, null=True, blank=True, db_index=True)
+    deleted = models.BooleanField(default=False)
 
     def __str__(self):
         return self.content

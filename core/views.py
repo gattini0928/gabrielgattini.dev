@@ -212,6 +212,13 @@ def project(request, project_id, slug):
                     # Incremetando contagem de ip apenas após success
                     cache.set(key, count + 1, timeout=window)
 
+                if not request.user.is_authenticated:
+                    feedback_ids = request.session.get('anon_feedback_ids', [])
+                    # evita duplicatas
+                    if feedback.id not in feedback_ids:
+                        feedback_ids.append(feedback.id)
+                        request.session['anon_feedback_ids'] = feedback_ids
+
                     # mensagens
                     if request.user.is_authenticated:
                         messages.success(request, _("Obrigado pelo seu feedback @%(username)s") % {"username": request.user.username})
@@ -334,87 +341,110 @@ def bug(request):
 
 def comment(request):
     activate(request.LANGUAGE_CODE)
-    if request.method == 'POST':
-        form = CommentForm(request.POST)
-        if form.is_valid():
-            if request.user.is_authenticated:
-                now = timezone.now()
-                last_3days = now - timedelta(days=3)
-                comments_count = Comment.objects.filter(
-                    user=request.user,
-                    created_at__gte=last_3days
-                ).count()
-                if comments_count >= 2:
-                    messages.error(request, _("Você enviou muitos comentários nos últimos 3 dias"))
-                    return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
-            else:
-                now = timezone.now()
-                last_3days = now - timedelta(days=3)
-                comment_ids = request.session.get("anon_comment_ids", [])
-                recent_comment_ids = []
-                for comment_id in comment_ids:
-                    try:
-                        comment_obj = Comment.objects.get(id=comment_id)
-                        if comment_obj.created_at >= last_3days:
-                            recent_comment_ids.append(comment_id)
-                    except Comment.DoesNotExist:
-                        continue
-                if len(recent_comment_ids) >= 2:
-                    messages.error(request, _("Você enviou muitos comentários nos últimos 3 dias"))
-                    return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
-            # Salva o comentário
-            comment = form.save(commit=False)
-            if request.user.is_authenticated:
-                comment.user = request.user
-            comment.content = request.POST.get("content")
-            comment.save()
-            # Atualiza a sessão para anônimos
-            if not request.user.is_authenticated:
-                recent_comment_ids.append(comment.id)
-                request.session["anon_comment_ids"] = recent_comment_ids
+    if request.method != 'POST':
+        return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
 
-            subject=f"📰 Novo Comentário feito por {request.user.username if request.user.is_authenticated else 'Anônimo'}"
-            message=f"Comentário:\n\n{comment.content}"
-            recipient = os.getenv('EMAIL_HOST_USER') or settings.DEFAULT_FROM_EMAIL
-            to = [recipient]
-            email = EmailMultiAlternatives(subject=subject,body=message,from_email=settings.DEFAULT_FROM_EMAIL, to=to)
-            t = Thread(target=send_email_async, args=(email,))
-            t.daemon = True
-            t.start()
-            if request.user.is_authenticated:
-                messages.success(request, _("Obrigado pelo comentário @%(username)s!") % {"username":request.user.username})
-            else:
-                messages.success(request, _("Obrigado pelo comentário!"))
+    form = CommentForm(request.POST)
+    if not form.is_valid():
+        return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
+
+    now = timezone.now()
+    last_3days = now - timedelta(days=3)
+
+    # USUÁRIO AUTENTICADO: conta comentários por user (inclui deletados para evitar burla via delete)
+    if request.user.is_authenticated:
+        comments_count = Comment.objects.filter(
+            user=request.user,
+            created_at__gte=last_3days
+        ).count()
+        if comments_count >= 2:
+            messages.error(request, _("Você enviou muitos comentários nos últimos 3 dias"))
+            return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
+
+        # salva comentário do user
+        comment = form.save(commit=False)
+        comment.user = request.user
+        comment.content = request.POST.get("content")
+        comment.save()
+
     else:
-        form = CommentForm()
-    return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
+        # ANÔNIMO: pega visitor_id do cookie (não gerar novo a cada requisição!)
+        visitor_id = request.COOKIES.get('visitor_id')
+        if not visitor_id:
+            visitor_id = str(uuid.uuid4())
+
+        # conta no DB por anon_uuid (inclui deletados, assim delete não zera o contador)
+        comments_count = Comment.objects.filter(
+            anon_uuid=visitor_id,
+            created_at__gte=last_3days
+        ).count()
+        if comments_count >= 2:
+            messages.error(request, _("Você enviou muitos comentários nos últimos 3 dias"))
+            return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
+
+        # salva comentário anônimo
+        comment = form.save(commit=False)
+        comment.anon_uuid = visitor_id
+        comment.content = request.POST.get("content")
+        comment.save()
+
+        # guarda o id na sessão pra mostrar no profile
+        comment_ids = request.session.get("anon_comment_ids", [])
+        if comment.id not in comment_ids:
+            comment_ids.append(comment.id)
+            request.session['anon_comment_ids'] = comment_ids
+
+    # notificar por e-mail (mantive tuas linhas)
+    subject = f"📰 Novo Comentário feito por {request.user.username if request.user.is_authenticated else 'Anônimo'}"
+    message = f"Comentário:\n\n{comment.content}"
+    recipient = os.getenv('EMAIL_HOST_USER') or settings.DEFAULT_FROM_EMAIL
+    to = [recipient]
+    email = EmailMultiAlternatives(subject=subject, body=message, from_email=settings.DEFAULT_FROM_EMAIL, to=to)
+    t = Thread(target=send_email_async, args=(email,))
+    t.daemon = True
+    t.start()
+
+    # preparar redirect e set_cookie se necessário (só para anônimos)
+    response = redirect(request.META.get("HTTP_REFERER", "core:homepage"))
+    if not request.user.is_authenticated:
+        # set_cookie só aqui; secure conforme ambiente
+        response.set_cookie("visitor_id", visitor_id, max_age=60*60*24*365,
+                            httponly=True, samesite="Lax", secure=not settings.DEBUG)
+        messages.success(request, _("Obrigado pelo comentário!"))
+    else:
+        messages.success(request, _("Obrigado pelo comentário @%(username)s!") % {"username": request.user.username})
+
+    return response
 
 def profile(request):
     activate(request.LANGUAGE_CODE)
     user = request.user
     if request.method == "POST":
-        username = request.POST.get("username")
-        email = request.POST.get("email")
-        password = request.POST.get("password")
+        if request.user.is_authenticated:
+            username = request.POST.get("username")
+            email = request.POST.get("email")
+            password = request.POST.get("password")
 
-        if username and username != user.username:
-            user.username = username
-        if email and email != user.email:
-            user.email = email
-        if password:
-            user.set_password(password)
-            update_session_auth_hash(request, user)
-        messages.success(request, _("Alterações feitas com sucesso!"))
-        user.save()
+            if username and username != user.username:
+                user.username = username
+            if email and email != user.email:
+                user.email = email
+            if password:
+                user.set_password(password)
+                update_session_auth_hash(request, user)
+            messages.success(request, _("Alterações feitas com sucesso!"))
+            user.save()
+        else:
+            return redirect("core:profile")
 
     if request.user.is_authenticated:
-        feedbacks = request.user.feedbacks.all()
-        comments = request.user.comments.all()
+        feedbacks = request.user.feedbacks.filter(deleted=False).order_by("-created_at")
+        comments = request.user.comments.filter(deleted=False).order_by("-createdat")
     else:
         feedback_ids = request.session.get("anon_feedback_ids", [])
-        feedbacks = Feedback.objects.filter(id__in=feedback_ids)
+        feedbacks = Feedback.objects.filter(id__in=feedback_ids,deleted=False) if feedback_ids else Feedback.objects.none()
         comment_ids = request.session.get("anon_comment_ids", [])
-        comments = Comment.objects.filter(id__in=comment_ids)
+        comments = Comment.objects.filter(id__in=comment_ids, deleted=False) if comment_ids else Comment.objects.none()
 
     return render(request, 'core/pages/profile.html', {
         'bug_form': BugForm(),
@@ -426,8 +456,18 @@ def profile(request):
 def update_feedback(request, feedback_id):
     feedback = get_object_or_404(Feedback, pk=feedback_id)
     if request.method == "POST":
-        content = request.POST.get('content')
-        feedback.content = content
+        allowed = False
+        if request.user.is_authenticated and feedback.user_id == request.user.id:
+            allowed = True
+        else:
+            visitor_id = request.COOKIES.get("visitor_id")
+            if visitor_id and feedback.anon_uuid == visitor_id:
+                allowed = True
+        if not allowed:
+            messages.error(request, _("Você não tem permissão para editar este feedback"))
+            return redirect("core:profile")
+        
+        feedback.content = request.POST.get('content')
         feedback.save()
         messages.success(request, _('Feedback atualizado com sucesso'))
     return redirect("core:profile")
@@ -435,15 +475,44 @@ def update_feedback(request, feedback_id):
 def delete_feedback(request, feedback_id):
     feedback = get_object_or_404(Feedback, pk=feedback_id)
     if request.method == "POST":
-        feedback.delete()
+        allowed = False
+        if request.user.is_authenticated and feedback.user_id == request.user.id:
+            allowed = True
+        else:
+            visitor_id = request.COOKIES.get("visitor_id")
+            if visitor_id and feedback.anon_uuid == visitor_id:
+                allowed = True
+        if not allowed:
+            messages.error(request, _("Você não tem permissão para deletar feedback"))
+            return redirect("core:profile")
+        
+        feedback.deleted = True
+        feedback.save()
+
+        if not request.user.is_authenticated:
+            feedbacks_ids = request.session.get("anon_feedback_ids", [])
+            if feedback.id in feedbacks_ids:
+                feedbacks_ids.remove(feedback.id)
+                request.session["anon_feedback_ids"] = feedbacks_ids
         messages.success(request, _('Feedback removido com sucesso'))
     return redirect("core:profile")
 
 def update_comment(request, comment_id):
     comment = get_object_or_404(Comment, pk=comment_id)
     if request.method == "POST":
-        content = request.POST.get('content')
-        comment.content = content
+        allowed = False
+        if request.user.is_authenticated and comment.user_id == request.user.id:
+            allowed = True
+        else:
+            visitor_id = request.COOKIES.get("visitor_id")
+            if visitor_id and comment.anon_uuid == visitor_id:
+                allowed = True
+            
+        if not allowed:
+            messages.error(request,_("Você não tem permissão para editar este comentário"))
+            return redirect("core:profile")
+        
+        comment.content = request.POST.get('content')
         comment.save()
         messages.success(request, _('Comentário atualizado com sucesso'))
     return redirect("core:profile")
@@ -451,8 +520,27 @@ def update_comment(request, comment_id):
 def delete_comment(request, comment_id):
     comment = get_object_or_404(Comment, pk=comment_id)
     if request.method == "POST":
-        comment.delete()
+        allowed = False
+        if request.user.is_authenticated and comment.user_id == request.user.id:
+            allowed = True
+        else:
+            visitor_id = request.COOKIES.get('visitor_id')
+            if visitor_id and comment.anon_uuid == visitor_id:
+                allowed = True
+        if not allowed:
+            messages.error(request, _("Você não tem permissão para deletar comentário"))
+            return redirect("core:profile")
+        
+        comment.deleted = True
+        comment.content = request.POST.get('content')
+        comment.save()
         messages.success(request, _('Comentário removido com sucesso'))
+
+        if not request.user.is_authenticated:
+            comments_ids = request.session.get("anon_comment_ids", [])
+            if comment.id in comments_ids:
+                comments_ids.remove(comment.id)
+                request.session["anon_comment_ids"] = comments_ids
     return redirect("core:profile")
 
 @login_required
@@ -467,7 +555,7 @@ def logout(request):
 
 def test_error_500(request):
     1 / 0
-    return HttpResponse('Deu ruim puto')
+    return HttpResponse('Deu ruim')
 
 #Futuramente
 # def blog(request):
