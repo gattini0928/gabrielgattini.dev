@@ -62,7 +62,7 @@ def login_and_signup(request):
     login_form = LoginForm()
     signup_form = SignUpForm()
     if request.method == 'POST':
-        form_type = request.POST.get('form-type', '').lower()
+        form_type = request.POST.get('form-type', '').lower() # Aqui não faz sentido usar form_cleaned_data.get eu acho
         if form_type == 'login':
             login_form = LoginForm(request.POST)
             signup_form = SignUpForm()
@@ -110,7 +110,7 @@ def update_profile_picture(request):
 def forgot_password(request):
     activate(request.LANGUAGE_CODE)
     if request.method == 'POST':
-        email = request.POST.get('email')
+        email = request.POST.get('email', '').strip()
         user = User.objects.filter(email=email).first()
         if user:
             token = default_token_generator.make_token(user)
@@ -301,7 +301,7 @@ def bug(request):
             bug = form.save(commit=False)
             if request.user.is_authenticated:
                 bug.user = request.user
-            bug.content = request.POST.get("content")
+            bug.content = form.cleaned_data["content"].strip()
             bug.save()
 
             # Atualiza a sessão para anônimos
@@ -333,7 +333,8 @@ def bug(request):
             else:
                 messages.success(request, _("Obrigado pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!"))
         else:
-            request.session["form_errors"] = {"form_name":"bug", "post":request.POST.dict()}
+            post = {k: v.strip() if isinstance(v, str) else v for k, v in request.POST.items()}
+            request.session["form_errors"] = {"form_name":"bug", "post":post}
     else:
         form = BugForm()
     return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
@@ -345,7 +346,8 @@ def comment(request):
 
     form = CommentForm(request.POST)
     if not form.is_valid():
-        request.session["form_errors"] = {"form_name":"comment", "post":request.POST.dict()}
+        post = {k: v.strip() if isinstance(v, str) else v for k, v in request.POST.items()}
+        request.session["form_errors"] = {"form_name":"comment", "post":post}
         return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
 
     now = timezone.now()
@@ -364,7 +366,7 @@ def comment(request):
         # salva comentário do user
         comment = form.save(commit=False)
         comment.user = request.user
-        comment.content = request.POST.get("content")
+        comment.content = form.cleaned_data["content"].strip()
         comment.save()
 
     else:
@@ -385,7 +387,7 @@ def comment(request):
         # salva comentário anônimo
         comment = form.save(commit=False)
         comment.anon_uuid = visitor_id
-        comment.content = request.POST.get("content")
+        comment.content = form.cleaned_data["content"].strip()
         comment.save()
 
         # guarda o id na sessão pra mostrar no profile
@@ -421,9 +423,9 @@ def profile(request):
     user = request.user
     if request.method == "POST":
         if request.user.is_authenticated:
-            username = request.POST.get("username")
-            email = request.POST.get("email")
-            password = request.POST.get("password")
+            username = request.POST.get("username",'').strip()
+            email = request.POST.get("email", '').strip()
+            password = request.POST.get("password", '').strip()
 
             if username and username != user.username:
                 user.username = username
@@ -465,7 +467,7 @@ def update_feedback(request, feedback_id):
             messages.error(request, _("Você não tem permissão para editar este feedback"))
             return redirect("core:profile")
         
-        feedback.content = request.POST.get('content')
+        feedback.content = request.POST.get('content', "").strip()
         feedback.save()
         messages.success(request, _('Feedback atualizado com sucesso'))
     return redirect("core:profile")
@@ -510,7 +512,7 @@ def update_comment(request, comment_id):
             messages.error(request,_("Você não tem permissão para editar este comentário"))
             return redirect("core:profile")
         
-        comment.content = request.POST.get('content')
+        comment.content = request.POST.get('content', "").strip()
         comment.save()
         messages.success(request, _('Comentário atualizado com sucesso'))
     return redirect("core:profile")

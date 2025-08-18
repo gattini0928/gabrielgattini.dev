@@ -10,10 +10,8 @@
       <form action="{% url 'core:comment' %}" id="feedback-form" method="post">
         {% csrf_token %}
         <label for="feedback">{% trans "Comentário" %}</label>
-        <textarea class="textare js-textarea" name="content" id="feedback"
-          placeholder="{% trans 'Descreva o que achou até aqui.' %}" maxlength="2000" oninput="update()">
-          {{comment_form.content.value|default_if_none:""}}
-        </textarea>
+        <textarea class="textarea js-textarea" name="content" id="feedback"
+          placeholder="{% trans 'Descreva o que achou até aqui.' %}" maxlength="2000" oninput="update()">{{comment_form.content.value|default_if_none:""}}</textarea>
         <div class="js-char-count">0 / 2000</div>
           {% if comment_form.content.errors %}
             <div class="form-error">{{comment_form.content.errors.0}}</div>
@@ -29,10 +27,8 @@
       <form action="{% url 'core:bug' %}" id="bug-report-form" method="post">
         {% csrf_token %}
         <label for="bug-report">{% trans "Reportar Bug" %}</label>
-        <textarea class="textare js-textarea" name="content" id="bug-report"
-          placeholder="{% trans 'Descreva com detalhes o erro que você encontrou.' %}" maxlength="2000" oninput="update()">
-          {{bug_form.content.value|default_if_none:""}}
-        </textarea>
+        <textarea class="textarea js-textarea" name="content" id="bug-report"
+          placeholder="{% trans 'Descreva com detalhes o erro que você encontrou.' %}" maxlength="2000" oninput="update()">{{bug_form.content.value|default_if_none:""}}</textarea>
           <div class="js-char-count">0 / 2000</div>
             {% if bug_form.content.errors %}
               <div class="form-error">{{ bug_form.content.errors.0 }}</div>

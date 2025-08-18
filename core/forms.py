@@ -95,8 +95,11 @@ class BugForm(forms.ModelForm):
         fields = ["content"]
 
     def clean_content(self):
-        content = self.cleaned_data.get('content')
-        if len(content) > 1500:
+        content = self.cleaned_data.get('content', "")
+        if content is None:
+            content = _("O usuário não mandou nenhum detalhe do bug")
+        content = content.strip()
+        if len(content) > 2000:
             raise ValidationError(_("Descreva o bug de forma mais organizada e resumida"))
         return content
     
@@ -106,8 +109,11 @@ class CommentForm(forms.ModelForm):
         fields = ["content"]
 
     def clean_content(self):
-        content = self.cleaned_data.get('content')
-        if len(content) > 1500:
+        content = self.cleaned_data.get('content', "")
+        if content is None:
+            content = _("Comentário Vazio")
+        content = content.strip()
+        if len(content) > 2000:
             raise ValidationError(_("Seu comentário ultrapassou o tamanho máximo de caracteres"))
         return content
 
@@ -123,7 +129,9 @@ class FeedbackProjectForm(forms.ModelForm):
         return rating
     
     def clean_content(self):
-        content = self.cleaned_data.get('content')
+        content = self.cleaned_data.get('content', "")
+        if content is None:
+            content = _("Feedback sem conteúdo")
         if len(content) > 2000:
             raise ValidationError(_("Seu feedback ultrapassou o tamanho máximo de caracteres"))
         return content

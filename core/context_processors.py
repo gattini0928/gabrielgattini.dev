@@ -9,7 +9,8 @@ def global_forms(request):
     session_err = request.session.pop('form_errors', None)
     if session_err:
         name = session_err.get("form_name")
-        post = session_err.get("post", {})
+        post = session_err.get("post", {}) or {}
+        post = {k: v.strip() if isinstance(v, str) else v for k, v in request.POST.items()}
         if name == "comment":
             comment_form = CommentForm(post)
             comment_errors = comment_form.errors
