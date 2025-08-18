@@ -42,8 +42,8 @@ def homepage(request):
     user_notifications = []
     if request.user.is_authenticated:
         user_notifications = Notification.objects.filter(usernotification__user=request.user, usernotification__seen=False).order_by("-created_at")
-    return render(request, 'core/pages/homepage.html', {'projects':projects, "notifications":user_notifications, 'bug_form': BugForm(),
-        'comment_form': CommentForm(),})
+    return render(request, 'core/pages/homepage.html', 
+        {'projects':projects, "notifications":user_notifications})
 
 @require_POST
 @login_required
@@ -96,9 +96,7 @@ def login_and_signup(request):
     context = {'form_type': form_type, 
                'login_form':login_form, 
                'signup_form':signup_form,
-                'signup_errors':signup_errors,
-               'bug_form': BugForm(),
-        'comment_form': CommentForm(), }
+                'signup_errors':signup_errors, }
     return render(request, 'core/pages/forms.html', context)        
 
 def update_profile_picture(request):
@@ -259,8 +257,6 @@ def project(request, project_id, slug):
         form = FeedbackProjectForm()
     return render(request, 'core/pages/project.html', {
         'project': project,
-        'bug_form': BugForm(),
-        'comment_form': CommentForm(),
         'feedback_form': form,
         'LANGUAGE_CODE': request.LANGUAGE_CODE,
         'form_errors': form_errors,
@@ -336,6 +332,8 @@ def bug(request):
                 messages.success(request, _("Obrigado @%(username)s pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!") % {"username":request.user.username})
             else:
                 messages.success(request, _("Obrigado pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!"))
+        else:
+            request.session["form_errors"] = {"form_name":"bug", "post":request.POST.dict()}
     else:
         form = BugForm()
     return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
@@ -347,6 +345,7 @@ def comment(request):
 
     form = CommentForm(request.POST)
     if not form.is_valid():
+        request.session["form_errors"] = {"form_name":"comment", "post":request.POST.dict()}
         return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
 
     now = timezone.now()
@@ -448,8 +447,6 @@ def profile(request):
         comments = Comment.objects.filter(id__in=comment_ids, deleted=False) if comment_ids else Comment.objects.none()
 
     return render(request, 'core/pages/profile.html', {
-        'bug_form': BugForm(),
-        'comment_form': CommentForm(),
         'feedbacks': feedbacks,
         'comments': comments,
     })
@@ -546,7 +543,7 @@ def delete_comment(request, comment_id):
 @login_required
 def logout(request):
     user = request.user
-    messages.success(request, _('%(username)s você foi deslogado com sucesso')
+    messages.info(request, _('%(username)s você foi deslogado com sucesso')
                       % {'username': user.username})
     django_logout(request)
     return render(request, 'core/pages/forms.html', {

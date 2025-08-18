@@ -5,7 +5,6 @@ from django.utils import translation
 from django.utils.text import slugify
 from django.shortcuts import get_object_or_404
 
-
 class User(AbstractUser):
     email = models.EmailField(unique=True)
     profile_picture = models.ImageField(upload_to='profile_pictures/', blank=True, default='profile_pictures/default.jpg')
@@ -32,9 +31,9 @@ class Project(models.Model):
     description_en = models.TextField(default='No description')
     technologies = models.ManyToManyField("Technology", related_name='projects')
     code_url = models.URLField(null=True, blank=True)
-    frontend = models.TextField(blank=True, null=True)
-    backend = models.TextField(blank=True, null=True)
-    introduction = models.TextField(blank=True, null=True)
+    frontend = models.TextField(blank=True, null=False)
+    backend = models.TextField(blank=True, null=False)
+    introduction = models.TextField(blank=True, null=False)
     created_at = models.DateTimeField(auto_now_add=True)
     status = models.BooleanField(default=False)
 
@@ -87,7 +86,7 @@ class Project(models.Model):
 class Feedback(models.Model):
     RATING_CHOICES = [(i, str(i)) for i in range(6)]
     rating = models.IntegerField(choices=RATING_CHOICES, null=True, blank=True, default=0)
-    content = models.TextField(max_length=2000,null=True, blank=True)
+    content = models.TextField(max_length=2000,null=False, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(User, on_delete=models.SET_NULL, related_name='feedbacks', blank=True, null=True)
     project = models.ForeignKey(Project, on_delete=models.CASCADE, related_name='feedbacks')
@@ -114,7 +113,7 @@ class Technology(models.Model):
         return self.name
 
 class Bug(models.Model):
-    content = models.TextField(max_length=500)
+    content = models.TextField(max_length=2000, blank=True, null=False)
     created_at = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(User, on_delete=models.SET_NULL, related_name='bugs', blank=True, null=True)
 
@@ -122,7 +121,7 @@ class Bug(models.Model):
         return self.content
 
 class Comment(models.Model):
-    content = models.TextField(max_length=1500)
+    content = models.TextField(max_length=2000, blank=True, null=False)
     created_at = models.DateTimeField(auto_now_add=True)
     user = models.ForeignKey(User, on_delete=models.SET_NULL, related_name='comments', blank=True, null=True)
     anon_uuid = models.CharField(max_length=36, null=True, blank=True, db_index=True)
@@ -169,7 +168,7 @@ class BlogPost(models.Model):
     title = models.CharField(max_length=200)
     content = models.TextField()
     image = models.ImageField(upload_to='blog_images/', blank=True, null=True)
-    video_iframe = models.TextField(blank=True, null=True)  # pode armazenar o embed do YouTube
+    video_iframe = models.TextField(blank=True, null=False, default="")
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

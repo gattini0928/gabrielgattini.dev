@@ -94,10 +94,22 @@ class BugForm(forms.ModelForm):
         model = Bug
         fields = ["content"]
 
+    def clean_content(self):
+        content = self.cleaned_data.get('content')
+        if len(content) > 1500:
+            raise ValidationError(_("Descreva o bug de forma mais organizada e resumida"))
+        return content
+    
 class CommentForm(forms.ModelForm):
     class Meta:
         model = Comment
         fields = ["content"]
+
+    def clean_content(self):
+        content = self.cleaned_data.get('content')
+        if len(content) > 1500:
+            raise ValidationError(_("Seu comentário ultrapassou o tamanho máximo de caracteres"))
+        return content
 
 class FeedbackProjectForm(forms.ModelForm):
     class Meta: 

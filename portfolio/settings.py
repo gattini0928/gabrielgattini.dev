@@ -46,6 +46,10 @@ INSTALLED_APPS = [
     "allauth.socialaccount.providers.google"
 ]
 
+# Deploy
+# INSTALLED_APPS += ['cloudinary', 'cloudinary_storage']
+# DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+
 SOCIALACCOUNT_PROVIDERS = {
     "google": {
         "APP": {
@@ -104,6 +108,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'core.context_processors.global_forms',
             ],
         },
     },
