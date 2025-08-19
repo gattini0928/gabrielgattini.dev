@@ -4,7 +4,7 @@ from django.contrib.auth import get_user_model
 from django.utils.translation import gettext_lazy as _
 User = get_user_model()
 
-def validate_username(username):
+def validate_username(username, exclude_pk=None):
     """
     Validador customizado para verificar nomes de usuário duplicados ou inválidos.
     Retorna o username "limpo" (strip).
@@ -32,18 +32,21 @@ def validate_username(username):
             _('O nome de usuário deve ter pelo menos 6 caracteres'))
 
     # Verifica se o nome de usuário é muito longo
-    if len(username) > 30:
+    if len(username) > 25:
         raise ValidationError(
-            _('O nome de usuário deve ter no máximo 30 caracteres'))
+            _('O nome de usuário deve ter no máximo 25 caracteres'))
 
-    if User.objects.filter(username__iexact=username_clean).exists():
+    qs = User.objects.filter(username__iexact=username_clean)
+    if exclude_pk:
+        qs = qs.exclude(pk=exclude_pk)
+    if qs.exists():
         raise ValidationError(
             _('%(username)s is already in use'),
             params={'username': username_clean},
         )
     return username_clean
 
-def validate_email(email):
+def validate_email(email, exclude_pk=None):
     """
     Validador customizado para verificar e-mails duplicados e domínios permitidos.
     """
@@ -66,10 +69,13 @@ def validate_email(email):
         raise ValidationError(
             'Digite um e-mail com domínio permitido (ex: gmail.com, outlook.com).')
 
-    # Verifica se o e-mail já está em uso
-    if User.objects.filter(email__iexact=email_clean.strip()).exists():
+    qs = User.objects.filter(email__iexact=email_clean)
+    if exclude_pk:
+        qs = qs.exclude(pk=exclude_pk)
+    if qs.exists:
         raise ValidationError(
             _('%(email)s is already in use'),
             params={'email': email_clean},
         )
+
     return email_clean

@@ -475,24 +475,40 @@ def comment(request):
 def profile(request):
     activate(request.LANGUAGE_CODE)
     user = request.user
+    form_errors = {}
+    PASSWORD_CHANGE_BLOCK_DAYS = 14
+    days_left = None
+    form = ProfileForm(instance=user)
     if request.method == "POST":
-        if request.user.is_authenticated:
-            username = request.POST.get("username",'').strip()
-            email = request.POST.get("email", '').strip()
-            password = request.POST.get("password", '').strip()
-
-            if username and username != user.username:
-                user.username = username
-            if email and email != user.email:
-                user.email = email
-            if password:
-                user.set_password(password)
-                update_session_auth_hash(request, user)
-            messages.success(request, _("Alterações feitas com sucesso!"))
-            user.save()
-        else:
+        if not request.user.is_authenticated:
             return redirect("core:profile")
+        form = ProfileForm(request.POST, instance=user)
+        if form.is_valid():
+            user_obj = form.save(commit=False)
+            password = form.cleaned_data["password"]
+            if password:
+                if user_obj.last_password_change:
+                    elapsed = timezone.now() - user_obj.last_password_change
+                else:
+                    elapsed = timedelta(days=9999)
 
+                if elapsed < timedelta(days=PASSWORD_CHANGE_BLOCK_DAYS):
+                    remaining = timedelta(days=PASSWORD_CHANGE_BLOCK_DAYS) - elapsed
+                    days = remaining.days
+                    hours = remaining.seconds // 3600
+                    form.add_error("password", _("Você só poderá alterar a senha novamente em %(days)d dias e %(hours)d") % {"days":days, "hours":hours} )
+                else:
+
+                    user_obj.set_password(password)
+                    user_obj.last_password_change = timezone.now()
+                    user_obj.save()
+                    update_session_auth_hash(request,user)
+                    messages.success(request,_("Senha Atualizada com Sucesso"))
+            else:
+                user_obj.save()
+                messages.success(request,_("Alterações feitas com sucesso"))
+                return redirect("core:profile")
+            
     if request.user.is_authenticated:
         feedbacks = request.user.feedbacks.filter(deleted=False).order_by("-created_at")
         comments = request.user.comments.filter(deleted=False).order_by("-created_at")
@@ -502,9 +518,18 @@ def profile(request):
         comment_ids = request.session.get("anon_comment_ids", [])
         comments = Comment.objects.filter(id__in=comment_ids, deleted=False) if comment_ids else Comment.objects.none()
 
+    if user.is_authenticated and user.last_password_change and days_left is None:
+        elapsed = timezone.now() - user.last_password_change
+        if elapsed < timedelta(days=PASSWORD_CHANGE_BLOCK_DAYS):
+            remaining = timedelta(days=PASSWORD_CHANGE_BLOCK_DAYS) - elapsed
+            days_left = remaining.days
+        else:
+            days_left = 0
     return render(request, 'core/pages/profile.html', {
         'feedbacks': feedbacks,
         'comments': comments,
+        'form':form,
+        'days_left':days_left,
     })
 
 def update_feedback(request, feedback_id):

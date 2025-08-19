@@ -17,8 +17,8 @@ msgstr "O nome de usuário não pode conter espaços"
 msgid "Username must be at least 6 characters long"
 msgstr "O nome de usuário deve ter pelo menos 6 caracteres"
 
-msgid "Username must be at most 30 characters long"
-msgstr "O nome de usuário deve ter no máximo 30 caracteres"
+msgid "Username must be at most 25 characters long"
+msgstr "O nome de usuário deve ter no máximo 25 caracteres"
 
 msgid "%(username)s is already in use"
 msgstr "%(username)s já está em uso"
@@ -623,3 +623,4 @@ msgstr "Obrigado {{ username }} por me reportar um bug no site! Você acabou de 
 
 msgid "I am already taking the necessary steps to fix this bug."
 msgstr "Já estou providenciando as medidas necessárias para consertar este bug."
+

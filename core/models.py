@@ -4,11 +4,17 @@ from django.contrib.auth.models import AbstractUser
 from django.utils import translation
 from django.utils.text import slugify
 from django.shortcuts import get_object_or_404
+from django.utils import timezone
 
 class User(AbstractUser):
     email = models.EmailField(unique=True)
     profile_picture = models.ImageField(upload_to='profile_pictures/', blank=True, default='profile_pictures/default.jpg')
     notifications = models.ManyToManyField("Notification", through='UserNotification', related_name="notified_users")
+    last_password_change = models.DateTimeField(null=True, blank=True)
+
+    def mark_password_changed(self):
+        self.last_password_change = timezone.now()
+        self.save(update_fields=["last_password_change"])
 
     def unseen_notifications_count(self):
         return self.user_notifications.filter(seen=False).count()

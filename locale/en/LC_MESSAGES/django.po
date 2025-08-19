@@ -20,8 +20,8 @@ msgid "O nome de usuário deve ter pelo menos 6 caracteres"
 msgstr "Username must be at least 6 characters long"
 
 #: .\core\form_validators.py:24
-msgid "O nome de usuário deve ter no máximo 30 caracteres"
-msgstr "Username must be at most 30 characters long"
+msgid "O nome de usuário deve ter no máximo 25 caracteres"
+msgstr "Username must be at most 25 characters long"
 
 #: .\core\form_validators.py:28
 msgid "%(username)s já está em uso"

@@ -46,12 +46,18 @@
       {% csrf_token %}
       <div class="edit-infos">
         <div class="inputs-labels">
-          <input class="input" type="text" name="username" required placeholder=" " value="{{ user.username }}">
+          <input class="input" type="text" name="username" placeholder=" " value="{{ form.username.value|default:user.username}}">
           <label class="label" for="username">{% trans 'Nome de usuário' %}:</label>
+          {% for err in  form.username.errors %}
+            <div class="form-error">{{err}}</div>
+          {% endfor %}
         </div>
         <div class="inputs-labels">
-          <input class="input" type="email" name="email" required placeholder=" " value="{{ user.email }}">
+          <input class="input" type="email" name="email" placeholder=" " value="{{ form.email.value|default:user.email }}">
           <label class="label" for="email">Email:</label>
+          {% for err in form.email.errors %}
+            <div class="form-error">{{err}}</div>
+          {% endfor %}
         </div>
         <div class="inputs-labels">
           <div class="password-and-eye">
@@ -59,6 +65,9 @@
             <i class="fa-solid fa-eye" aria-hidden="true" role="img"></i>
             <i class="fa-solid fa-eye-slash" aria-hidden="true" role="img"></i>
             <label class="label" for="password" data-text="{% trans 'Atualizar' %}">{% trans 'Alterar Senha' %}</label>
+          {% for err in form.password.errors %}
+            <div class="form-error">{{err}}</div>
+          {% endfor %}
           </div>
           <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}">
             <i class="fa-solid fa-pen-to-square"></i>
@@ -66,6 +75,13 @@
         </div>
       </div>
     </form>
+    {% if days_left %}
+    <div class="password-change-time">
+      <span class="days-left">
+        {% trans "Você poderá trocar a senha em" %}{{days_left}}{% trans "dias" %}
+      </span>
+    </div>
+    {% endif %}
     {% else %}
       <div class="img-wrapper anonymous">
         <img id="profile-img" src="{% static 'images/default.jpg' %}" alt="Foto de perfil anonima">

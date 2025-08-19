@@ -60,19 +60,56 @@ class SignUpForm(forms.ModelForm):
         email = cleaned_data.get("email")
 
         if username and email:
-            norm_username = username.strip().casefold()
-            norm_email = email.strip().casefold()
-            if norm_username == norm_email:
+            if username.strip().casefold() == email.strip().casefold():
                 self.add_error('username', _('Nome de Usuário e E-mail não podem ser iguais'))
 
         if password and confirm_password and password != confirm_password:
             self.add_error('confirm_password', _('As senhas não conferem'))
         if password:
+            if username:
+                self.instance.username = username
+            if email:
+                self.instance.email = email
             try:
-                validate_password(password)
+                validate_password(password, user=self.instance)
             except ValidationError as e:
                 self.add_error('password', e)
+        return cleaned_data
 
+class ProfileForm(forms.ModelForm):
+    password = forms.CharField(required=False)
+    class Meta:
+        model = User
+        fields = ['username', 'email', 'password']
+
+    def clean_username(self):
+        username = self.cleaned_data.get('username')
+        if not username:
+            return username
+        return validate_password(username, exclude_pk=getattr(self.instance, 'pk', None))
+
+    def clean_email(self):
+        email = self.cleaned_data.get('email')
+        if not email:
+            return email
+        return validate_email(email, exclude_pk=getattr(self.instance, 'pk', None))
+
+    def clean(self):
+        cleaned_data = super().clean()
+        password = cleaned_data.get('password')
+        username = cleaned_data.get("username")
+        email = cleaned_data.get("email")
+
+        if username and email:
+            if username.strip().casefold() == email.strip().casefold():
+                self.add_error('username', _('Nome de Usuário e E-mail não podem ser iguais'))
+        if password:
+            try:
+                validate_password(password, user=self.instance)
+            except ValidationError as e:
+                self.add_error('password', e)
+        return cleaned_data
+    
 class ResetPasswordForm(forms.Form):
     password = forms.CharField()
     confirm_password = forms.CharField()
