@@ -332,6 +332,9 @@ msgstr "Obrigado pelo seu feedback @%(username)s"
 msgid "Thanks @%(username)s for your help, the bug has been sent to Gabriel and will be fixed soon!"
 msgstr "Obrigado @%(username)s pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!"
 
+msgid "Thanks for your help, the bug has been sent to Gabriel and will be fixed soon!"
+msgstr "Obrigado pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!"
+
 #: .\core\views.py:338
 msgid "Thanks @%(username)s for your comment!"
 msgstr "Obrigado pelo comentário @%(username)s!"
@@ -582,3 +585,20 @@ msgstr "Você não tem permissão para editar este feedback"
 msgid "You do not have permission to edit this comment"
 msgstr "Você não tem permissão para editar este comentário"
 
+msgid "Your feedback exceeded the maximum character length."
+msgstr "Seu feedback ultrapassou o tamanho máximo de caracteres"
+
+msgid "Describe the bug in a more organized and concise way"
+msgstr "Descreva o bug de forma mais organizada e resumida"
+
+msgid "Your comment exceeded the maximum character length"
+msgstr "Seu comentário ultrapassou o tamanho máximo de caracteres"
+
+msgid "The user did not send any details about the bug"
+msgstr "O usuário não mandou nenhum detalhe do bug"
+
+msgid "Comentário Vazio"
+msgstr "Empty Comment"
+
+msgid "Feedback without content"
+msgstr "Feedback sem conteúdo"

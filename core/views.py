@@ -29,11 +29,14 @@ from django.http import HttpResponse
 from threading import Thread
 from .utils.emails.emails import send_email_async
 from .utils.client_ip.get_client_ip import get_client_ip
+from .utils.regex_content.normalize import normalize_text_for_form
 import uuid
 from django.core.cache import cache
 from django.http import Http404
 from django.core.exceptions import PermissionDenied, SuspiciousFileOperation
+import logging
 
+logger = logging.getLogger(__name__)
 load_dotenv()
 
 def homepage(request):
@@ -164,6 +167,8 @@ def password_reseted(request):
 def project(request, project_id, slug):
     activate(request.LANGUAGE_CODE)
     project = Project.get_by_id_and_lang_slug(project_id, slug)
+    first_error = None
+    feedback_form = FeedbackProjectForm()
     form_errors = {}
     if request.method == "POST":
         ip = get_client_ip(request)
@@ -179,8 +184,11 @@ def project(request, project_id, slug):
         post_data = request.POST.copy()
         post_data['rating'] = rating_value
 
-        form = FeedbackProjectForm(post_data)
-        if form.is_valid():
+        if 'content' in post_data:
+            post_data["content"] = normalize_text_for_form(post_data.get("content", ""))
+
+        feedback_form = FeedbackProjectForm(post_data)
+        if feedback_form.is_valid():
             # --- obter visitor_id do cookie (se houver) ---
             visitor_id = request.COOKIES.get('visitor_id')
 
@@ -197,7 +205,7 @@ def project(request, project_id, slug):
 
             try:
                 with transaction.atomic():
-                    feedback = form.save(commit=False)
+                    feedback = feedback_form.save(commit=False)
                     if request.user.is_authenticated:
                         feedback.user = request.user
                     else:
@@ -210,21 +218,28 @@ def project(request, project_id, slug):
                     feedback.save()
                     # Incremetando contagem de ip apenas após success
                     cache.set(key, count + 1, timeout=window)
-
+                    #Mensagem de e-mail ao usuário
+                    messages.success(request, _("Obrigado pelo seu feedback @%(username)s") % {"username": request.user.username})
+                    #     message = render_to_string('core/emails/thanks_feedback.html', {
+                    #     'user': request.user,
+                    #     })
+                    #     text_content = strip_tags(message)
+                    #     email_content = EmailMultiAlternatives(
+                    #     'Agradecimento pelo Feedback', text_content, settings.DEFAULT_FROM_EMAIL, [request.user.email])
+                    #     email_content.attach_alternative(message, 'text/html')
+                    #     t2 = Thread(target=send_email_async, args=(email_content,))
+                    #     t2.start()
                 if not request.user.is_authenticated:
                     feedback_ids = request.session.get('anon_feedback_ids', [])
                     # evita duplicatas
                     if feedback.id not in feedback_ids:
                         feedback_ids.append(feedback.id)
                         request.session['anon_feedback_ids'] = feedback_ids
-
                     # mensagens
-                    if request.user.is_authenticated:
-                        messages.success(request, _("Obrigado pelo seu feedback @%(username)s") % {"username": request.user.username})
                     else:
                         messages.success(request, _("Obrigado pelo seu feedback!"))
 
-                    # envio de e-mail (mantive seu código)
+                    # envio de e-mail para mim
                     subject = f"⭐ {request.user.username if request.user.is_authenticated else 'Anônimo'}"
                     message = (
                         f"Novo feedback para o projeto: {project.name_translated}\n"
@@ -250,14 +265,18 @@ def project(request, project_id, slug):
                 response.set_cookie('visitor_id', visitor_id, max_age=60*60*24*365,
                                     httponly=True, samesite='Lax')
             return response
-
         else:
-            form_errors = form.errors
+            logger.warning("Feedback form invalid: %s", feedback_form.errors.as_json())
+            for errs in feedback_form.errors.values():
+                first_error = errs[0]
+                break
+            form_errors = feedback_form.errors
+            messages.error(request, first_error or _("Formulário Inválido"))
     else:
-        form = FeedbackProjectForm()
+        feedback_form = FeedbackProjectForm()
     return render(request, 'core/pages/project.html', {
         'project': project,
-        'feedback_form': form,
+        'feedback_form': feedback_form,
         'LANGUAGE_CODE': request.LANGUAGE_CODE,
         'form_errors': form_errors,
     })
@@ -301,16 +320,15 @@ def bug(request):
             bug = form.save(commit=False)
             if request.user.is_authenticated:
                 bug.user = request.user
-            bug.content = form.cleaned_data["content"].strip()
+            bug.content = form.cleaned_data['content']
             bug.save()
-
             # Atualiza a sessão para anônimos
             if not request.user.is_authenticated:
                 recent_bug_ids.append(bug.id)
                 request.session["anon_bug_ids"] = recent_bug_ids
 
             subject = f"🐞 Novo Bug Reportado por {request.user.username if request.user.is_authenticated else 'Anônimo'}"
-            message = f"Descrição do Bug:\n\n{bug.content}"
+            message = f"Descrição do Bug:\n\n{bug.content.replace("", " ")}"
 
             # destinatário como lista; tenta pegar da env, senão usa DEFAULT_FROM_EMAIL
             recipient = os.getenv("EMAIL_HOST_USER") or settings.DEFAULT_FROM_EMAIL
@@ -330,11 +348,27 @@ def bug(request):
             
             if request.user.is_authenticated:
                 messages.success(request, _("Obrigado @%(username)s pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!") % {"username":request.user.username})
+                
+                message = render_to_string('core/emails/thanks_bug.html', {
+                'user': request.user,
+                })
+                text_content = strip_tags(message)
+                email_content = EmailMultiAlternatives(
+                'Agradecimento pelo Bug Reportado', text_content, settings.DEFAULT_FROM_EMAIL, [request.user.email])
+                email_content.attach_alternative(message, 'text/html')
+                t2 = Thread(target=send_email_async, args=(email_content,))
+                t2.start()
             else:
                 messages.success(request, _("Obrigado pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!"))
         else:
+            logger.warning("Bug form invalid: %s", form.errors.as_json())
             post = {k: v.strip() if isinstance(v, str) else v for k, v in request.POST.items()}
             request.session["form_errors"] = {"form_name":"bug", "post":post}
+            first_error = None
+            for errs in form.errors.values():
+                first_error = errs[0]
+                break
+            messages.error(request, first_error or _("Formulário Inválido"))
     else:
         form = BugForm()
     return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
@@ -346,8 +380,14 @@ def comment(request):
 
     form = CommentForm(request.POST)
     if not form.is_valid():
+        logger.warning("Comment form invalid: %s", form.errors.as_json())
         post = {k: v.strip() if isinstance(v, str) else v for k, v in request.POST.items()}
         request.session["form_errors"] = {"form_name":"comment", "post":post}
+        first_error = None
+        for errs in form.errors.values():
+            first_error = errs[0]
+            break
+        messages.error(request, first_error or _("Formulário Inválido"))
         return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
 
     now = timezone.now()
@@ -366,9 +406,8 @@ def comment(request):
         # salva comentário do user
         comment = form.save(commit=False)
         comment.user = request.user
-        comment.content = form.cleaned_data["content"].strip()
+        comment.content = form.cleaned_data['content']
         comment.save()
-
     else:
         # ANÔNIMO: pega visitor_id do cookie (não gerar novo a cada requisição!)
         visitor_id = request.COOKIES.get('visitor_id')
@@ -387,7 +426,7 @@ def comment(request):
         # salva comentário anônimo
         comment = form.save(commit=False)
         comment.anon_uuid = visitor_id
-        comment.content = form.cleaned_data["content"].strip()
+        comment.content = form.cleaned_data["content"].strip("").replace('\r\n', '\n')
         comment.save()
 
         # guarda o id na sessão pra mostrar no profile
@@ -398,7 +437,7 @@ def comment(request):
 
     # notificar por e-mail (mantive tuas linhas)
     subject = f"📰 Novo Comentário feito por {request.user.username if request.user.is_authenticated else 'Anônimo'}"
-    message = f"Comentário:\n\n{comment.content}"
+    message = f"Comentário:\n\n{comment.content.replace('', " ")}"
     recipient = os.getenv('EMAIL_HOST_USER') or settings.DEFAULT_FROM_EMAIL
     to = [recipient]
     email = EmailMultiAlternatives(subject=subject, body=message, from_email=settings.DEFAULT_FROM_EMAIL, to=to)
@@ -415,6 +454,15 @@ def comment(request):
         messages.success(request, _("Obrigado pelo comentário!"))
     else:
         messages.success(request, _("Obrigado pelo comentário @%(username)s!") % {"username": request.user.username})
+        message = render_to_string('core/emails/thanks_bug.html', {
+            'user': request.user,
+        })
+        text_content = strip_tags(message)
+        email_content = EmailMultiAlternatives(
+        'Agradecimento pelo Bug Reportado', text_content, settings.DEFAULT_FROM_EMAIL, [request.user.email])
+        email_content.attach_alternative(message, 'text/html')
+        t2 = Thread(target=send_email_async, args=(email_content,))
+        t2.start()
 
     return response
 

@@ -20,7 +20,7 @@ def global_forms(request):
 
     return {
         "bug_form":  bug_form,
-        "content_form":comment_form,
+        "comment_form":comment_form,
         "bug_errors":bug_errors,
         "comment_errors":comment_errors,
     }

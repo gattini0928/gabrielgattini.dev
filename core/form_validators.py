@@ -36,7 +36,7 @@ def validate_username(username):
         raise ValidationError(
             _('O nome de usuário deve ter no máximo 30 caracteres'))
 
-    if User.objects.filter(username__ixact=username_clean).exists():
+    if User.objects.filter(username__iexact=username_clean).exists():
         raise ValidationError(
             _('%(username)s is already in use'),
             params={'username': username_clean},

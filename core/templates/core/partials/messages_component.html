@@ -4,7 +4,13 @@
   {% for message in messages %}
     <span class="message {{ message.tags }}-msg">
       {{message}}
+      {% if message.tags == "success" %}
       <i class="fa-solid fa-square-check" class="check"></i>
+      {% elif message.tags == "info" %}
+      <i class="fa-solid fa-circle-info" class="check"></i>
+      {% elif message.tags == "error" %}
+      <i class="fa-solid fa-circle-xmark" class="check"></i>
+      {% endif %}
     </span>
   {% endfor %}
 </div>

@@ -6,6 +6,7 @@ from django import forms
 from django.utils.translation import gettext_lazy as _
 from .models import *
 from django.contrib.auth import authenticate
+import re
 
 class LoginForm(forms.Form):
     username = forms.CharField()
@@ -90,34 +91,67 @@ class ResetPasswordForm(forms.Form):
                 self.add_error('password', e)
 
 class BugForm(forms.ModelForm):
+    content = forms.CharField(
+        required = True,
+        widget=forms.Textarea,
+        max_length=2000,
+        error_messages={
+            'max_length': _("Descreva o bug de forma mais organizada e resumida"),
+            'required': _("Feedback sem conteúdo"),
+        }
+    )
+
     class Meta:
         model = Bug
         fields = ["content"]
 
     def clean_content(self):
-        content = self.cleaned_data.get('content', "")
-        if content is None:
+        content = (self.cleaned_data.get('content') or "")
+        content = content.replace('\r\n', '\n').replace('\r', '\n')
+        content = re.sub(r'[\u200B\u200C\u200D\uFEFF]', '', content).strip()
+    
+        if content == "":
             content = _("O usuário não mandou nenhum detalhe do bug")
-        content = content.strip()
         if len(content) > 2000:
             raise ValidationError(_("Descreva o bug de forma mais organizada e resumida"))
         return content
     
 class CommentForm(forms.ModelForm):
+    content = forms.CharField(
+        required = True,
+        widget=forms.Textarea,
+        max_length=2000,
+        error_messages={
+            'max_length': _("Seu comentário ultrapassou o tamanho máximo de caracteres"),
+            'required': _("Feedback sem conteúdo"),
+        }
+    )
+
     class Meta:
         model = Comment
         fields = ["content"]
 
     def clean_content(self):
-        content = self.cleaned_data.get('content', "")
-        if content is None:
+        content = (self.cleaned_data.get('content') or "")
+        content = content.replace('\r\n', '\n').replace('\r', '\n')
+        content = re.sub(r'[\u200B\u200C\u200D\uFEFF]', '', content).strip()
+        if content == "":
             content = _("Comentário Vazio")
-        content = content.strip()
         if len(content) > 2000:
             raise ValidationError(_("Seu comentário ultrapassou o tamanho máximo de caracteres"))
         return content
 
 class FeedbackProjectForm(forms.ModelForm):
+    content = forms.CharField(
+        required = True,
+        widget=forms.Textarea,
+        max_length=2000,
+        error_messages={
+            'max_length': _("Seu feedback ultrapassou o tamanho máximo de caracteres"),
+            'required': _("Feedback sem conteúdo"),
+        }
+    )
+
     class Meta: 
         model = Feedback
         fields = ["rating", "content"]
@@ -129,8 +163,10 @@ class FeedbackProjectForm(forms.ModelForm):
         return rating
     
     def clean_content(self):
-        content = self.cleaned_data.get('content', "")
-        if content is None:
+        content = (self.cleaned_data.get('content') or "")
+        content = content.replace('\r\n', '\n').replace('\r', '\n')
+        content = re.sub(r'[\u200B\u200C\u200D\uFEFF]', '', content).strip()
+        if content == "":
             content = _("Feedback sem conteúdo")
         if len(content) > 2000:
             raise ValidationError(_("Seu feedback ultrapassou o tamanho máximo de caracteres"))

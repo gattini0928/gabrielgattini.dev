@@ -703,3 +703,21 @@ msgstr "You do not have permission to edit this feedback"
 
 msgid "Você não tem permissão para editar este comentário"
 msgstr "You do not have permission to edit this comment"
+
+msgid "Obrigado pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!"
+msgstr "Thanks for your help, the bug has been sent to Gabriel and will be fixed soon!"
+
+msgid "Descreva o bug de forma mais organizada e resumida"
+msgstr "Describe the bug in a more organized and concise way"
+
+msgid "Seu comentário ultrapassou o tamanho máximo de caracteres"
+msgstr "Your comment exceeded the maximum character length"
+
+msgid "O usuário não mandou nenhum detalhe do bug"
+msgstr "The user did not send any details about the bug"
+
+msgid "Comentário Vazio"
+msgstr "Empty Comment"
+
+msgid "Feedback sem conteúdo"
+msgstr "Feedback without content"
