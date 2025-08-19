@@ -220,15 +220,17 @@ def project(request, project_id, slug):
                     cache.set(key, count + 1, timeout=window)
                     #Mensagem de e-mail ao usuário
                     messages.success(request, _("Obrigado pelo seu feedback @%(username)s") % {"username": request.user.username})
-                    #     message = render_to_string('core/emails/thanks_feedback.html', {
-                    #     'user': request.user,
-                    #     })
-                    #     text_content = strip_tags(message)
-                    #     email_content = EmailMultiAlternatives(
-                    #     'Agradecimento pelo Feedback', text_content, settings.DEFAULT_FROM_EMAIL, [request.user.email])
-                    #     email_content.attach_alternative(message, 'text/html')
-                    #     t2 = Thread(target=send_email_async, args=(email_content,))
-                    #     t2.start()
+                    message = render_to_string('core/emails/thanks_feedback.html', {
+                        'user': request.user,
+                        'site_link' : request.build_absolute_uri(
+                        reverse('core:homepage'))
+                        })
+                    text_content = strip_tags(message)
+                    email_content = EmailMultiAlternatives(
+                        'Agradecimento pelo Feedback', text_content, settings.DEFAULT_FROM_EMAIL, [request.user.email])
+                    email_content.attach_alternative(message, 'text/html')
+                    t2 = Thread(target=send_email_async, args=(email_content,))
+                    t2.start()
                 if not request.user.is_authenticated:
                     feedback_ids = request.session.get('anon_feedback_ids', [])
                     # evita duplicatas
@@ -351,6 +353,8 @@ def bug(request):
                 
                 message = render_to_string('core/emails/thanks_bug.html', {
                 'user': request.user,
+                'site_link' : request.build_absolute_uri(
+                reverse('core:homepage'))
                 })
                 text_content = strip_tags(message)
                 email_content = EmailMultiAlternatives(
@@ -437,7 +441,7 @@ def comment(request):
 
     # notificar por e-mail (mantive tuas linhas)
     subject = f"📰 Novo Comentário feito por {request.user.username if request.user.is_authenticated else 'Anônimo'}"
-    message = f"Comentário:\n\n{comment.content.replace('', " ")}"
+    message = f"Comentário:\n\n{comment.content}"
     recipient = os.getenv('EMAIL_HOST_USER') or settings.DEFAULT_FROM_EMAIL
     to = [recipient]
     email = EmailMultiAlternatives(subject=subject, body=message, from_email=settings.DEFAULT_FROM_EMAIL, to=to)
@@ -454,8 +458,10 @@ def comment(request):
         messages.success(request, _("Obrigado pelo comentário!"))
     else:
         messages.success(request, _("Obrigado pelo comentário @%(username)s!") % {"username": request.user.username})
-        message = render_to_string('core/emails/thanks_bug.html', {
+        message = render_to_string('core/emails/thanks_feedback.html', {
             'user': request.user,
+            'site_link' : request.build_absolute_uri(
+            reverse('core:homepage'))
         })
         text_content = strip_tags(message)
         email_content = EmailMultiAlternatives(
@@ -503,19 +509,21 @@ def profile(request):
 
 def update_feedback(request, feedback_id):
     feedback = get_object_or_404(Feedback, pk=feedback_id)
+    feedback_form = FeedbackProjectForm()
     if request.method == "POST":
-        allowed = False
-        if request.user.is_authenticated and feedback.user_id == request.user.id:
-            allowed = True
-        else:
-            visitor_id = request.COOKIES.get("visitor_id")
-            if visitor_id and feedback.anon_uuid == visitor_id:
+        if feedback_form.is_valid():
+            allowed = False
+            if request.user.is_authenticated and feedback.user_id == request.user.id:
                 allowed = True
-        if not allowed:
-            messages.error(request, _("Você não tem permissão para editar este feedback"))
-            return redirect("core:profile")
+            else:
+                visitor_id = request.COOKIES.get("visitor_id")
+                if visitor_id and feedback.anon_uuid == visitor_id:
+                    allowed = True
+            if not allowed:
+                messages.error(request, _("Você não tem permissão para editar este feedback"))
+                return redirect("core:profile")
         
-        feedback.content = request.POST.get('content', "").strip()
+        feedback.content = request.POST.get("content", "")
         feedback.save()
         messages.success(request, _('Feedback atualizado com sucesso'))
     return redirect("core:profile")

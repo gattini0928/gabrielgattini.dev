@@ -37,7 +37,7 @@ Gabriel Gattini
       <div class="card">
         <h4>{{project.name_translated}}</h4>
         <div class="card-img">
-          <img class="project-image" src="{{project.thumbnail.url}}" alt="{% trans 'Imagem do Projeto' %}" loading="lazy"/>
+          <a href="{% url 'core:project' project.id project.slug_translated  %}"><img class="project-image" src="{{project.thumbnail.url}}" alt="{% trans 'Imagem do Projeto' %}" loading="lazy"/></a>
         </div>
         <div class="card-content">
           <div class="technologies">
@@ -65,7 +65,7 @@ Gabriel Gattini
       </div>
       {% else %}
       <div class="card">
-        <p style="font-size: 12px; font-weigth:600;">{% trans "Em Desenvolvimento!" %}</p>
+        <p style="font-size: 12px; font-weight:600;">{% trans "Em Desenvolvimento!" %}</p>
         <h4>{{project.name_translated}}</h4>
         <div class="card-img">
           <img class="project-image" src="{{project.thumbnail.url}}" alt="{% trans 'Imagem do Projeto' %}">

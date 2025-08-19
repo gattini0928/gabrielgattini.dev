@@ -101,7 +101,13 @@
           <form action="{% url 'core:update_feedback' feedback.id %}" method="post" class="form-feedback">
             {% csrf_token %}
             <label class="label-feedback" for="content">Feedback:</label>
-            <textarea class="textarea" name="content" rows="4" cols="50" required>{{ feedback.content|escape }}</textarea>
+            <div class="textarea-wrapper">
+              <textarea class="textarea" name="content" rows="4" cols="50" required data-max="2000" oninput="update()">{{ feedback.content|escape }}</textarea>
+              <div class="js-char-count">0 / 2000</div>
+                {% if feedback_form.content.errors %}
+                  <div class="form-error">{{ bug_form.content.errors.0 }}</div>
+                {% endif %}
+              </div>
             <div class="form-feedback-btn-wrapper">
               <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}"></button>
                 <i class="fa-solid fa-pen-to-square"></i>
@@ -148,7 +154,14 @@
           <form action="{% url 'core:update_comment' comment.id %}" method="post" class="form-feedback">
             {% csrf_token %}
             <label class="label-feedback" for="content">{% trans Comentário %}</label>
-            <textarea class="textarea" name="content" rows="4" cols="50" required>{{ comment.content|escape }}</textarea>
+            <div class="textarea-wrapper">
+              <textarea class="textarea" name="content" rows="4" cols="50" required data-max="2000" oninput="update()">{{ comment.content|escape }}</textarea>
+              <div class="js-char-count">0 / 2000</div>
+                {% if comment_form.content.errors %}
+                  <div class="form-error">{{ comment_form.content.errors.0 }}</div>
+                {% endif %}
+              </div>
+            </div>
             <div class="form-feedback-btn-wrapper">
               <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}"><i class="fa-solid fa-pen-to-square"></i></button>
               <button type="button" class="btn-remove" data-text="{% trans 'Remover' %}">
