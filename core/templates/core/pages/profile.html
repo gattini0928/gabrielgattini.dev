@@ -102,15 +102,17 @@
             {% csrf_token %}
             <label class="label-feedback" for="content">Feedback:</label>
             <div class="textarea-wrapper">
-              <textarea class="textarea" name="content" rows="4" cols="50" required data-max="2000" oninput="update()">{{ feedback.content|escape }}</textarea>
+              <textarea class="textarea js-textarea" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ feedback.content|escape }}</textarea>
               <div class="js-char-count">0 / 2000</div>
                 {% if feedback_form.content.errors %}
-                  <div class="form-error">{{ bug_form.content.errors.0 }}</div>
+                  <div class="form-error">{{ feedback_form.content.errors.0 }}</div>
                 {% endif %}
               </div>
             <div class="form-feedback-btn-wrapper">
-              <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}"></button>
+              <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}">
                 <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+
               <button type="button" class="btn-remove" data-text="{% trans 'Remover' %}">
                 <i class="fa-solid fa-trash"></i>
               </button>
@@ -132,7 +134,7 @@
       </div>
     {% endfor %}
     {% else %}
-      <div class="span-profile-emoji">{% trans "Você ainda não publicou nenhum feedback" %} <img src="{% static 'images/grimacing.png' %}" alt="emoji"></div>
+      <div class="span-profile-emoji">{% trans "Você ainda não publicou nenhum feedback ou removeu todos" %} <img src="{% static 'images/grimacing.png' %}" alt="emoji"></div>
     {% endif %}
   </div>
   <h3>{% trans "Seus Comentários" %}</h3>
@@ -153,28 +155,31 @@
 
           <form action="{% url 'core:update_comment' comment.id %}" method="post" class="form-feedback">
             {% csrf_token %}
-            <label class="label-feedback" for="content">{% trans Comentário %}</label>
+            <label class="label-feedback" for="content">{% trans "Comentário" %}</label>
+
             <div class="textarea-wrapper">
-              <textarea class="textarea" name="content" rows="4" cols="50" required data-max="2000" oninput="update()">{{ comment.content|escape }}</textarea>
+              <textarea class="textarea js-textarea" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ comment.content|escape }}</textarea>
               <div class="js-char-count">0 / 2000</div>
-                {% if comment_form.content.errors %}
-                  <div class="form-error">{{ comment_form.content.errors.0 }}</div>
-                {% endif %}
-              </div>
+              {% if comment_form.content.errors %}
+                <div class="form-error">{{ comment_form.content.errors.0 }}</div>
+              {% endif %}
             </div>
+
             <div class="form-feedback-btn-wrapper">
-              <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}"><i class="fa-solid fa-pen-to-square"></i></button>
+              <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
               <button type="button" class="btn-remove" data-text="{% trans 'Remover' %}">
                 <i class="fa-solid fa-trash"></i>
               </button>
             </div>
           </form>
 
-          <!-- Confirmar remoção -->
+          <!-- Confirmar remoção (separado, não aninhado no form) -->
           <div class="container-remove-feedback">
-            <form action="{% url 'core:delete_comment' comment.id %}" method="post" id="remove-content-form" class="remove-content-form">
+            <form action="{% url 'core:delete_comment' comment.id %}" method="post" class="remove-content-form">
               {% csrf_token %}
-              <p class="p-form-remove">{% trans "Tem certeza que deseja remover esse feedback?" %}</p>
+              <p class="p-form-remove">{% trans "Tem certeza que deseja remover esse comentário?" %}</p>
               <div class="remove-content-btns">
                 <button type="submit" class="remove-btn">{% trans "Sim" %}</button>
                 <button class="cancel-btn" type="button">{% trans "Não" %}</button>
@@ -185,7 +190,7 @@
       </div>
     {% endfor %}
     {% else %}
-      <div class="span-profile-emoji">{% trans "Você ainda não publicou nenhum comentário" %} <img src="{% static 'images/grimacing.png' %}" alt="emoji"></div>
+      <div class="span-profile-emoji">{% trans "Você ainda não publicou nenhum comentário ou removeu todos" %} <img src="{% static 'images/grimacing.png' %}" alt="emoji"></div>
     {% endif %}
   </div>
 </div>

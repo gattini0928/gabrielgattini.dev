@@ -281,14 +281,14 @@ msgstr "Sim"
 msgid "No"
 msgstr "Não"
 
-msgid "You haven't posted any feedback yet"
-msgstr "Você ainda não publicou nenhum feedback"
+msgid "You haven’t posted any feedback yet or you have removed all of them"
+msgstr "Você ainda não publicou nenhum feedback ou removeu todos"
 
 msgid "Your Comments"
 msgstr "Seus Comentários"
 
-msgid "You haven't posted any comment yet"
-msgstr "Você ainda não publicou nenhum comentário"
+msgid "You haven’t posted any comment yet or you have removed all of them"
+msgstr "Você ainda não publicou nenhum comentário ou removeu todos"
 
 msgid "Presentation Video"
 msgstr "Vídeo de Apresentação"

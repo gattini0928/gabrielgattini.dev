@@ -11,7 +11,7 @@
         {% csrf_token %}
         <label for="feedback">{% trans "Comentário" %}</label>
         <textarea class="textarea js-textarea" name="content" id="feedback"
-          placeholder="{% trans 'Descreva o que achou até aqui.' %}" data-max="2000" oninput="update()">{{comment_form.content.value|default_if_none:""}}</textarea>
+          placeholder="{% trans 'Descreva o que achou até aqui.' %}" data-max="2000" oninput="updateCounter()">{{comment_form.content.value|default_if_none:""}}</textarea>
         <div class="js-char-count">0 / 2000</div>
           {% if comment_form.content.errors %}
             <div class="form-error">{{comment_form.content.errors.0}}</div>
@@ -28,7 +28,7 @@
         {% csrf_token %}
         <label for="bug-report">{% trans "Reportar Bug" %}</label>
         <textarea class="textarea js-textarea" name="content" id="bug-report"
-          placeholder="{% trans 'Descreva com detalhes o erro que você encontrou.' %}" data-max="2000" oninput="update()">{{bug_form.content.value|default_if_none:""}}</textarea>
+          placeholder="{% trans 'Descreva com detalhes o erro que você encontrou.' %}" data-max="2000" oninput="updateCounter()">{{bug_form.content.value|default_if_none:""}}</textarea>
           <div class="js-char-count">0 / 2000</div>
             {% if bug_form.content.errors %}
               <div class="form-error">{{ bug_form.content.errors.0 }}</div>

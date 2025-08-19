@@ -458,14 +458,14 @@ def comment(request):
         messages.success(request, _("Obrigado pelo comentário!"))
     else:
         messages.success(request, _("Obrigado pelo comentário @%(username)s!") % {"username": request.user.username})
-        message = render_to_string('core/emails/thanks_feedback.html', {
+        message = render_to_string('core/emails/thanks_comment.html', {
             'user': request.user,
             'site_link' : request.build_absolute_uri(
             reverse('core:homepage'))
         })
         text_content = strip_tags(message)
         email_content = EmailMultiAlternatives(
-        'Agradecimento pelo Bug Reportado', text_content, settings.DEFAULT_FROM_EMAIL, [request.user.email])
+        'Agradecimento pelo Comentário', text_content, settings.DEFAULT_FROM_EMAIL, [request.user.email])
         email_content.attach_alternative(message, 'text/html')
         t2 = Thread(target=send_email_async, args=(email_content,))
         t2.start()
@@ -510,22 +510,34 @@ def profile(request):
 def update_feedback(request, feedback_id):
     feedback = get_object_or_404(Feedback, pk=feedback_id)
     feedback_form = FeedbackProjectForm()
-    if request.method == "POST":
-        if feedback_form.is_valid():
-            allowed = False
-            if request.user.is_authenticated and feedback.user_id == request.user.id:
-                allowed = True
-            else:
-                visitor_id = request.COOKIES.get("visitor_id")
-                if visitor_id and feedback.anon_uuid == visitor_id:
-                    allowed = True
-            if not allowed:
-                messages.error(request, _("Você não tem permissão para editar este feedback"))
-                return redirect("core:profile")
-        
-        feedback.content = request.POST.get("content", "")
-        feedback.save()
-        messages.success(request, _('Feedback atualizado com sucesso'))
+    if request.method != "POST":
+        return redirect("core:profile")
+    allowed = False
+    if request.user.is_authenticated and feedback.user_id == request.user.id:
+        allowed = True
+    else:
+        visitor_id = request.COOKIES.get("visitor_id")
+        if visitor_id and feedback.anon_uuid == visitor_id:
+            allowed = True
+    if not allowed:
+        messages.error(request, _("Você não tem permissão para editar este feedback"))
+        return redirect("core:profile")
+
+    post_data = request.POST.copy()
+    post_data['content'] = normalize_text_for_form(post_data.get("content", ""))
+
+    feedback_form = FeedbackProjectForm(post_data, instance=feedback)
+    if feedback_form.is_valid():
+        feedback_form.save()
+        messages.success(request, _("Feedback atualizado com sucesso"))
+    else:
+        logger.warning("Feedback form invalid on update: %s", feedback_form.errors.as_json())
+        first_error = None
+        for errs in feedback_form.errors.values():
+            first_error = errs[0]
+            break
+        messages.error(request, first_error or _("Formulário inválido"))
+
     return redirect("core:profile")
 
 def delete_feedback(request, feedback_id):
@@ -555,22 +567,33 @@ def delete_feedback(request, feedback_id):
 
 def update_comment(request, comment_id):
     comment = get_object_or_404(Comment, pk=comment_id)
-    if request.method == "POST":
-        allowed = False
-        if request.user.is_authenticated and comment.user_id == request.user.id:
+    if request.method != "POST":
+        return redirect("core:profile")
+    allowed = False
+    if request.user.is_authenticated and comment.user_id == request.user.id:
             allowed = True
-        else:
-            visitor_id = request.COOKIES.get("visitor_id")
-            if visitor_id and comment.anon_uuid == visitor_id:
-                allowed = True
-            
-        if not allowed:
-            messages.error(request,_("Você não tem permissão para editar este comentário"))
-            return redirect("core:profile")
-        
-        comment.content = request.POST.get('content', "").strip()
-        comment.save()
+    else:
+        visitor_id = request.COOKIES.get("visitor_id")
+        if visitor_id and comment.anon_uuid == visitor_id:
+            allowed = True
+    if not allowed:
+        messages.error(request,_("Você não tem permissão para editar este comentário"))
+        return redirect("core:profile")
+
+    post_data = request.POST.copy()
+    post_data["content"] = normalize_text_for_form(post_data.get("content",""))
+    comment_form = CommentForm(post_data, instance=comment)
+    if comment_form.is_valid():
+        comment_form.save()
         messages.success(request, _('Comentário atualizado com sucesso'))
+        return redirect("core:profile")
+    else:
+        logger.warning("Comment form invalid: %s", comment_form.errors.as_json())
+        first_error = None
+        for errs in comment_form.errors.values():
+            first_error = errs[0]
+            break
+        messages.error(request, first_error or _("Formulário Inválido"))
     return redirect("core:profile")
 
 def delete_comment(request, comment_id):

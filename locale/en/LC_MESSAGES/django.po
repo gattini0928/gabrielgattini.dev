@@ -392,16 +392,16 @@ msgid "Não"
 msgstr "No"
 
 #: .\core\templates\profile.html:129
-msgid "Você ainda não publicou nenhum feedback"
-msgstr "You haven't posted any feedback yet"
+msgid "Você ainda não publicou nenhum feedback ou removeu todos"
+msgstr "You haven’t posted any feedback yet or you have removed all of them"
 
 #: .\core\templates\profile.html:132
 msgid "Seus Comentários"
 msgstr "Your Comments"
 
 #: .\core\templates\profile.html:176
-msgid "Você ainda não publicou nenhum comentário"
-msgstr "You haven't posted any comment yet"
+msgid "Você ainda não publicou nenhum comentário ou removeu todos"
+msgstr "You haven’t posted any comment yet or you have removed all of them"
 
 #: .\core\templates\project.html:18
 msgid "Vídeo de Apresentação"

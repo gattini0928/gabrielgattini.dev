@@ -10,7 +10,7 @@
         <form action="{% url 'core:project' project.id project.slug_translated %}" id="project-feedback-form" method="POST">
             {% csrf_token %}
             <label class="label-feedback-project" for="content">Feedback</label>
-            <textarea class="textarea-project js-textarea" name="content" id="content" placeholder="{% trans 'O que você achou do projeto?' %}" data-max="2000" oninput="update()">{{feedback_form.content.value|default_if_none:""}}</textarea>
+            <textarea class="textarea-project js-textarea" name="content" id="content" placeholder="{% trans 'O que você achou do projeto?' %}" data-max="2000" oninput="updateCounter()">{{feedback_form.content.value|default_if_none:""}}</textarea>
             <div class="js-char-count">0 / 2000</div>
             {% if form_errors.content %}
                 <div class="form-error">{{ form_errors.content.0 }}</div>
