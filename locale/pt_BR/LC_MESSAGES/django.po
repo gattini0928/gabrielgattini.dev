@@ -636,3 +636,11 @@ msgstr "dias"
 msgid "Password Successfully Updated"
 msgstr "Senha Atualizada com Sucesso"
 
+msgid "You will only be able to change your password again in %(days)d days and %(hours)d hours"
+msgstr "Você só poderá alterar a senha novamente em %(days)d dias e %(hours)d horas"
+
+msgid "Invalid username - use only letters, numbers, _, ., + or -"
+msgstr "Nome de usuário inválido — use apenas letras, números, _, ., + ou -"
+
+msgid "Username cannot contain '@' or '#'"
+msgstr "O nome de usuário não pode conter os caracteres '@' ou '#'"

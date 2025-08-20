@@ -2,6 +2,7 @@ from django.core.exceptions import ValidationError
 from django.core.validators import validate_email as django_validate_email
 from django.contrib.auth import get_user_model
 from django.utils.translation import gettext_lazy as _
+import re
 User = get_user_model()
 
 def validate_username(username, exclude_pk=None):
@@ -17,6 +18,9 @@ def validate_username(username, exclude_pk=None):
     if " " in username_clean:
         raise ValidationError(_("O nome de usuário não pode conter espaços"))
 
+    if re.search(r"[@#]", username_clean):
+        raise ValidationError(_("O nome de usuário não pode conter os caracteres '@' ou '#'"))
+
     try:
             django_validate_email(username_clean)
     except ValidationError:
@@ -27,12 +31,12 @@ def validate_username(username, exclude_pk=None):
         raise ValidationError(_('O nome de usuário não pode ser um e‑mail'))
     
     # Verifica se o nome de usuário é muito curto
-    if len(username) < 6:
+    if len(username_clean) < 6:
         raise ValidationError(
             _('O nome de usuário deve ter pelo menos 6 caracteres'))
 
     # Verifica se o nome de usuário é muito longo
-    if len(username) > 25:
+    if len(username_clean) > 25:
         raise ValidationError(
             _('O nome de usuário deve ter no máximo 25 caracteres'))
 
@@ -56,7 +60,7 @@ def validate_email(email, exclude_pk=None):
     email_clean = email.strip()
 
     try:
-        django_validate_email(email)
+        django_validate_email(email_clean)
     except ValidationError:
         raise ValidationError('O e-mail fornecido não é válido.')
 
@@ -72,10 +76,9 @@ def validate_email(email, exclude_pk=None):
     qs = User.objects.filter(email__iexact=email_clean)
     if exclude_pk:
         qs = qs.exclude(pk=exclude_pk)
-    if qs.exists:
+    if qs.exists():
         raise ValidationError(
             _('%(email)s is already in use'),
             params={'email': email_clean},
         )
-
     return email_clean

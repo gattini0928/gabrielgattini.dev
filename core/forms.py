@@ -7,6 +7,13 @@ from django.utils.translation import gettext_lazy as _
 from .models import *
 from django.contrib.auth import authenticate
 import re
+from django.core.validators import RegexValidator
+
+username_validator = RegexValidator(
+    regex=r'^[A-Za-z0-9._+\-]+$',
+    message=_("Nome de usuário inválido — use apenas letras, números, _, ., + ou -"),
+    code='invalid_username'
+)
 
 class LoginForm(forms.Form):
     username = forms.CharField()
@@ -34,7 +41,10 @@ class LoginForm(forms.Form):
         return self.user_cache
 
 class SignUpForm(forms.ModelForm):
-    username = forms.CharField()
+    username = forms.CharField(
+        max_length=25,
+        validators=[username_validator]
+    )
     email = forms.EmailField()
     password = forms.CharField()
     confirm_password = forms.CharField()
@@ -77,6 +87,10 @@ class SignUpForm(forms.ModelForm):
         return cleaned_data
 
 class ProfileForm(forms.ModelForm):
+    username = forms.CharField(
+        max_length=25,
+        validators=[username_validator]
+    )
     password = forms.CharField(required=False)
     class Meta:
         model = User
@@ -86,7 +100,7 @@ class ProfileForm(forms.ModelForm):
         username = self.cleaned_data.get('username')
         if not username:
             return username
-        return validate_password(username, exclude_pk=getattr(self.instance, 'pk', None))
+        return validate_username(username, exclude_pk=getattr(self.instance, 'pk', None))
 
     def clean_email(self):
         email = self.cleaned_data.get('email')
@@ -117,7 +131,6 @@ class ResetPasswordForm(forms.Form):
     def __init__(self, *args, user=None, **kwargs):
         super().__init__(*args, **kwargs)
         self.user = user
-
 
     def clean(self):
         cleaned_data = super().clean()

@@ -102,14 +102,6 @@ def login_and_signup(request):
                 'signup_errors':signup_errors, }
     return render(request, 'core/pages/forms.html', context)        
 
-def update_profile_picture(request):
-    if request.method == 'POST':
-        if 'photo' in request.FILES:
-            user = request.user
-            user.profile_picture = request.FILES['photo']
-            user.save()
-    return redirect('core:profile')
-
 def forgot_password(request):
     activate(request.LANGUAGE_CODE)
     if request.method == 'POST':
@@ -482,36 +474,45 @@ def profile(request):
     form_errors = {}
     PASSWORD_CHANGE_BLOCK_DAYS = 14
     days_left = None
-    form = ProfileForm(instance=user)
+    if user.is_authenticated:
+        form = ProfileForm(instance=user)
+    else:
+        form = ProfileForm()
     if request.method == "POST":
-        if not request.user.is_authenticated:
-            return redirect("core:profile")
-        form = ProfileForm(request.POST, instance=user)
-        if form.is_valid():
-            user_obj = form.save(commit=False)
-            password = form.cleaned_data["password"]
-            if password:
-                if user_obj.last_password_change:
-                    elapsed = timezone.now() - user_obj.last_password_change
-                else:
-                    elapsed = timedelta(days=9999)
+        submitted = request.POST.get("form_type")
+        if submitted == "profile":
+            if not request.user.is_authenticated:
+                pass
+        else:
+            form = ProfileForm(request.POST, instance=user)
+            if form.is_valid():
+                user_obj = form.save(commit=False)
+                password = form.cleaned_data.get("password")
+                if password:
+                    if user_obj.last_password_change:
+                        elapsed = timezone.now() - user_obj.last_password_change
+                    else:
+                        elapsed = timedelta(days=9999)
 
-                if elapsed < timedelta(days=PASSWORD_CHANGE_BLOCK_DAYS):
-                    remaining = timedelta(days=PASSWORD_CHANGE_BLOCK_DAYS) - elapsed
-                    days = remaining.days
-                    hours = remaining.seconds // 3600
-                    form.add_error("password", _("Você só poderá alterar a senha novamente em %(days)d dias e %(hours)d") % {"days":days, "hours":hours} )
+                    if elapsed < timedelta(days=PASSWORD_CHANGE_BLOCK_DAYS):
+                        remaining = timedelta(days=PASSWORD_CHANGE_BLOCK_DAYS) - elapsed
+                        days = remaining.days
+                        hours = remaining.seconds // 3600
+                        form.add_error("password", _("Você só poderá alterar a senha novamente em %(days)d dias e %(hours)d") % {"days":days, "hours":hours})
+                        messages.error(request, _("Você só poderá alterar a senha novamente em %(days)d dias e %(hours)d horas.") % {"days": days, "hours": hours})
+                    else:
+                        user_obj.set_password(password)
+                        user_obj.last_password_change = timezone.now()
+                        user_obj.save()
+                        update_session_auth_hash(request,user_obj)
+                        messages.success(request,_("Senha Atualizada com Sucesso"))
+                        return redirect("core:profile")
                 else:
-                    user_obj.set_password(password)
-                    user_obj.last_password_change = timezone.now()
                     user_obj.save()
-                    update_session_auth_hash(request,user)
-                    messages.success(request,_("Senha Atualizada com Sucesso"))
+                    messages.success(request,_("Alterações feitas com sucesso"))
+                    return redirect("core:profile")
             else:
-                user_obj.save()
-                messages.success(request,_("Alterações feitas com sucesso"))
-                return redirect("core:profile")
-            
+                form_errors = form.errors    
     if request.user.is_authenticated:
         feedbacks = request.user.feedbacks.filter(deleted=False).order_by("-created_at")
         comments = request.user.comments.filter(deleted=False).order_by("-created_at")
@@ -521,7 +522,7 @@ def profile(request):
         comment_ids = request.session.get("anon_comment_ids", [])
         comments = Comment.objects.filter(id__in=comment_ids, deleted=False) if comment_ids else Comment.objects.none()
 
-    if user.is_authenticated and user.last_password_change and days_left is None:
+    if request.user.is_authenticated and request.user.last_password_change and days_left is None:
         elapsed = timezone.now() - user.last_password_change
         if elapsed < timedelta(days=PASSWORD_CHANGE_BLOCK_DAYS):
             remaining = timedelta(days=PASSWORD_CHANGE_BLOCK_DAYS) - elapsed
@@ -533,7 +534,16 @@ def profile(request):
         'comments': comments,
         'form':form,
         'days_left':days_left,
+        'form_errors':form_errors,
     })
+
+def update_profile_picture(request):
+    if request.method == 'POST' and request.user_is_authenticated:
+        if 'photo' in request.FILES:
+            user = request.user
+            user.profile_picture = request.FILES['photo']
+            user.save()
+    return redirect('core:profile')
 
 def update_feedback(request, feedback_id):
     feedback = get_object_or_404(Feedback, pk=feedback_id)
