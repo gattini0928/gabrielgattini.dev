@@ -1,3 +1,3 @@
 from django.test import TestCase
-from ..password_validators import *
+from core.password_validators import *
 

@@ -1,2 +1,2 @@
 from django.test import TestCase
-from ..forms import *
+from core.forms import *
