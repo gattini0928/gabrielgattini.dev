@@ -150,14 +150,18 @@ def reset_password(request, uidb64, token):
     if user and default_token_generator.check_token(user, token):
         form_errors = {}
         if request.method == "POST":
-            form = ResetPasswordForm(request.POST)
+            form = ResetPasswordForm(request.POST, user=user)
             if form.is_valid():
                 user.set_password(form.cleaned_data["password"])
+                user.last_password_change = timezone.now()
                 user.save()
+                messages.success(request, _("Senha atualizada com sucesso"))
                 return redirect('core:password_reseted')
             else:
                 form_errors = form.errors
-        return render(request, 'core/forms/reset_password.html', {"form_errors":form_errors})
+        else:
+            form = ResetPasswordForm(user=user)
+        return render(request, 'core/forms/reset_password.html', {"form_errors":form_errors, "form":form})
     return render(request, 'core/forms/invalid_token.html')
 
 def password_reseted(request):
@@ -498,7 +502,6 @@ def profile(request):
                     hours = remaining.seconds // 3600
                     form.add_error("password", _("Você só poderá alterar a senha novamente em %(days)d dias e %(hours)d") % {"days":days, "hours":hours} )
                 else:
-
                     user_obj.set_password(password)
                     user_obj.last_password_change = timezone.now()
                     user_obj.save()

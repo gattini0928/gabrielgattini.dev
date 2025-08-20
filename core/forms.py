@@ -114,6 +114,11 @@ class ResetPasswordForm(forms.Form):
     password = forms.CharField()
     confirm_password = forms.CharField()
 
+    def __init__(self, *args, user=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.user = user
+
+
     def clean(self):
         cleaned_data = super().clean()
         password = cleaned_data.get('password')
@@ -123,10 +128,11 @@ class ResetPasswordForm(forms.Form):
             self.add_error('confirm_password', _('As senhas não conferem'))
         if password:
             try:
-                validate_password(password)
+                validate_password(password, user=self.user)
             except ValidationError as e:
                 self.add_error('password', e)
-
+        return cleaned_data
+    
 class BugForm(forms.ModelForm):
     content = forms.CharField(
         required = True,

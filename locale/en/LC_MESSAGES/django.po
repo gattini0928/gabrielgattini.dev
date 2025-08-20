@@ -743,3 +743,14 @@ msgstr "Thank you, {{ username }}, for reporting a bug on my site! You just help
 msgid "Já estou providenciando as medidas necessárias para consertar este bug."
 msgstr "I am already taking the necessary steps to fix this bug."
 
+msgid "Você só poderá alterar a senha novamente em %(days)d dias e %(hours)d horas"
+msgstr "You will only be able to change your password again in %(days)d days and %(hours)d hours."
+
+msgid "Você poderá trocar a senha em"
+msgstr "You can change your password at"
+
+msgid "dias"
+msgstr "days"
+
+msgid "Senha Atualizada com Sucesso"
+msgstr "Password Successfully Updated"
