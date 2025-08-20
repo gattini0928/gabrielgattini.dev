@@ -22,7 +22,7 @@ def validate_username(username, exclude_pk=None):
         raise ValidationError(_("O nome de usuário não pode conter os caracteres '@' ou '#'"))
 
     try:
-            django_validate_email(username_clean)
+        django_validate_email(username_clean)
     except ValidationError:
             # não é e-mail válido => OK
         pass
@@ -71,7 +71,7 @@ def validate_email(email, exclude_pk=None):
     domain = email.split('@')[-1].lower()
     if domain not in allowed_domains:
         raise ValidationError(
-            'Digite um e-mail com domínio permitido (ex: gmail.com, outlook.com).')
+            'Digite um e-mail com domínio permitido (ex: gmail.com, outlook.com, hotmail.com, icloud.com ou yahoo.com)')
 
     qs = User.objects.filter(email__iexact=email_clean)
     if exclude_pk:

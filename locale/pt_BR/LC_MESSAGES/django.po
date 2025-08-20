@@ -381,8 +381,8 @@ msgstr "Este nome de usuário ou e-mail já está em uso"
 msgid "The provided email is not valid."
 msgstr "O e-mail fornecido não é válido."
 
-msgid "Please enter an email with an allowed domain (e.g., gmail.com, outlook.com)."
-msgstr "Digite um e-mail com domínio permitido (ex: gmail.com, outlook.com)."
+msgid "Please enter an email with an allowed domain (ex: gmail.com, outlook.com, hotmail.com, icloud.com or yahoo.com)"
+msgstr "Digite um e-mail com domínio permitido (ex: gmail.com, outlook.com, hotmail.com, icloud.com ou yahoo.com)"
 
 msgid "This email is already in use."
 msgstr "Este e-mail já está em uso."

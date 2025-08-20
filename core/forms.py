@@ -46,7 +46,7 @@ class SignUpForm(forms.ModelForm):
         validators=[username_validator]
     )
     email = forms.EmailField()
-    password = forms.CharField()
+    password = forms.CharField(widget=forms.PasswordInput)
     confirm_password = forms.CharField()
 
     class Meta:
@@ -91,10 +91,10 @@ class ProfileForm(forms.ModelForm):
         max_length=25,
         validators=[username_validator]
     )
-    password = forms.CharField(required=False)
+    password = forms.CharField(required=False, widget=forms.PasswordInput)
     class Meta:
         model = User
-        fields = ['username', 'email', 'password']
+        fields = ['username', 'email']
 
     def clean_username(self):
         username = self.cleaned_data.get('username')
