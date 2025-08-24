@@ -1,0 +1,132 @@
+{% extends 'core/partials/base.html' %}
+{% load static %}
+{% load i18n %}
+{% load custom_filters %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{% block title %}
+{% trans "Criar Conta" %}
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/pages/forms.css' %}">
+{% endblock %}
+{% block content %}
+<a href="{% url 'core:homepage' %}"><i class="fa-solid fa-house"></i></a>
+<main class="signup-container">
+    <div class="instructions">
+        <h3>{% trans "Instruções para criar uma conta" %} <i class="fa-solid fa-circle-info"></i></h3>
+        <div class="instructions-list">
+            <ul>
+                <li class="instruction-and-icon" id="username-instructions">
+                    <span class="instruction-icon-and-text">
+                        <i class="fa-solid fa-address-card"></i> {% trans "Nome de usuário:" %}
+                    </span>
+                    <div>
+                        <span class="instruction-text">{% trans "Seu nome de usuário não pode conter espaços" %}</span>
+                        <span class="instruction-text">{% trans "Seu nome de usuário não pode conter os caracteres '@' ou '#'" %}</span>
+                        <span class="instruction-text">{% trans "Seu nome de usuário não pode ser um e‑mail" %}</span>
+                        <span class="instruction-text">{% trans "Seu nome de usuário deve ter pelo menos 6 caracteres" %}</span>
+                        <span class="instruction-text">{% trans "Seu nome de usuário deve ter no máximo 25 caracteres" %}</span>
+                    </div>
+                </li>
+                <li class="instruction-and-icon" id="email-instructions">
+                    <span class="instruction-icon-and-text">
+                        <i class="fa-solid fa-envelope"></i> 
+                        {% trans "Email:" %}
+                    </span>
+                    <span class="instruction-text">
+                        {% trans "Emails Permitidos: gmail.com, outlook.com, hotmail.com, icloud.com ou yahoo.com" %}
+                    </span>
+                </li>
+                <li class="instruction-and-icon" id="password-instructions">
+                    <span class="instruction-icon-and-text">
+                        <i class="fa-solid fa-key"></i> 
+                        {% trans "Senha:" %}
+                    </span>
+                    <span class="instruction-text">
+                        {% trans "Sua senha deve conter no mínimo 8 caracteres" %}
+                    </span>
+                    <span class="instruction-text">
+                        {% trans "Sua senha deve ter pelo menos uma letra maíscula" %}
+                    </span>
+                    <span class="instruction-text">
+                        {% trans "Sua senha deve ter pelo menos uma letra minúscula" %}
+                    </span>
+                    <span class="instruction-text">
+                        {% trans "Sua senha deve ter pelo menos uma letra minúscula" %}
+                    </span>
+                    <span class="instruction-text">
+                        {% trans "Sua senha deve ter pelo menos um dígito" %}
+                    </span>
+                    <span class="instruction-text">
+                        {% trans "Sua senha deve ter pelo menos um caractere especial" %}
+                    </span>
+                </li>
+            </ul>
+        </div>
+        <div class="already-have-account">
+            <span>{% trans "Já possui uma conta? Entre aqui" %}</span>
+            <a href="{% url 'core:login' %}" class="already-have-account-link">
+                <i class="fa-solid fa-user-plus"></i>
+            </a>
+        </div>
+    </div>
+    {% load socialaccount %}
+    <div class="create-account-form">
+        <h2 class="form-title">{% trans 'Criar Conta' %}</h2>
+        <form action="{% url 'core:login_and_signup' %}" method="post">
+            {% csrf_token %}
+            <div class="inputs-labels">
+                <input class="input" type="text" name='username' id="create-account-username"
+                    placeholder="" required value="{{ signup_form.username.value|default:''|escape }}">
+                <label class="label" for="create-account-username">{% trans 'Nome de usuário' %}</label>
+            </div>
+            {% if signup_errors.username %}
+                <div class="form-error">{{ signup_errors.username.0 }}</div>
+            {% endif %}
+            <div class="inputs-labels">
+                <input class="input" type="email" name='email' id="email" placeholder=""
+                    required value="{{ signup_form.email.value|default:''|escape }}">
+                <label class="label" for="create-account-email">{% trans 'E-mail' %}</label>
+            </div>
+            {% if signup_errors.email %}
+                <div class="form-error">{{ signup_errors.email.0 }}</div>
+            {% endif %}
+            <div class="inputs-labels">
+                <div class="password-and-eye">
+                    <input class="password input" type="password" name='password'
+                        id="create-account-password" placeholder="" required autocomplete="new-password">
+                    <i class="fa-solid fa-eye" aria-hidden="true" role="img"></i>
+                    <i class="fa-solid fa-eye-slash" aria-hidden="true" role="img"></i>
+                    <label class="label" for="create-account-password">{% trans 'Senha' %}</label>
+                </div>
+            </div>
+            {% if signup_errors.password %}
+                <div class="form-error">{{ signup_errors.password.0 }}</div>
+            {% endif %}
+            <div class="inputs-labels">
+                <div class="password-and-eye">
+                    <input class="password input" type="password" name='confirm_password'
+                        id="create-account-confirm-password" placeholder="" required autocomplete="new-password">
+                    <i class="fa-solid fa-eye" aria-hidden="true" role="img"></i>
+                    <i class="fa-solid fa-eye-slash" aria-hidden="true" role="img"></i>
+                    <label class="label" for="create-account-confirm-password">{% trans 'Confirme sua Senha' %}</label>
+                </div>
+                {% if signup_errors.confirm_password %}
+                    <div class="form-error">{{ signup_errors.confirm_password.0 }}</div>
+                {% endif %}
+            </div>
+            <div class="form-btn-wrapper">
+                <a href="{% provider_login_url 'google' %}"><i class="fa-brands fa-google-plus-g" aria-hidden="true" role="img"></i></a>
+                <button type="submit" class="create-account-btn" aria-label="{% trans 'Criar conta' %}"><i
+                        id="create-account-icon" class="fa-solid fa-user-plus"></i></button>
+            </div>
+        </form>
+    </div>
+</main>
+  {% include "core/partials/bugandfeedback.html" %}
+{% block js %}
+<script src="{% static 'js/forms.js' %}" defer></script>
+{% endblock %}
+{% endblock %}

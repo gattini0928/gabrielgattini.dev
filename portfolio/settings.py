@@ -186,7 +186,7 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
 
-LOGIN_URL = 'core:login_and_signup'
+LOGIN_URL = 'core:login'
 LOGIN_REDIRECT_URL = '/social-redirect/'
 
 MEDIA_URL = '/media/'
