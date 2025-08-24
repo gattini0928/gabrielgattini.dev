@@ -6,7 +6,6 @@ admin.site.register(Feedback)
 admin.site.register(UserNotification)
 admin.site.register(Bug)
 admin.site.register(Comment)
-admin.site.register(BlogPost)
 
 @admin.register(Technology)
 class TechnologyAdmin(admin.ModelAdmin):
