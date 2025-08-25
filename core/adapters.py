@@ -31,7 +31,11 @@ class SocialAccountAdapter(DefaultSocialAccountAdapter):
                 
                 
     def save_user(self, request, sociallogin, form=None):
+        created_now = not sociallogin.is_existing
         user = super().save_user(request, sociallogin, form)
+        if created_now:
+            request.session["social_created"] = True
+
         email = user.email
         email_address, created = EmailAddress.objects.get_or_create(user=user, email=email)
         if not email_address.verified:

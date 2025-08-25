@@ -10,9 +10,9 @@
           <a class="a-user" href="{% url 'core:profile' %}">{% trans "Perfil" %} <i id="perfil-icon" class="fa-solid fa-user"></i></a>
           <a class="a-user" href="{% url 'core:logout' %}">{% trans "Logout" %} <i id="logout-icon" class="fa-solid fa-power-off"></i></a>
         {% else %}	
-          <a class="a-user" href="{% url 'core:login_and_signup' %}">{% trans "Entrar" %} <i id="login-icon"
+          <a class="a-user" href="{% url 'core:login' %}">{% trans "Entrar" %} <i id="login-icon"
           class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
-          <a class="a-user" href="{% url 'core:login_and_signup' %}">{% trans "Criar Conta" %} <i id="create-icon"
+          <a class="a-user" href="{% url 'core:signup' %}">{% trans "Criar Conta" %} <i id="create-icon"
           class="fa-solid fa-user-plus" aria-hidden="true" role="img"></i></a>
         {% endif %}
       </div>
@@ -51,9 +51,9 @@
         <a class="a-user" href="{% url 'core:profile' %}">{% trans "Perfil" %} <i id="perfil-icon" class="fa-solid fa-user" aria-hidden="true" role="img"></i></a>
         <a class="a-user" href="{% url 'core:logout' %}">{% trans "Logout" %} <i id="logout-icon" class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
       {% else %}
-        <a class="a-user" href="{% url 'core:login_and_signup' %}">{% trans "Entrar" %} <i id="login-icon"
+        <a class="a-user" href="{% url 'core:login' %}">{% trans "Entrar" %} <i id="login-icon"
           class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
-        <a class="a-user" href="{% url 'core:login_and_signup' %}">{% trans "Criar Conta" %} <i id="create-icon"
+        <a class="a-user" href="{% url 'core:signup' %}">{% trans "Criar Conta" %} <i id="create-icon"
           class="fa-solid fa-user-plus" aria-hidden="true" role="img"></i></a>
     {% endif %}
     </div>

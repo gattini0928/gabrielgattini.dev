@@ -760,3 +760,4 @@ msgstr "Invalid username - use only letters, numbers, _, ., + or -"
 
 msgid "O nome de usuário não pode conter os caracteres '@' ou '#'"
 msgstr "Username cannot contain '@' or '#'"
+

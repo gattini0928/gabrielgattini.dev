@@ -14,7 +14,8 @@
     <span class="text down"><i class="fa-solid fa-arrow-down"></i> {% trans  "Você pode tentar novamente ou navegar para estas páginas" %} <i class="fa-solid fa-arrow-down"></i></span>
     <ul>
         <li class="flex padding li-color"><i class="fa-solid fa-link link-1"></i> <a href="{% url 'core:homepage' %}" class="link">{% trans "Página inicial" %}</a></li>
-        <li class="flex padding li-color"><i class="fa-solid fa-link link-2"></i> <a href="{% url 'core:login_and_signup' %}" class="link">{% trans "Entrar / Criar conta" %}</a></li>
+        <li class="flex padding li-color"><i class="fa-solid fa-link link-2"></i> <a href="{% url 'core:login' %}" class="link">{% trans "Login" %}</a></li>
+        <li class="flex padding li-color"><i class="fa-solid fa-link link-2"></i> <a href="{% url 'core:signup' %}" class="link">{% trans "Criar conta" %}</a></li>
     </ul>
     <span class="text final-message"><i class="fa-solid fa-circle-exclamation"></i>{% trans "Este erro é comum quando há dados inválidos na solicitação. Não se preocupe, nada foi quebrado!" %} <i class="fa-solid fa-face-smile-wink"></i></span>
 </div>

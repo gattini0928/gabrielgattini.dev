@@ -5,7 +5,7 @@
 # class StaticViewSiteMap(Sitemap):
 #     def items(self):
 #         dinamic_urls = ...
-#         static_urls = ['/', '/profile/', '/login-create-account/','/forgot-password/']
+#         static_urls = ['/', '/profile/', '/login/', /signup/,'/forgot-password/']
 #         return dinamic_urls + static_urls
     
 #     def location(self, item):

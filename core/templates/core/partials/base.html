@@ -40,13 +40,31 @@
 </head>
 
 <body>
-  {% if next_page %}
-  <script>
+
+{# Se houver next_page no contexto ou na querystring, redireciona após 4s. #}
+{% if next_page or request.GET.next_page %}
+  {% with redirect_url=next_page|default:request.GET.next_page %}
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // redireciona 4000ms depois — deixa a mensagem aparecer/fade antes
+        setTimeout(() => {
+          window.location.href = "{{ redirect_url|escapejs }}";
+        }, 4000);
+      });
+    </script>
+  {% endwith %}
+{% endif %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => {
-      window.location.href = "{{ next_page }}";
+    window.location.href = "{{ redirect_url }}";
     }, 4000);
-  </script>
-  {% endif %}
+    });
+</script>
+
+{% endwith %}
+{% endif %}
 
   {% include 'core/partials/messages_component.html' %}
     {% block content %}

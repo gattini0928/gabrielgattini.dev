@@ -17,7 +17,7 @@
     {% load socialaccount %}
     <div class="login-form">
         <h2 class="form-title">{% trans 'Entrar' %}</h2>
-        <form action="{% url 'core:login_and_signup' %}" method="post">
+        <form action="{% url 'core:login' %}" method="post">
             {% csrf_token %}
             <div class="inputs-labels">
                 <input class="input" type="text" name='username' id="username" placeholder="" required value="{{ login_form.username.value|default:''|escape }}">
@@ -42,7 +42,7 @@
                 <input type="checkbox" class="remember" name="remember_me" {% if login_form.remember_me.value %} checked {% endif %}>
             </div>
             <div class="form-btn-wrapper">
-                <a href="{% provider_login_url 'google' %}"><i class="fa-brands fa-google" aria-hidden="true" role="img"></i></a>
+                <a href="/social/start/google/?origin=login&next_page=/"><i class="fa-brands fa-google" aria-hidden="true" role="img"></i></a>
                 <button type="submit" class="login-btn"><i id="login-icon"
                         class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></button>
             </div>

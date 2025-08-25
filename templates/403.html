@@ -17,7 +17,9 @@
     <ul>
         <li class="flex padding li-color"><i class="fa-solid fa-link link-1"></i> <a href="{% url 'core:homepage' %}" class="link">{% trans "Página inicial" %}</a></li>
         <li class="flex padding li-color"><i class="fa-solid fa-link link-2"></i> <a href="{% url 'core:profile' %}" class="link">{% trans "Meu perfil" %}</a></li>
-        <li class="flex padding li-color"><i class="fa-solid fa-link link-3"></i> <a href="{% url 'core:login_and_signup' %}" class="link">{% trans "Entrar / Criar conta" %}</a></li>
+        <li class="flex padding li-color"><i class="fa-solid fa-link link-3"></i> <a href="{% url 'core:login' %}" class="link">{% trans "Entrar" %}</a></li>
+        <li class="flex padding li-color"><i class="fa-solid fa-link link-3"></i> <a href="{% url 'core:signup' %}" class="link">{% trans "Criar conta" %}</a></li>
+
     </ul>
     <span class="text final-message">
         <i class="fa-solid fa-circle-exclamation"></i>

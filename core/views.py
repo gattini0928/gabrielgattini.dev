@@ -55,52 +55,82 @@ def mark_notifications_as_seen(request):
     UserNotification.objects.filter(user=request.user, seen=False).update(seen=True)
     return JsonResponse({'success': True})
 
-def social_login_redirect(request):
-    return render(request, 'core/pages/forms.html', {'next_page': reverse('core:homepage')})
+def social_start(request, provider):
+    """
+    Chamado quando o usuário clica no botão 'Login com Google' (ou outro provider).
+    Guarda na sessão de onde veio (origin) e o next_page, depois inicia o allauth.
+    """
+    origin = request.GET.get('origin')  # "login" ou "signup" — coloca isso no href do botão
+    next_page = request.GET.get('next_page')  # ex: reverse('core:homepage') passado como query param
 
-def login_and_signup(request):
+    if origin:
+        request.session['social_origin'] = origin
+    if next_page:
+        request.session['social_next'] = next_page
+
+    # chama a URL do allauth que inicia o login social
+    return redirect(reverse('socialaccount_login', args=[provider]))
+
+def social_redirect(request):
+    """
+    LOGIN_REDIRECT_URL deve apontar para esta view.
+    Ela decide qual mensagem mostrar (signup vs login) e envia o usuário para
+    a página correta com ?next_page=... para o JS do template redirecionar depois.
+    """
+    social_created = request.session.pop('social_created', False)
+    origin = request.session.pop('social_origin', None)  # "login" ou "signup"
+    next_page = request.session.pop('social_next', None) or reverse('core:homepage')
+
+    # Decide mensagem (se social_created True -> signup message; caso contrário login)
+    if social_created:
+        messages.success(request, _('@%(username)s cadastrado com sucesso, bem vindo ao site!') % {'username': request.user.username})
+        target_view = 'core:signup'
+    else:
+        messages.success(request, _('@%(username)s logado com sucesso, bem vindo ao site!') % {'username': request.user.username})
+        target_view = 'core:login'
+
+    # Redireciona para a página escolhida e inclui next_page na querystring
+    return redirect(f"{reverse(target_view)}?next_page={next_page}")
+
+def login(request):
     activate(request.LANGUAGE_CODE)
-    signup_errors = {}
-    form_type = ''
-    login_form = LoginForm()
-    signup_form = SignUpForm()
-    if request.method == 'POST':
-        form_type = request.POST.get('form-type', '').lower() # Aqui não faz sentido usar form_cleaned_data.get eu acho
-        if form_type == 'login':
-            login_form = LoginForm(request.POST)
-            signup_form = SignUpForm()
-            if login_form.is_valid():
-                user = login_form.get_user()
-                remember_me = login_form.cleaned_data.get('remember_me')
-                if remember_me:
-                    request.session.set_expiry(1209600)
-                else:
-                    request.session.set_expiry(0)
-                user.backend = 'core.backends.EmailOrUsernameModelBackend'
-                auth_login(request, user)
-                messages.success(request, _(
-                    '@%(username)s logado com sucesso, bem vindo ao site!') % {'username': user.username})
-                return render(request, 'core/pages/forms.html', {
-                    'next_page': reverse('core:homepage')})
-        elif form_type == 'signup':
-            signup_form = SignUpForm(request.POST)
-            login_form = LoginForm()
-            if signup_form.is_valid():
-                user = signup_form.save(commit=False)
-                user.set_password(signup_form.cleaned_data['password'])
-                user.save()
-                user.backend = 'core.backends.EmailOrUsernameModelBackend'  
-                auth_login(request, user)
-                messages.success(request, _(
-                        '@%(username)s cadastrado com sucesso, bem vindo ao site!') % {'username': user.username})
-                return render(request, 'core/pages/forms.html', {'next_page': reverse('core:homepage')})
+    login_form = LoginForm(request.POST)
+    if request.method == "POST": 
+        if login_form.is_valid():
+            user = login_form.get_user()
+            remember_me = login_form.cleaned_data.get('remember_me')
+            if remember_me:
+                request.session.set_expiry(1209600)
             else:
-                signup_errors = signup_form.errors
-    context = {'form_type': form_type, 
-               'login_form':login_form, 
-               'signup_form':signup_form,
-                'signup_errors':signup_errors, }
-    return render(request, 'core/pages/forms.html', context)        
+                request.session.set_expiry(0)
+            user.backend = 'core.backends.EmailOrUsernameModelBackend'
+            auth_login(request,user)
+            messages.success(request, _(
+                    '@%(username)s logado com sucesso, bem vindo ao site!') % {'username': user.username})
+            return redirect(f"{reverse('core:login')}?next_page={reverse('core:homepage')}")
+    else:
+        login_form = LoginForm()
+    return render(request, 'core/pages/login.html', {'login_form':login_form}) 
+
+def signup(request):
+    signup_errors = {}
+    signup_form = SignUpForm(request.POST)
+    if request.method == "POST": 
+        if signup_form.is_valid():
+            user = signup_form.save(commit=False)
+            user.set_password(signup_form.cleaned_data['password'])
+            user.save()
+            user.backend = 'core.backends.EmailOrUsernameModelBackend'  
+            auth_login(request, user)
+            messages.success(request, _(
+                '@%(username)s cadastrado com sucesso, bem vindo ao site!') % {'username': user.username})
+            return redirect(f"{reverse('core:signup')}?next_page={reverse('core:homepage')}")
+        else:
+            signup_errors = signup_form.errors
+    else:
+        signup_form = SignUpForm()
+        return render(request, 'core/pages/signup.html', {'signup_form':signup_form,
+            'signup_errors':signup_errors,})
 
 def forgot_password(request):
     activate(request.LANGUAGE_CODE)
@@ -668,12 +698,11 @@ def delete_comment(request, comment_id):
 @login_required
 def logout(request):
     user = request.user
+    django_logout(request)
     messages.info(request, _('%(username)s você foi deslogado com sucesso')
                       % {'username': user.username})
-    django_logout(request)
-    return render(request, 'core/pages/forms.html', {
-    'next_page': reverse('core:login_and_signup')
-})
+    return redirect("core:login")
+
 
 # Testes de paginas de erro
 # def trigger_404(request):

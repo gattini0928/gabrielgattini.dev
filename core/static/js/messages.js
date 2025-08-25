@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
             setTimeout(() => {
                 msg.style.display = 'none';
             }, 500);
-        }, 3000);
+        }, 4000);
     });
 
     const closeBtns = document.querySelectorAll('.close-btn');
