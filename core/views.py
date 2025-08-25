@@ -68,6 +68,8 @@ def social_start(request, provider):
     if next_page:
         request.session['social_next'] = next_page
 
+    print("social_start:", origin, next_page, request.session.session_key)
+
     # chama a URL do allauth que inicia o login social
     return redirect(reverse('socialaccount_login', args=[provider]))
 
@@ -77,6 +79,8 @@ def social_redirect(request):
     Ela decide qual mensagem mostrar (signup vs login) e envia o usuário para
     a página correta com ?next_page=... para o JS do template redirecionar depois.
     """
+    print("social_redirect session keys:", dict(request.session.items()))
+    
     social_created = request.session.pop('social_created', False)
     origin = request.session.pop('social_origin', None)  # "login" ou "signup"
     next_page = request.session.pop('social_next', None) or reverse('core:homepage')
