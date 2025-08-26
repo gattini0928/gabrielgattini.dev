@@ -54,18 +54,6 @@
     </script>
   {% endwith %}
 {% endif %}
-
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    setTimeout(() => {
-    window.location.href = "{{ redirect_url }}";
-    }, 4000);
-    });
-</script>
-
-{% endwith %}
-{% endif %}
-
   {% include 'core/partials/messages_component.html' %}
     {% block content %}
     {% endblock %}

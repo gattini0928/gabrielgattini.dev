@@ -16,57 +16,37 @@
 <main class="signup-container">
     <div class="instructions">
         <h3>{% trans "Instruções para criar uma conta" %} <i class="fa-solid fa-circle-info"></i></h3>
-        <div class="instructions-list">
-            <ul>
-                <li class="instruction-and-icon" id="username-instructions">
-                    <span class="instruction-icon-and-text">
-                        <i class="fa-solid fa-address-card"></i> {% trans "Nome de usuário:" %}
-                    </span>
-                    <div>
-                        <span class="instruction-text">{% trans "Seu nome de usuário não pode conter espaços" %}</span>
-                        <span class="instruction-text">{% trans "Seu nome de usuário não pode conter os caracteres '@' ou '#'" %}</span>
-                        <span class="instruction-text">{% trans "Seu nome de usuário não pode ser um e‑mail" %}</span>
-                        <span class="instruction-text">{% trans "Seu nome de usuário deve ter pelo menos 6 caracteres" %}</span>
-                        <span class="instruction-text">{% trans "Seu nome de usuário deve ter no máximo 25 caracteres" %}</span>
-                    </div>
-                </li>
-                <li class="instruction-and-icon" id="email-instructions">
+        <div class="instructions-list-container">
+            <div class="instruction-and-icon" id="username-instructions">
+                    <ul class="insctruction-list">
+                        <span class="instruction-icon-and-text">
+                            <i class="fa-solid fa-address-card"></i>
+                            <strong class="strong">{% trans "Nome de usuário:" %}</strong>
+                            </span>
+                            <li class="instruction-text"><i class="fa-solid fa-asterisk"></i> {% trans "Sem espaços" %}</li>
+                            <li class="instruction-text"><i class="fa-solid fa-asterisk"></i> {% trans "Sem '@' ou '#'" %}</li>
+                            <li class="instruction-text"> <i class="fa-solid fa-asterisk"></i>{% trans "Não pode ser e‑mail" %}</li>
+                            <li class="instruction-text"> <i class="fa-solid fa-asterisk"></i>{% trans "6 a 25 caracteres" %}</li>
+                    </ul>
+                </div>
+                <div class="instruction-and-icon" id="email-instructions">
+                <ul class="insctruction-list">
                     <span class="instruction-icon-and-text">
                         <i class="fa-solid fa-envelope"></i> 
-                        {% trans "Email:" %}
+                        <strong class="strong">{% trans "Email:" %}</strong>
                     </span>
-                    <span class="instruction-text">
-                        {% trans "Emails Permitidos: gmail.com, outlook.com, hotmail.com, icloud.com ou yahoo.com" %}
-                    </span>
-                </li>
-                <li class="instruction-and-icon" id="password-instructions">
-                    <span class="instruction-icon-and-text">
-                        <i class="fa-solid fa-key"></i> 
-                        {% trans "Senha:" %}
-                    </span>
-                    <span class="instruction-text">
-                        {% trans "Sua senha deve conter no mínimo 8 caracteres" %}
-                    </span>
-                    <span class="instruction-text">
-                        {% trans "Sua senha deve ter pelo menos uma letra maíscula" %}
-                    </span>
-                    <span class="instruction-text">
-                        {% trans "Sua senha deve ter pelo menos uma letra minúscula" %}
-                    </span>
-                    <span class="instruction-text">
-                        {% trans "Sua senha deve ter pelo menos um dígito" %}
-                    </span>
-                    <span class="instruction-text">
-                        {% trans "Sua senha deve ter pelo menos um caractere especial" %}
-                    </span>
-                </li>
-            </ul>
-        </div>
-        <div class="already-have-account">
-            <span>{% trans "Já possui uma conta? Entre aqui" %}</span>
-            <a href="{% url 'core:login' %}" class="already-have-account-link">
-                <i class="fa-solid fa-user-plus"></i>
-            </a>
+                    <li class="instruction-text">
+                        <i class="fa-solid fa-asterisk"></i>
+                        {% trans "Permitidos: gmail.com, outlook.com, hotmail.com, icloud.com ou yahoo.com" %}
+                    </li>
+                </ul>
+                <div class="already-have-account">
+                    <span>{% trans "Já possui uma conta? Entre aqui" %}</span>
+                    <a href="{% url 'core:login' %}" class="already-have-account-link">
+                        <i class="fa-solid fa-power-off"></i>
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
     {% load socialaccount %}
@@ -92,7 +72,7 @@
             {% endif %}
             <div class="inputs-labels">
                 <div class="password-and-eye">
-                    <input class="password input" type="password" name='password'
+                    <input class="password input" type="password" name='create-account-password'
                         id="create-account-password" placeholder="" required autocomplete="new-password">
                     <i class="fa-solid fa-eye" aria-hidden="true" role="img"></i>
                     <i class="fa-solid fa-eye-slash" aria-hidden="true" role="img"></i>
@@ -102,6 +82,14 @@
             {% if signup_errors.password %}
                 <div class="form-error">{{ signup_errors.password.0 }}</div>
             {% endif %}
+            <div id="pwd-help" class="pwd-checklist" aria-live="polite">
+                <div data-rule="length" class="rule">❌ {% trans "Mínimo 8 caracteres" %}</div>
+                <div data-rule="upper" class="rule">❌ {% trans "Uma letra maiúscula" %}</div>
+                <div data-rule="lower" class="rule">❌ {% trans "Uma letra minúscula" %}</div>
+                <div data-rule="digit" class="rule">❌ {% trans "Um dígito" %}</div>
+                <div data-rule="special" class="rule">❌ {% trans "Um caractere especial" %}</div>
+            </div>
+
             <div class="inputs-labels">
                 <div class="password-and-eye">
                     <input class="password input" type="password" name='confirm_password'
@@ -113,6 +101,7 @@
                 {% if signup_errors.confirm_password %}
                     <div class="form-error">{{ signup_errors.confirm_password.0 }}</div>
                 {% endif %}
+                <div class="passwords-do-not-match rule" data-rule='password-match' class='rule'> ❌ {% trans 'As senhas não conferem'%}</div>
             </div>
             <div class="form-btn-wrapper">
                 <a href="/social/start/google/?origin=signup&next_page=/"><i class="fa-brands fa-google-plus-g" aria-hidden="true" role="img"></i></a>
@@ -122,8 +111,8 @@
         </form>
     </div>
 </main>
-  {% include "core/partials/bugandfeedback.html" %}
 {% block js %}
-<script src="{% static 'js/forms.js' %}" defer></script>
+<script src="{% static 'js/forms.js' %}"></script>
+<script src="{% static 'js/form_rules.js' %}"></script>
 {% endblock %}
 {% endblock %}

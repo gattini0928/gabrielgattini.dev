@@ -11,15 +11,6 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
-msgid "Username cannot contain spaces"
-msgstr "O nome de usuário não pode conter espaços"
-
-msgid "Username must be at least 6 characters long"
-msgstr "O nome de usuário deve ter pelo menos 6 caracteres"
-
-msgid "Username must be at most 25 characters long"
-msgstr "O nome de usuário deve ter no máximo 25 caracteres"
-
 msgid "%(username)s is already in use"
 msgstr "%(username)s já está em uso"
 
@@ -381,6 +372,7 @@ msgstr "Este nome de usuário ou e-mail já está em uso"
 msgid "The provided email is not valid."
 msgstr "O e-mail fornecido não é válido."
 
+
 msgid "Please enter an email with an allowed domain (ex: gmail.com, outlook.com, hotmail.com, icloud.com or yahoo.com)"
 msgstr "Digite um e-mail com domínio permitido (ex: gmail.com, outlook.com, hotmail.com, icloud.com ou yahoo.com)"
 
@@ -645,3 +637,74 @@ msgstr "Nome de usuário inválido — use apenas letras, números, _, ., + ou -
 msgid "Username cannot contain '@' or '#'"
 msgstr "O nome de usuário não pode conter os caracteres '@' ou '#'"
 
+msgid "If you are seeing this message, something went wrong; you should be seeing all my projects."
+msgstr "Se você está vendo esta mensagem, algo deu errado, você deveria estar vendo todos meus projetos."
+
+msgid "Please"
+msgstr "Por favor"
+
+msgid "Please report this as a bug using the beetle icon."
+msgstr "peço que reporte isto como bug no ícone de besouro."
+
+msgid "Don't have a account yet? Signup here"
+msgstr "Ainda não possui uma conta? Crie um conta aqui"
+
+msgid "Already have a account? Login here"
+msgstr "Já possui uma conta? Entre aqui"
+
+msgid "Instructions for creating an account"
+msgstr "Instruções para criar uma conta"
+
+msgid "Username cannot contain spaces"
+msgstr "O nome de usuário não pode conter espaços"
+
+msgid "Username must be at least 6 characters long"
+msgstr "O nome de usuário deve ter pelo menos 6 caracteres"
+
+msgid "Username must be at most 25 characters long"
+msgstr "O nome de usuário deve ter no máximo 25 caracteres"
+
+msgid "Username cannot be an email address"
+msgstr "O nome de usuário não pode ser um e-mail"
+
+msgid "Username:"
+msgstr "Nome de usuário:"
+
+msgid "Email:"
+msgstr "Email:"
+
+msgid "Password:"
+msgstr "Senha:"
+
+msgid "Your password must contain at least 8 characters."
+msgstr "Sua senha deve conter no mínimo 8 caracteres"
+
+msgid "Allowed: gmail.com, outlook.com, hotmail.com, icloud.com ou yahoo.com"
+msgstr "Permitidos: gmail.com, outlook.com, hotmail.com, icloud.com ou yahoo.com"
+
+msgid "No spaces"
+msgstr "Sem espaços"
+
+msgid "No '@' or '#'"
+msgstr "Sem '@' ou '#'"
+
+msgid "Cannot be a e-mail"
+msgstr "Não pode ser e‑mail"
+
+msgid "6 to 25 characters"
+msgstr "6 a 25 caracteres"
+
+msgid "Minimum 8 characters"
+msgstr "Mínimo 8 caracteres"
+
+msgid "One uppercase letter"
+msgstr "Uma letra maiúscula"
+
+msgid "One lowercase letter"
+msgstr "Uma letra minúscula"
+
+msgid "One digit"
+msgstr "Um dígito"
+
+msgid "One special character"
+msgstr "Um caractere especial"

@@ -48,7 +48,7 @@
             </div>
             <a href="{% url 'core:forgot_password' %}" target="_blank" class="forgot-password">{% trans "Esqueci minha senha" %}</a>
             <div class="not-have-account-yet">
-                <span>{% trans "Ainda não possui uma conta, crie um conta aqui" %}</span>
+                <span>{% trans "Ainda não possui uma conta? Crie um conta aqui" %}</span>
                 <a href="{% url 'core:signup' %}" class="not-have-account-link">
                     <i class="fa-solid fa-user-plus"></i>
                 </a>
@@ -56,8 +56,8 @@
         </form>
     </div>
 </main>
-  {% include "core/partials/bugandfeedback.html" %}
 {% block js %}
 <script src="{% static 'js/forms.js' %}" defer></script>
+<script src="{% static 'js/form_rules.js' %}" defer></script>
 {% endblock %}
 {% endblock %}
