@@ -1,45 +1,91 @@
 from allauth.account.adapter import DefaultAccountAdapter
 from allauth.socialaccount.adapter import DefaultSocialAccountAdapter
 from allauth.account.models import EmailAddress
+from allauth.socialaccount.models import SocialAccount
 from django.shortcuts import resolve_url
+from django.conf import settings
 
 from django.contrib.auth import get_user_model
 User = get_user_model()
 
 class CustomAccountAdapter(DefaultAccountAdapter):
     def get_signup_redirect_url(self, request):
-        return resolve_url("profile-onboarding") 
-    
+        """
+        Redireciona após signup social.
+            Usa LOGIN_REDIRECT_URL (ou '/' como fallback) para evitar NoReverseMatch.
+        """
+        return resolve_url(getattr(settings, "LOGIN_REDIRECT_URL", "/"))
+
 class SocialAccountAdapter(DefaultSocialAccountAdapter):
     def pre_social_login(self, request, sociallogin):
+        provider = getattr(sociallogin.account, "provider", None)
+        uid = getattr(sociallogin.account, "uid", None)
         email = sociallogin.account.extra_data.get("email")
-        
+
+        print("pre_social_login:", "provider=", provider, "uid=", uid, "email=", email)
+
         if not email:
             return
-        
+
+        # Se existir usuário com esse email, conecta o social a esse user
         if not sociallogin.is_existing:
             existing_user = User.objects.filter(email=email).first()
             if existing_user:
+                print("pre_social_login: connecting social to existing user id=", existing_user.pk)
                 sociallogin.connect(request, existing_user)
-        
-        if sociallogin.is_existing: 
+                # sinaliza que fizemos um connect (não é criação)
+                request.session['social_connected_existing'] = True
+
+        # Se já existed, garante email_verified
+        if sociallogin.is_existing:
             user = sociallogin.user
-            email_address, created = EmailAddress.objects.get_or_create(user=user, email=email)
+            email_address, _ = EmailAddress.objects.get_or_create(user=user, email=email)
             if not email_address.verified:
                 email_address.verified = True
                 email_address.save()
-                
-                
+
     def save_user(self, request, sociallogin, form=None):
-        created_now = not sociallogin.is_existing
+        provider = getattr(sociallogin.account, "provider", None)
+        uid = getattr(sociallogin.account, "uid", None)
+
+        # checar se já existia um SocialAccount com esse provider/uid antes de salvar
+        existed_before = False
+        if provider and uid:
+            existed_before = SocialAccount.objects.filter(provider=provider, uid=uid).exists()
+
+        connected_existing = request.session.pop('social_connected_existing', False)
+
+        # chama comportamento padrão que cria/associa usuário e socialaccount
         user = super().save_user(request, sociallogin, form)
+
+        # checa se passou a existir um SocialAccount com esse provider/uid depois de salvar
+        existed_after = False
+        if provider and uid:
+            existed_after = SocialAccount.objects.filter(provider=provider, uid=uid).exists()
+
+        # consideramos criação real se NÃO existia antes e PASSOU a existir depois
+        created_now = (not existed_before) and existed_after and (not connected_existing)
+
+        # debug logging
+        print("save_user:", {
+            "provider": provider,
+            "uid": uid,
+            "existed_before": existed_before,
+            "existed_after": existed_after,
+            "connected_existing_flag": connected_existing,
+            "created_now": created_now,
+            "user_id": getattr(user, "pk", None),
+        })
+
         if created_now:
-            request.session["social_created"] = True
-            print("save_user: created_now", created_now, "session_key", request.session.session_key)
+            request.session['social_created'] = True
+
+        # garante email verificado
         email = user.email
-        email_address, created = EmailAddress.objects.get_or_create(user=user, email=email)
-        if not email_address.verified:
-            email_address.verified = True
-            email_address.save()
-            
+        if email:
+            email_address, _ = EmailAddress.objects.get_or_create(user=user, email=email)
+            if not email_address.verified:
+                email_address.verified = True
+                email_address.save()
+
         return user

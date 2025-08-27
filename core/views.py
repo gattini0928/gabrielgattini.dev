@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from django.urls import reverse, reverse_lazy
+from django.urls import reverse, reverse_lazy, NoReverseMatch, get_resolver
 from django.contrib.auth import login as auth_login
 from django.contrib.auth import authenticate
 from django.contrib.auth import logout as django_logout
@@ -7,6 +7,7 @@ from django.shortcuts import get_object_or_404
 from django.utils.translation import activate, get_language
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.contrib.messages import get_messages
 from django.utils.translation import gettext as _
 from .forms import *
 from .models import *
@@ -60,6 +61,10 @@ def social_start(request, provider):
     Chamado quando o usuário clica no botão 'Login com Google' (ou outro provider).
     Guarda na sessão de onde veio (origin) e o next_page, depois inicia o allauth.
     """
+
+    request.session.pop('social_created', None)
+    request.session.pop('social_connected_existing', None)
+
     origin = request.GET.get('origin')  # "login" ou "signup" — coloca isso no href do botão
     next_page = request.GET.get('next_page')  # ex: reverse('core:homepage') passado como query param
 
@@ -69,9 +74,14 @@ def social_start(request, provider):
         request.session['social_next'] = next_page
 
     print("social_start:", origin, next_page, request.session.session_key)
-
-    # chama a URL do allauth que inicia o login social
-    return redirect(reverse('socialaccount_login', args=[provider]))
+    #Tenta o nome específico do provider (esperado: google_login)
+    try:
+        return redirect(reverse(f"{provider.lower()}_login"))
+    except NoReverseMatch:
+        try:
+            return redirect(reverse('socialaccount_login', args=[provider]))
+        except NoReverseMatch:
+            return redirect(f"/accounts/{provider.lower()}/login/")
 
 def social_redirect(request):
     """
@@ -79,20 +89,16 @@ def social_redirect(request):
     Ela decide qual mensagem mostrar (signup vs login) e envia o usuário para
     a página correta com ?next_page=... para o JS do template redirecionar depois.
     """
-    print("social_redirect session keys:", dict(request.session.items()))
+    import pprint
+    print("SESSION DEBUG:")
+    pprint.pprint(dict(request.session.items()))
     
     social_created = request.session.pop('social_created', False)
     origin = request.session.pop('social_origin', None)  # "login" ou "signup"
     next_page = request.session.pop('social_next', None) or reverse('core:homepage')
 
     # Decide mensagem (se social_created True -> signup message; caso contrário login)
-    if social_created:
-        messages.success(request, _('@%(username)s cadastrado com sucesso, bem vindo ao site!') % {'username': request.user.username})
-        target_view = 'core:signup'
-    else:
-        messages.success(request, _('@%(username)s logado com sucesso, bem vindo ao site!') % {'username': request.user.username})
-        target_view = 'core:login'
-
+    target_view = 'core:signup' if social_created else 'core:login'
     # Redireciona para a página escolhida e inclui next_page na querystring
     return redirect(f"{reverse(target_view)}?next_page={next_page}")
 
