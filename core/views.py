@@ -125,7 +125,7 @@ def login(request):
 def signup(request):
     signup_errors = {}
     signup_form = SignUpForm(request.POST)
-    if request.method == "POST": 
+    if request.method == "POST":
         if signup_form.is_valid():
             user = signup_form.save(commit=False)
             user.set_password(signup_form.cleaned_data['password'])

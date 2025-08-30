@@ -819,3 +819,6 @@ msgstr "One digit"
 
 msgid "Um caractere especial"
 msgstr "One special character"
+
+msgid "Trocar foto de perfil"
+msgstr "Change profile photo"

@@ -707,3 +707,6 @@ msgstr "Um dígito"
 
 msgid "One special character"
 msgstr "Um caractere especial"
+
+msgid "Change profile photo"
+msgstr "Trocar foto de perfil"

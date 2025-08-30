@@ -28,16 +28,19 @@
         {% else %}
           <img id="profile-img" src="{% static 'images/default.jpg' %}" alt="Foto de perfil padrão">
         {% endif %}
-        <label for="file-upload" class="camera-icon">
+      </div>
+      <div class="label-input-profile-form">
+        <label for="file-upload" class="camera-icon photo-label" id="camera-icon">
           <i class="fa-solid fa-camera" aria-hidden="true" role="img"></i>
+          <span>{% trans "Trocar foto de perfil" %}</span>
         </label>
         <input 
           type="file" 
           id="file-upload" 
           name="photo" 
           accept="image/*" 
-          style="display: none;" 
           onchange="this.form.submit()"
+          class="photo-input visually-hidden"
         >
       </div>
     </form>
