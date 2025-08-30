@@ -822,3 +822,18 @@ msgstr "One special character"
 
 msgid "Trocar foto de perfil"
 msgstr "Change profile photo"
+
+msgid "Arquivo muito grande: Máx: %(mb)d mb"
+msgstr "File too large: Max: %(mb)d mb"
+
+msgid "Tipo de arquivo não permitido"
+msgstr "File type not allowed"
+
+msgid "Arquivo enviado não é uma imagem válida"
+msgstr "The uploaded file is not a valid image"
+
+msgid "Foto atualizado com sucesso"
+msgstr "Photo updated successfully"
+
+msgid "Erro ao processar a imagem"
+msgstr "Error processing the image"
