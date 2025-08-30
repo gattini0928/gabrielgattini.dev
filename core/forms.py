@@ -8,6 +8,7 @@ from .models import *
 from django.contrib.auth import authenticate
 import re
 from django.core.validators import RegexValidator
+from .validators import validate_image_file
 
 username_validator = RegexValidator(
     regex=r'^[A-Za-z0-9._+\-]+$',
@@ -85,6 +86,21 @@ class SignUpForm(forms.ModelForm):
             except ValidationError as e:
                 self.add_error('password', e)
         return cleaned_data
+
+class ProfilePhotoForm(forms.ModelForm):
+    class Meta:
+        model = User
+        fields = ['profile_picture']
+
+    def clean_profile_picture(self):
+        archive = self.cleaned_data.get('profile_picture')
+        if archive:
+            validate_image_file(archive)
+            try:
+                archive.seek(0)
+            except Exception:
+                pass
+        return archive
 
 class ProfileForm(forms.ModelForm):
     username = forms.CharField(

@@ -37,11 +37,14 @@
         <input 
           type="file" 
           id="file-upload" 
-          name="photo" 
+          name="profile_picture" 
           accept="image/*" 
           onchange="this.form.submit()"
           class="photo-input visually-hidden"
         >
+        {% if form.profile_picture.errors %}
+          <div class="profile-picture-error">{{form.profile_picture.errors}}</div>
+        {% endif %}
       </div>
     </form>
     <!-- Formulário de edição de perfil -->

@@ -3,7 +3,6 @@ from django.urls import reverse, reverse_lazy, NoReverseMatch, get_resolver
 from django.contrib.auth import login as auth_login
 from django.contrib.auth import authenticate
 from django.contrib.auth import logout as django_logout
-from django.shortcuts import get_object_or_404
 from django.utils.translation import activate, get_language
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
@@ -35,7 +34,9 @@ import uuid
 from django.core.cache import cache
 from django.http import Http404
 from django.core.exceptions import PermissionDenied, SuspiciousFileOperation
+from .validators import validate_image_file
 import logging
+
 
 logger = logging.getLogger(__name__)
 load_dotenv()
@@ -583,13 +584,35 @@ def profile(request):
         'form_errors':form_errors,
     })
 
+@login_required
 def update_profile_picture(request):
     if request.method == 'POST':
-        if 'photo' in request.FILES:
-            user = request.user
-            user.profile_picture = request.FILES['photo']
-            user.save()
-    return redirect('core:profile')
+        form = ProfilePhotoForm(request.POST, request.FILES, instance=request.user)
+        if form.is_valid():
+            old = None
+            if request.user.profile_picture and request.user.profile_picture.name:
+                old = request.user.profile_picture.name
+            with transaction.atomic():
+                form.save()
+
+            if old and old != request.user.profile_picture.name:
+                try:
+                    request.user.profile_picture.storage.delete(old)
+                except Exception:
+                    pass
+            messages.success(request, _("Foto atualizado com sucesso"))
+            return redirect("core:profile")
+        else:
+            err = form.errors.get("profile_picture")
+            if err:
+                messages.error(request, err[0])
+            else:
+                messages.error(request, _("Erro ao processar a imagem"))
+            return redirect("core:profile")
+    else:
+        form = ProfilePhotoForm(instance=request.user)
+    return render(request, "profile/update_photo.html", {"form":form})
+        
 
 def update_feedback(request, feedback_id):
     feedback = get_object_or_404(Feedback, pk=feedback_id)

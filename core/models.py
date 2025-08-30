@@ -5,10 +5,11 @@ from django.utils import translation
 from django.utils.text import slugify
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
+from core.validators import validate_image_file
 
 class User(AbstractUser):
     email = models.EmailField(unique=True)
-    profile_picture = models.ImageField(upload_to='profile_pictures/', blank=True, default='profile_pictures/default.jpg')
+    profile_picture = models.ImageField(upload_to='profile_pictures/', blank=True, default='profile_pictures/default.jpg', validators=[validate_image_file])
     notifications = models.ManyToManyField("Notification", through='UserNotification', related_name="notified_users")
     last_password_change = models.DateTimeField(null=True, blank=True)
 
