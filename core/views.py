@@ -139,8 +139,8 @@ def signup(request):
             signup_errors = signup_form.errors
     else:
         signup_form = SignUpForm()
-        return render(request, 'core/pages/signup.html', {'signup_form':signup_form,
-            'signup_errors':signup_errors,})
+    return render(request, 'core/pages/signup.html', {'signup_form':signup_form,
+        'signup_errors':signup_errors,})
 
 def forgot_password(request):
     activate(request.LANGUAGE_CODE)

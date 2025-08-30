@@ -70,8 +70,7 @@ def validate_email(email, exclude_pk=None):
     # Extrai o domínio e padroniza para minúsculas
     domain = email.split('@')[-1].lower()
     if domain not in allowed_domains:
-        raise ValidationError(
-            'Digite um e-mail com domínio permitido (ex: gmail.com, outlook.com, hotmail.com, icloud.com ou yahoo.com)')
+        raise ValidationError(_('Digite um e-mail com domínio permitido (ex: gmail.com, outlook.com, hotmail.com, icloud.com ou yahoo.com)'))
 
     qs = User.objects.filter(email__iexact=email_clean)
     if exclude_pk:
