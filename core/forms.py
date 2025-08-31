@@ -96,10 +96,6 @@ class ProfilePhotoForm(forms.ModelForm):
         archive = self.cleaned_data.get('profile_picture')
         if archive:
             validate_image_file(archive)
-            try:
-                archive.seek(0)
-            except Exception:
-                pass
         return archive
 
 class ProfileForm(forms.ModelForm):

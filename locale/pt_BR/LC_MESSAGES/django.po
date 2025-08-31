@@ -721,7 +721,11 @@ msgid "The uploaded file is not a valid image"
 msgstr "Arquivo enviado não é uma imagem válida"
 
 msgid "Photo updated successfully"
-msgstr "Foto atualizado com sucesso"
+msgstr "Foto atualizada com sucesso"
 
 msgid "Error processing the image"
 msgstr "Erro ao processar a imagem"
+
+msgid "Invalid file"
+msgstr "Arquivo inválido"
+

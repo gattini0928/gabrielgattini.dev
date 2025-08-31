@@ -600,7 +600,7 @@ def update_profile_picture(request):
                     request.user.profile_picture.storage.delete(old)
                 except Exception:
                     pass
-            messages.success(request, _("Foto atualizado com sucesso"))
+            messages.success(request, _("Foto atualizada com sucesso"))
             return redirect("core:profile")
         else:
             err = form.errors.get("profile_picture")
