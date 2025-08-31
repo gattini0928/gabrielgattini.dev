@@ -9,6 +9,8 @@ from django.contrib.auth import authenticate
 import re
 from django.core.validators import RegexValidator
 from .validators import validate_image_file
+from django_recaptcha.fields import ReCaptchaField
+from django_recaptcha.widgets import ReCaptchaV2Checkbox
 
 username_validator = RegexValidator(
     regex=r'^[A-Za-z0-9._+\-]+$',
@@ -42,6 +44,10 @@ class LoginForm(forms.Form):
         return self.user_cache
 
 class SignUpForm(forms.ModelForm):
+    captcha = ReCaptchaField(        
+        widget=ReCaptchaV2Checkbox(attrs={
+            'data-theme':'dark',
+        }))
     username = forms.CharField(
         max_length=25,
         validators=[username_validator]
@@ -52,7 +58,7 @@ class SignUpForm(forms.ModelForm):
 
     class Meta:
         model = User
-        fields = ['username', 'email', 'password']
+        fields = ['username', 'email', 'password', 'captcha']
 
     def clean_username(self):
         username = self.cleaned_data.get('username')
@@ -137,6 +143,10 @@ class ProfileForm(forms.ModelForm):
         return cleaned_data
     
 class ResetPasswordForm(forms.Form):
+    captcha = ReCaptchaField(        
+        widget=ReCaptchaV2Checkbox(attrs={
+            'data-theme':'dark',
+        }))
     password = forms.CharField()
     confirm_password = forms.CharField()
 

@@ -103,6 +103,9 @@
                 {% endif %}
                 <div class="passwords-do-not-match rule" data-rule='password-match' class='rule'> ❌ {% trans 'As senhas não conferem'%}</div>
             </div>
+            <div class="captcha-container">
+                {{signup_form.captcha}}
+            </div>
             <div class="form-btn-wrapper">
                 <a href="/social/start/google/?origin=signup&next_page=/"><i class="fa-brands fa-google-plus-g" aria-hidden="true" role="img"></i></a>
                 <button type="submit" class="create-account-btn" aria-label="{% trans 'Criar conta' %}"><i
