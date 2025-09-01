@@ -59,6 +59,7 @@
     {% endblock %}
     {% block js %}
     {% endblock %}
+    {{redirect_to_login_immediately}} <!-- Auto Logout-->
 </body>
 <script src="{% static 'js/modals.js' %}"></script>
 <script src="{% static 'js/navhome.js' %}"></script>

@@ -80,6 +80,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'allauth.account.middleware.AccountMiddleware',
     'core.middleware.error_log.CustomErrorMiddleware',
+    'django_auto_logout.middleware.auto_logout',
 ]
 
 ADMINS = [
@@ -110,6 +111,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'core.context_processors.global_forms',
+                'django_auto_logout.context_processors.auto_logout_client',
             ],
         },
     },
@@ -231,6 +233,11 @@ SOCIALACCOUNT_ADAPTER = 'core.adapters.SocialAccountAdapter'
 
 RECAPTCHA_PUBLIC_KEY = os.getenv("RECAPTCHA_PUBLIC_KEY")
 RECAPTCHA_PRIVATE_KEY = os.getenv("RECAPTCHA_PRIVATE_KEY")
+
+AUTO_LOGOUT = {'IDLE_TIME':1.800, 'REDIRECT_TO_LOGIN_IMMEDIATELY':True,
+'MESSAGE': _('Para sua segurança sessão expirou após 10 minutos, faça login novamente para continuar')}
+# Logout após 30 minutos
+
 
 LOGGING = {
     'version': 1,
