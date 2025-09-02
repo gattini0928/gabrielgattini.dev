@@ -1,8 +1,8 @@
-<!-- Modal de aviso de expiração (invisível por padrão) -->
+{% load i18n %}
 <div id="idle-warning" class="idle-warning" aria-hidden="true" role="dialog" aria-labelledby="idle-warning-title">
   <div class="idle-warning__backdrop"></div>
   <div class="idle-warning__panel" role="document">
-    <h3 id="idle-warning-title">{% trans 'Sessão expira em' %}<span id="idle-seconds"></span>s</h3>
+    <h3 id="idle-warning-title">{% trans 'Sessão expira em ' %}<span id="idle-seconds"></span>s</h3>
     <p>{% trans 'Deseja continuar logado?' %}</p>
     <div class="idle-warning__actions">
       <button id="idle-keep-btn" class="btn keep">{% trans 'Continuar sessão' %}</button>

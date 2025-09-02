@@ -63,7 +63,7 @@
   <script>
     document.addEventListener("DOMContentLoaded", function () {
     const secs = Number({{ seconds_until_idle_end|floatformat:0 }}) || 0;
-    const warnBefore = 60;
+    const warnBefore = 30;
     const loginUrl = "{% url 'core:login' %}";
     const keepaliveUrl = "{% url 'core:keepalive' %}";
     const logoutUrl = "{% url 'core:logout' %}"
