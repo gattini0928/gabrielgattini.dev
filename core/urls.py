@@ -12,6 +12,7 @@ app_name = 'core'
 urlpatterns = [
     path('', homepage, name='homepage'),
     path("notifications/mark_seen/", mark_notifications_as_seen, name="mark_notifications_as_seen"),
+    path('keepalive/', keepalive, name='keepalive'),
     path('project/<int:project_id>/<slug:slug>/', project, name='project'),
     path('profile/', profile, name='profile'),
     path('social/start/<str:provider>/', social_start, name='social_start'),

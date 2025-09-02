@@ -38,9 +38,7 @@
   {% block css %}
   {% endblock %}
 </head>
-
 <body>
-
 {# Se houver next_page no contexto ou na querystring, redireciona após 4s. #}
 {% if next_page or request.GET.next_page %}
   {% with redirect_url=next_page|default:request.GET.next_page %}
@@ -54,15 +52,7 @@
     </script>
   {% endwith %}
 {% endif %}
-  <div id="debug-auto-logout">
-    user_authenticated: {{request.user.username|default:"(vazio)"|safe}}
-    <br>
-    redirect_to_login_immediately: {{ redirect_to_login_immediately|default:"(vazio)"|safe }}
-    <br>
-    seconds_until_idle_end: {{ seconds_until_idle_end|default:"(none)" }}
-    <br>
-    seconds_until_session_end: {{ seconds_until_session_end|default:"(none)" }}
-  </div>
+  {% include 'core/partials/auto_logout.html' %}  
   {% include 'core/partials/messages_component.html' %}
     {% block content %}
     {% endblock %}
@@ -70,36 +60,82 @@
     {% endblock %}
 </body>
 {% if seconds_until_idle_end %}
-<script>
-(function(){
-  const secs = Number({{ seconds_until_idle_end|floatformat:0 }});
-  const warnBefore = 60; // avisa 60s antes
-  const loginUrl = "{% url 'core:login' %}";
-  let warnTimeout, redirectTimeout;
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const secs = Number({{ seconds_until_idle_end|floatformat:0 }}) || 0;
+    const warnBefore = 30;
+    const loginUrl = "{% url 'core:login' %}";
+    const keepaliveUrl = "{% url 'core:keepalive' %}";
+    const logoutUrl = "{% url 'core:logout' %}"
 
-  function showWarning(remaining){
-    if (confirm("Sua sessão expira em " + Math.ceil(remaining) + "s. Deseja continuar logado?")) {
-      // "ping" pra manter a sessão (ajuste para rota válida)
-      fetch(window.location.href, { method: 'GET', credentials: 'same-origin' }).then(() => {
-        // resetar comportamento: recarregar a página para re-calcular timers do backend
-        location.reload();
-      }).catch(()=> location.reload());
-    }
-  }
+    const modal = document.getElementById('idle-warning');
+    const secondsEl = document.getElementById('idle-seconds');
+    const keepBtn = document.getElementById('idle-keep-btn');
+    const logoutBtn = document.getElementById('idle-logout-btn');
 
-  if (secs <= 0) {
-    window.location.href = loginUrl;
-  } else {
-    if (secs > warnBefore) {
-      warnTimeout = setTimeout(() => showWarning(warnBefore), (secs - warnBefore) * 1000);
-    } else {
-      // já dentro do período de aviso
-      setTimeout(() => showWarning(secs), 200);
+    let warnTimer, redirectTimer, countdownTimer;
+
+    function showModal(remaining){
+      modal.style.display = 'block';
+      secondsEl.textContent = Math.ceil(remaining);
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        const cur = Math.max(0, Number(secondsEl.textContent) - 1);
+        secondsEl.textContent = cur;
+      }, 1000);
     }
-    redirectTimeout = setTimeout(()=> window.location.href = loginUrl, secs * 1000 + 500);
-  }
-})();
-</script>
+    function hideModal(){
+      modal.style.display = 'none';
+      clearInterval(countdownTimer);
+    }
+
+    function scheduleAll(totalSeconds){
+      clearTimeout(warnTimer); clearTimeout(redirectTimer);
+      hideModal();
+      if (totalSeconds <= 0) {
+        window.location.href = loginUrl; return;
+      }
+      const timeUntilWarn = Math.max(0, (totalSeconds - warnBefore) * 1000);
+      warnTimer = setTimeout(() => showModal(Math.min(warnBefore, totalSeconds)), timeUntilWarn);
+      redirectTimer = setTimeout(() => { window.location.href = loginUrl; }, totalSeconds * 1000 + 200);
+    }
+
+    keepBtn.addEventListener('click', function(){
+      fetch(keepaliveUrl, { method: 'GET', credentials: 'same-origin' })
+        .then(()=> location.reload())
+        .catch(()=> location.reload());
+    });
+
+      function getCookie(name) {
+      const v = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+      return v ? v.pop() : '';
+    }
+      logoutBtn.addEventListener('click', function () {
+      const meta = document.querySelector('meta[name="csrf-token"]');
+      const csrftoken = meta ? meta.getAttribute('content') : getCookie('csrftoken');
+
+      fetch(logoutUrl, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'X-CSRFToken': csrftoken,
+          'Accept': 'application/json'
+        },
+      })
+      .then(response => {
+        // redireciona para login
+        window.location.href = loginUrl;
+      })
+      .catch(err => {
+        // fallback: garante redirecionamento mesmo se o fetch falhar
+        console.error('Logout failed:', err);
+        window.location.href = loginUrl;
+      });
+    });
+
+    scheduleAll(secs);
+  });
+  </script>
 {% endif %}
 <script src="{% static 'js/modals.js' %}"></script>
 <script src="{% static 'js/messages.js' %}"></script>

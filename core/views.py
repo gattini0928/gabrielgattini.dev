@@ -35,6 +35,7 @@ from django.core.cache import cache
 from django.http import Http404
 from django.core.exceptions import PermissionDenied, SuspiciousFileOperation
 from .validators import validate_image_file
+from django.views.decorators.http import require_GET
 import logging
 
 
@@ -56,6 +57,11 @@ def mark_notifications_as_seen(request):
     activate(request.LANGUAGE_CODE)
     UserNotification.objects.filter(user=request.user, seen=False).update(seen=True)
     return JsonResponse({'success': True})
+
+@require_GET
+@login_required
+def keepalive(request):
+    return JsonResponse({'ok': True})
 
 def social_start(request, provider):
     """
