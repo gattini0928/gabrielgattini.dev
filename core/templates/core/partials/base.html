@@ -54,15 +54,54 @@
     </script>
   {% endwith %}
 {% endif %}
+  <div id="debug-auto-logout">
+    user_authenticated: {{request.user.username|default:"(vazio)"|safe}}
+    <br>
+    redirect_to_login_immediately: {{ redirect_to_login_immediately|default:"(vazio)"|safe }}
+    <br>
+    seconds_until_idle_end: {{ seconds_until_idle_end|default:"(none)" }}
+    <br>
+    seconds_until_session_end: {{ seconds_until_session_end|default:"(none)" }}
+  </div>
   {% include 'core/partials/messages_component.html' %}
     {% block content %}
     {% endblock %}
     {% block js %}
     {% endblock %}
-    {{redirect_to_login_immediately}} <!-- Auto Logout-->
 </body>
+{% if seconds_until_idle_end %}
+<script>
+(function(){
+  const secs = Number({{ seconds_until_idle_end|floatformat:0 }});
+  const warnBefore = 60; // avisa 60s antes
+  const loginUrl = "{% url 'core:login' %}";
+  let warnTimeout, redirectTimeout;
+
+  function showWarning(remaining){
+    if (confirm("Sua sessão expira em " + Math.ceil(remaining) + "s. Deseja continuar logado?")) {
+      // "ping" pra manter a sessão (ajuste para rota válida)
+      fetch(window.location.href, { method: 'GET', credentials: 'same-origin' }).then(() => {
+        // resetar comportamento: recarregar a página para re-calcular timers do backend
+        location.reload();
+      }).catch(()=> location.reload());
+    }
+  }
+
+  if (secs <= 0) {
+    window.location.href = loginUrl;
+  } else {
+    if (secs > warnBefore) {
+      warnTimeout = setTimeout(() => showWarning(warnBefore), (secs - warnBefore) * 1000);
+    } else {
+      // já dentro do período de aviso
+      setTimeout(() => showWarning(secs), 200);
+    }
+    redirectTimeout = setTimeout(()=> window.location.href = loginUrl, secs * 1000 + 500);
+  }
+})();
+</script>
+{% endif %}
 <script src="{% static 'js/modals.js' %}"></script>
-<script src="{% static 'js/navhome.js' %}"></script>
 <script src="{% static 'js/messages.js' %}"></script>
 <script src="{% static 'js/notifications.js' %}"></script>
 <script src="{% static 'js/updateCount.js' %}"></script>

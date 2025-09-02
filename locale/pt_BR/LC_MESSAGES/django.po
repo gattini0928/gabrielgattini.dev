@@ -729,5 +729,5 @@ msgstr "Erro ao processar a imagem"
 msgid "Invalid file"
 msgstr "Arquivo inválido"
 
-msgid "For your security, your session expired in 30 minutes. Please log in again to continue."
+msgid "For your security, your session expired in 30 minutes. Please log in again to continue"
 msgstr "Para sua segurança sessão expirou após 30 minutos. Faça login novamente para continuar"
