@@ -110,7 +110,7 @@ def social_redirect(request):
     return redirect(f"{reverse(target_view)}?next_page={next_page}")
 
 def login(request):
-    activate(request.LANGUAGE_CODE)
+    activate(request.LANGUAGE_CODE)        
     login_form = LoginForm(request.POST)
     if request.method == "POST": 
         if login_form.is_valid():
@@ -132,6 +132,8 @@ def login(request):
 def signup(request):
     signup_errors = {}
     signup_form = SignUpForm(request.POST)
+    if request.user.is_authenticated:
+        return redirect("core:homepage")
     if request.method == "POST":
         if signup_form.is_valid():
             user = signup_form.save(commit=False)
