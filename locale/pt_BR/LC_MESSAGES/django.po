@@ -731,3 +731,12 @@ msgstr "Arquivo inválido"
 
 msgid "For your security, your session expired in 30 minutes. Please log in again to continue"
 msgstr "Para sua segurança sessão expirou após 10 minutos, faça login novamente para continuar"
+
+msgid "Session expires in"
+msgstr "Sessão expira em"
+
+msgid "Continue session"
+msgstr "Continuar sessão"
+
+msgid "Do you want to stay logged in?"
+msgstr "Deseja continuar logado?"
