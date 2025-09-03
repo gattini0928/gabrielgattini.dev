@@ -238,6 +238,13 @@ AUTO_LOGOUT = {'IDLE_TIME':1800, 'REDIRECT_TO_LOGIN_IMMEDIATELY':True,
 'MESSAGE': _('Para sua segurança sessão expirou após 10 minutos, faça login novamente para continuar')}
 # Logout após 30 minutos
 
+# Verificar em Produção
+# SESSION_COOKIE_SECURE = False                # só em HTTPS True em production
+# CSRF_COOKIE_SECURE = True
+# SESSION_COOKIE_SAMESITE = 'Lax'            # permite cross-site (OAuth) coloque None em production
+# CSRF_COOKIE_SAMESITE = 'None'
+
+
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,

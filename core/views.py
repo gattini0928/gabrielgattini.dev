@@ -36,6 +36,7 @@ from django.http import Http404
 from django.core.exceptions import PermissionDenied, SuspiciousFileOperation
 from .validators import validate_image_file
 from django.views.decorators.http import require_GET
+from .decorators import anonymous_required
 import logging
 
 
@@ -97,7 +98,9 @@ def social_redirect(request):
     a página correta com ?next_page=... para o JS do template redirecionar depois.
     """
     import pprint
-    print("SESSION DEBUG:")
+    print("=== SOCIAL REDIRECT ENTRY ===")
+    print("REQUEST.COOKIES:", dict(request.COOKIES))
+    print("SESSION KEY:", request.session.session_key)
     pprint.pprint(dict(request.session.items()))
     
     social_created = request.session.pop('social_created', False)
@@ -106,16 +109,18 @@ def social_redirect(request):
 
     # Decide mensagem (se social_created True -> signup message; caso contrário login)
     target_view = 'core:signup' if social_created else 'core:login'
-    # Redireciona para a página escolhida e inclui next_page na querystring
-    return redirect(f"{reverse(target_view)}?next_page={next_page}")
 
+    # Redireciona para a página escolhida e inclui next_page na querystring
+    return redirect(f"{reverse(target_view)}?next_page={next_page}&from_auth=1")
+
+@anonymous_required(redirect_to="core:homepage", session_flag="from_auth")
 def login(request):
     activate(request.LANGUAGE_CODE)
-    if request.user.is_authenticated and not request.GET.get("from_auth"):
-        messages.info(request, _("Você já está logado"))
-        referer = request.META.get("HTTP_REFERER")
-        next_page = referer or reverse("core:homepage")
-        return redirect(next_page)       
+    # if request.user.is_authenticated and not request.GET.get("from_auth"):
+    #     messages.info(request, _("Você já está logado"))
+    #     referer = request.META.get("HTTP_REFERER")
+    #     next_page = referer or reverse("core:homepage")
+    #     return redirect(next_page)       
     login_form = LoginForm(request.POST or None)
     if request.method == "POST": 
         if login_form.is_valid():
@@ -129,15 +134,17 @@ def login(request):
             auth_login(request,user)
             messages.success(request, _(
                     '@%(username)s logado com sucesso, bem vindo ao site!') % {'username': user.username})
-            return redirect(f"{reverse('core:login')}?next_page={reverse('core:homepage')}&from_auth=1")
+            request.session['from_auth'] = True
+            return redirect(f"{reverse('core:login')}?next_page={reverse('core:homepage')}") # &from_auth=1
     return render(request, 'core/pages/login.html', {'login_form':login_form, 'next_page': request.GET.get('next_page')}) 
 
+@anonymous_required(redirect_to="core:homepage", session_flag="from_auth")
 def signup(request):
-    if request.user.is_authenticated and not request.GET.get("from_auth"):
-        messages.info(request, _("Você já está registrado"))
-        referer = request.META.get("HTTP_REFERER")
-        next_page = referer or reverse("core:homepage")
-        return redirect(next_page)
+    # if request.user.is_authenticated and not request.GET.get("from_auth"):
+    #     messages.info(request, _("Você já está registrado"))
+    #     referer = request.META.get("HTTP_REFERER")
+    #     next_page = referer or reverse("core:homepage")
+    #     return redirect(next_page)
     signup_errors = {}
     signup_form = SignUpForm(request.POST or None)
     if request.method == "POST":
@@ -149,7 +156,8 @@ def signup(request):
             auth_login(request, user)
             messages.success(request, _(
                 '@%(username)s cadastrado com sucesso, bem vindo ao site!') % {'username': user.username})
-            return redirect(f"{reverse('core:signup')}?next_page={reverse('core:homepage')}&from_auth=1")
+            request.session['from_auth'] = True
+            return redirect(f"{reverse('core:signup')}?next_page={reverse('core:homepage')}") # &from_auth=1
         else:
             signup_errors = signup_form.errors
     return render(request, 'core/pages/signup.html', {'signup_form':signup_form,
