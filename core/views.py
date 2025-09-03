@@ -110,8 +110,13 @@ def social_redirect(request):
     return redirect(f"{reverse(target_view)}?next_page={next_page}")
 
 def login(request):
-    activate(request.LANGUAGE_CODE)        
-    login_form = LoginForm(request.POST)
+    activate(request.LANGUAGE_CODE)
+    if request.user.is_authenticated and not request.GET.get("from_auth"):
+        messages.info(request, _("Você já está logado"))
+        referer = request.META.get("HTTP_REFERER")
+        next_page = referer or reverse("core:homepage")
+        return redirect(next_page)       
+    login_form = LoginForm(request.POST or None)
     if request.method == "POST": 
         if login_form.is_valid():
             user = login_form.get_user()
@@ -124,16 +129,17 @@ def login(request):
             auth_login(request,user)
             messages.success(request, _(
                     '@%(username)s logado com sucesso, bem vindo ao site!') % {'username': user.username})
-            return redirect(f"{reverse('core:login')}?next_page={reverse('core:homepage')}")
-    else:
-        login_form = LoginForm()
-    return render(request, 'core/pages/login.html', {'login_form':login_form}) 
+            return redirect(f"{reverse('core:login')}?next_page={reverse('core:homepage')}&from_auth=1")
+    return render(request, 'core/pages/login.html', {'login_form':login_form, 'next_page': request.GET.get('next_page')}) 
 
 def signup(request):
+    if request.user.is_authenticated and not request.GET.get("from_auth"):
+        messages.info(request, _("Você já está registrado"))
+        referer = request.META.get("HTTP_REFERER")
+        next_page = referer or reverse("core:homepage")
+        return redirect(next_page)
     signup_errors = {}
-    signup_form = SignUpForm(request.POST)
-    if request.user.is_authenticated:
-        return redirect("core:homepage")
+    signup_form = SignUpForm(request.POST or None)
     if request.method == "POST":
         if signup_form.is_valid():
             user = signup_form.save(commit=False)
@@ -143,13 +149,11 @@ def signup(request):
             auth_login(request, user)
             messages.success(request, _(
                 '@%(username)s cadastrado com sucesso, bem vindo ao site!') % {'username': user.username})
-            return redirect(f"{reverse('core:signup')}?next_page={reverse('core:homepage')}")
+            return redirect(f"{reverse('core:signup')}?next_page={reverse('core:homepage')}&from_auth=1")
         else:
             signup_errors = signup_form.errors
-    else:
-        signup_form = SignUpForm()
     return render(request, 'core/pages/signup.html', {'signup_form':signup_form,
-        'signup_errors':signup_errors,})
+        'signup_errors':signup_errors, 'next_page': request.GET.get('next_page')})
 
 def forgot_password(request):
     activate(request.LANGUAGE_CODE)
