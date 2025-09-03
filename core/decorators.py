@@ -25,7 +25,7 @@ def anonymous_required(redirect_to="core:homepage", session_flag="from_auth"):
             from_auth = from_get or from_session
             # usuário autenticado e NÃO veio do fluxo pós-auth -> bloquear
             if request.user.is_authenticated and not from_auth:
-                messages.info(request, _("Você já esta logado"))
+                messages.info(request, _("Você já está logado"))
                 return redirect(reverse(redirect_to))
         
             return view_func(request, *args, **kwargs)

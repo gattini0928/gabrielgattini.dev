@@ -740,3 +740,6 @@ msgstr "Continuar sessão"
 
 msgid "Do you want to stay logged in?"
 msgstr "Deseja continuar logado?"
+
+msgid "You're already logged in"
+msgstr "Você já está logado"
