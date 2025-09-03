@@ -39,7 +39,6 @@ from django.views.decorators.http import require_GET
 from .decorators import anonymous_required
 import logging
 
-
 logger = logging.getLogger(__name__)
 load_dotenv()
 
@@ -115,12 +114,7 @@ def social_redirect(request):
 
 @anonymous_required(redirect_to="core:homepage", session_flag="from_auth")
 def login(request):
-    activate(request.LANGUAGE_CODE)
-    # if request.user.is_authenticated and not request.GET.get("from_auth"):
-    #     messages.info(request, _("Você já está logado"))
-    #     referer = request.META.get("HTTP_REFERER")
-    #     next_page = referer or reverse("core:homepage")
-    #     return redirect(next_page)       
+    activate(request.LANGUAGE_CODE)   
     login_form = LoginForm(request.POST or None)
     if request.method == "POST": 
         if login_form.is_valid():
@@ -140,11 +134,6 @@ def login(request):
 
 @anonymous_required(redirect_to="core:homepage", session_flag="from_auth")
 def signup(request):
-    # if request.user.is_authenticated and not request.GET.get("from_auth"):
-    #     messages.info(request, _("Você já está registrado"))
-    #     referer = request.META.get("HTTP_REFERER")
-    #     next_page = referer or reverse("core:homepage")
-    #     return redirect(next_page)
     signup_errors = {}
     signup_form = SignUpForm(request.POST or None)
     if request.method == "POST":

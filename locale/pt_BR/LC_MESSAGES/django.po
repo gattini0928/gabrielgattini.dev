@@ -266,6 +266,9 @@ msgstr "Remover"
 msgid "Are you sure you want to remove this feedback?"
 msgstr "Tem certeza que deseja remover esse feedback?"
 
+msgid "Are you sure you want to remove this comment?"
+msgstr "Tem certeza que deseja remover esse comentário?"
+
 msgid "Yes"
 msgstr "Sim"
 

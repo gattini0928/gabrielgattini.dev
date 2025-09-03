@@ -371,6 +371,9 @@ msgstr "Remove"
 msgid "Tem certeza que deseja remover esse feedback?"
 msgstr "Are you sure you want to remove this feedback?"
 
+msgid "Tem certeza que deseja remover esse comentário?"
+msgstr "Are you sure you want to remove this comment?"
+
 #: .\core\templates\profile.html:120 .\core\templates\profile.html:167
 msgid "Sim"
 msgstr "Yes"
