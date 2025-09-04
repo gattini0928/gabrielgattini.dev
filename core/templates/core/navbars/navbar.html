@@ -1,35 +1,48 @@
 {% load static %}
 {% load i18n %}
 {% get_current_language as LANGUAGE_CODE %}
+{% comment %} <i class="fa-solid fa-flag-usa"></i> {% endcomment %}
 <header id="header">
   <!-- Navbar para dispositivos móveis -->
   <nav id="navbar-mobile">
     <div class="container-nav-links">
       <div class="mobile-user-manager">
         {% if user.is_authenticated %}
-          <a class="a-user" href="{% url 'core:profile' %}">{% trans "Perfil" %} <i id="perfil-icon" class="fa-solid fa-user"></i></a>
-          <a class="a-user" href="{% url 'core:logout' %}">{% trans "Logout" %} <i id="logout-icon" class="fa-solid fa-power-off"></i></a>
+          <div class="a-user">
+            <a class="gradient-text" href="{% url 'core:profile' %}">{% trans "Perfil" %}
+              <i id="perfil-icon" class="fa-solid fa-user"></i>
+            </a>
+          </div>
+          <div class="a-user">
+            <a class="gradient-text" href="{% url 'core:logout' %}">{% trans "Logout" %}
+              <i id="logout-icon" class="fa-solid fa-power-off"></i>
+            </a>
+          </div>
         {% else %}	
-          <a class="a-user" href="{% url 'core:login' %}">{% trans "Entrar" %} <i id="login-icon"
-          class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
-          <a class="a-user" href="{% url 'core:signup' %}">{% trans "Criar Conta" %} <i id="create-icon"
-          class="fa-solid fa-user-plus" aria-hidden="true" role="img"></i></a>
+          <div class="a-user">
+            <a class="gradient-text" href="{% url 'core:login' %}">{% trans "Entrar" %} <i id="login-icon"
+            class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
+          </div>
+          <div class="a-user">
+            <a class="gradient-text" href="{% url 'core:signup' %}">{% trans "Criar Conta" %} <i id="create-icon"
+            class="fa-solid fa-user-plus" aria-hidden="true" role="img"></i></a>
+          </div>
         {% endif %}
       </div>
       <div class="aboutme">
-        <a class="a-nav" href="#aboutme">{% trans "Sobre Mim" %}</a>
+        <a class="a-nav gradient-text" href="#aboutme">{% trans "Sobre Mim" %}</a>
         <i id="icon" class="fa-solid fa-book-open-reader" aria-hidden="true" role="img"></i>
       </div>
       <div class="projects">
-        <a class="a-nav" href="#projects">{% trans "Projetos" %}</a>
+        <a class="a-nav gradient-text" href="#projects">{% trans "Projetos" %}</a>
         <i id="icon" class="fa-solid fa-laptop-code" aria-hidden="true" role="img"></i>
       </div>
       <div class="tools">
-        <a class="a-nav" href="#skills">{% trans "Habilidades" %}</a>
+        <a class="a-nav gradient-text" href="#skills">{% trans "Habilidades" %}</a>
         <i id="icon" class="fa-solid fa-fire" aria-hidden="true" role="img"></i>
       </div>
       <div class="contacts">
-        <a class="a-nav" href="#contacts">{% trans "Contato" %}</a>
+        <a class="a-nav gradient-text" href="#contacts">{% trans "Contato" %}</a>
         <i id="icon" class="fa-solid fa-at" aria-hidden="true" role="img"></i>
       </div>
       <form action="{% url 'core:set_language' %}" method="post" id="language-form">
@@ -48,26 +61,38 @@
   <nav id="navbar-tablet">
     <div class="tablet-user-manager">
       {% if user.is_authenticated %}
-        <a class="a-user" href="{% url 'core:profile' %}">{% trans "Perfil" %} <i id="perfil-icon" class="fa-solid fa-user" aria-hidden="true" role="img"></i></a>
-        <a class="a-user" href="{% url 'core:logout' %}">{% trans "Logout" %} <i id="logout-icon" class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
+        <div class="a-user">
+          <a class="gradient-text" href="{% url 'core:profile' %}">{% trans "Perfil" %} 
+            <i id="perfil-icon" class="fa-solid fa-user" aria-hidden="true" role="img"></i>
+          </a>
+        </div>
+        <div class="a-user">
+          <a class="gradient-text" href="{% url 'core:logout' %}">{% trans "Logout" %} 
+            <i id="logout-icon" class="fa-solid fa-power-off" aria-hidden="true" role="img"></i>
+          </a>
+        </div>
       {% else %}
-        <a class="a-user" href="{% url 'core:login' %}">{% trans "Entrar" %} <i id="login-icon"
-          class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
-        <a class="a-user" href="{% url 'core:signup' %}">{% trans "Criar Conta" %} <i id="create-icon"
-          class="fa-solid fa-user-plus" aria-hidden="true" role="img"></i></a>
+        <div class="a-user">
+          <a class="gradient-text" href="{% url 'core:login' %}">{% trans "Entrar" %} <i id="login-icon"
+            class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
+        </div>
+        <div class="a-user">
+          <a class="gradient-text" href="{% url 'core:signup' %}">{% trans "Criar Conta" %} <i id="create-icon"
+            class="fa-solid fa-user-plus" aria-hidden="true" role="img"></i></a>
+        </div>
     {% endif %}
     </div>
     <div class="container-nav-links">
       <div class="projects">
-        <a class="a-nav" href="#projects">{% trans "Projetos" %}</a>
+        <a class="a-nav gradiente-text" href="#projects">{% trans "Projetos" %}</a>
         <i id="icon" class="fa-solid fa-laptop-code" aria-hidden="true" role="img"></i>
       </div>
       <div class="tools">
-        <a class="a-nav" href="#skills">{% trans "Habilidades" %}</a>
+        <a class="a-nav gradient-text" href="#skills">{% trans "Habilidades" %}</a>
         <i id="icon" class="fa-solid fa-fire" aria-hidden="true" role="img"></i>
       </div>
       <div class="contacts">
-        <a class="a-nav" href="#contacts">{% trans "Contato" %}</a>
+        <a class="a-nav gradient-text" href="#contacts">{% trans "Contato" %}</a>
         <i id="icon" class="fa-solid fa-at" aria-hidden="true" role="img"></i>
       </div>
       <form action="{% url 'core:set_language' %}" method="post">
@@ -86,25 +111,24 @@
   <nav id="navbar">
     <div class="photo-name">
       <img id="photo" src="{% static 'images/signature.png' %}" alt="foto-perfil" />
-      <h1>Gabriel Gattini</h1>
-      <div class="line"></div>
-      <p class="p-dev">{% trans "Desenvolvedor Full Stack" %}</p>
+      <h1 class="gradient-text">Gabriel Gattini</h1>
+      <p class="gradient-text">{% trans "Desenvolvedor Full Stack" %}</p>
     </div>
     <div class="container-nav-links">
       <div class="projects">
-        <a class="a-nav" href="#projects">{% trans "Projetos" %}</a>
+        <a class="a-nav gradient-text" href="#projects">{% trans "Projetos" %}</a>
         <i id="icon" class="fa-solid fa-laptop-code" aria-hidden="true" role="img"></i>
       </div>
       <div class="aboutme">
-        <a class="a-nav" href="#aboutme">{% trans "Sobre Mim" %}</a>
+        <a class="a-nav gradient-text" href="#aboutme">{% trans "Sobre Mim" %}</a>
         <i id="icon" class="fa-solid fa-book-open-reader" aria-hidden="true" role="img"></i>
       </div>
       <div class="tools">
-        <a class="a-nav" href="#skills">{% trans "Habilidades" %}</a>
+        <a class="a-nav gradient-text" href="#skills">{% trans "Habilidades" %}</a>
         <i id="icon" class="fa-solid fa-fire" aria-hidden="true" role="img"></i>
       </div>
       <div class="contacts">
-        <a class="a-nav" href="#contacts">{% trans "Contato" %}</a>
+        <a class="a-nav gradient-text" href="#contacts">{% trans "Contato" %}</a>
         <i id="icon" class="fa-solid fa-at" aria-hidden="true" role="img"></i>
       </div>
       <form action="{% url 'core:set_language' %}" method="post">

@@ -11,6 +11,9 @@ TEMPLATES_DIR = os.path.join(BASE_DIR, 'templates')
 
 SECRET_KEY = os.getenv('SECRET_KEY')
 
+# Deploy
+# Rodar comando python manage.py check
+
 #Teste de paginas erros
 DEBUG = True
 ALLOWED_HOSTS = ['192.168.15.6','localhost', '127.0.0.1', '[::1]', '*']  # inclua o host que vai usar
@@ -26,10 +29,8 @@ ALLOWED_HOSTS = ['192.168.15.6','localhost', '127.0.0.1', '[::1]', '*']  # inclu
 # SECURE_HSTS_PRELOAD = True
 # X_FRAME_OPTIONS = 'DENY'
 
-# ALLOWED_HOSTS = ['192.168.15.6', 'localhost', '127.0.0.1', '*']
 #Deploy
 # ALLOWED_HOSTS = ['gabrielgattini.dev', 'www.gabrielgattini.dev']
-
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -239,11 +240,16 @@ AUTO_LOGOUT = {'IDLE_TIME':1800, 'REDIRECT_TO_LOGIN_IMMEDIATELY':True,
 # Logout após 30 minutos
 
 # Verificar em Produção
-# SESSION_COOKIE_SECURE = False                # só em HTTPS True em production
+# SESSION_COOKIE_SECURE = True                # só em HTTPS True em production
 # CSRF_COOKIE_SECURE = True
-# SESSION_COOKIE_SAMESITE = 'Lax'            # permite cross-site (OAuth) coloque None em production
+# SECURE_SSL_REDIRECT = True
+# SESSION_COOKIE_SAMESITE = 'None'            # permite cross-site (OAuth) coloque None em production
 # CSRF_COOKIE_SAMESITE = 'None'
 
+# Deploy
+# SECURE_HSTS_SECODS = 31536000 
+# SECURE_HSTS_PRELOAD = True
+# SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 
 LOGGING = {
     'version': 1,

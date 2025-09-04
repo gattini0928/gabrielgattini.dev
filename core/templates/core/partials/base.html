@@ -24,13 +24,17 @@
   <link rel="manifest" href="{% static  'favicons/site.webmanifest' %}" />
   <title>{% block title %} Gabriel Gattini {% endblock %}</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+  crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Noto+Sans+Warang+Citi&family=Orbitron:wght@400..900&family=Raleway:ital,wght@0,100..900;1,100..900&family=Roboto+Slab:wght@100..900&display=swap"
-    rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
   <link rel="stylesheet" href="{% static 'css/partials/base.css' %}" />
   <link rel="stylesheet" href="{% static 'css/status_code/base_page.css' %}" />
   <link rel="stylesheet" href="{% static 'css/partials/footer.css' %}" />
@@ -39,6 +43,7 @@
   {% endblock %}
 </head>
 <body>
+  <div id="particles-js"></div>
 {# Se houver next_page no contexto ou na querystring, redireciona após 4s. #}
 {% if next_page or request.GET.next_page %}
   {% with redirect_url=next_page|default:request.GET.next_page %}
@@ -137,6 +142,53 @@
   });
   </script>
 {% endif %}
+ <script>
+  document.addEventListener('DOMContentLoaded', () => {
+  const container = document.getElementById('particles-js');
+  if (!container) return;
+    particlesJS("particles-js", {
+      "particles": {
+        "number": { "value": 96, "density": { "enable": true, "value_area": 800 } },
+        "color": { "value": "#fdbb3e" },
+        "shape": {
+          "type": "circle",
+          "stroke": { "width": 1, "color": "#fdbb3e" }
+        },
+        "opacity": {
+          "value": 0.2873,
+          "random": true
+        },
+        "size": {
+          "value": 2,
+          "random": true,
+          "anim": { "enable": true, "speed": 43.58, "size_min": 1.5, "sync": true }
+        },
+        "line_linked": {
+          "enable": true,
+          "distance": 95.78,
+          "color": "#0099ff",
+          "opacity": 0.6385,
+          "width": 2.075
+        },
+        "move": {
+          "enable": true,
+          "speed": 5,
+          "direction": "none",
+          "out_mode": "out"
+        }
+      },
+      "interactivity": {
+        "detect_on": "window",
+        "events": {
+          "onhover": { "enable": true, "mode": "repulse" },
+          "onclick": { "enable": false, "mode": "push" },
+          "resize": true
+        },
+        "modes": { "repulse": { "distance": 100, "duration": 0.4 } }
+      },
+      "retina_detect": true
+    })});
+  </script>
 <script src="{% static 'js/modals.js' %}"></script>
 <script src="{% static 'js/messages.js' %}"></script>
 <script src="{% static 'js/notifications.js' %}"></script>

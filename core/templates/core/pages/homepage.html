@@ -13,19 +13,45 @@ Gabriel Gattini
 {% block content %}
 {% include 'core/navbars/navbar.html' %}
 <main>
-  <!-- Login e Criar Conta -->
+  {% comment %} <div class="themes">
+    <i class="fa-solid fa-palette"></i>
+    <div class="circle" id="light-modern-theme"></div>
+    <div class="circle" id="blood-modern-theme"></div>
+    <div class="circle" id="neon-modern-theme"></div>
+    <div class="circle" id="ocean-modern-theme"></div>
+    <div class="circle" id="fire-modern-theme"></div>
+    <div class="circle" id="black-white-modern-theme"></div>
+  </div> {% endcomment %}
   <div class="user-manager">
     {% if user.is_authenticated %}
-    <h3 class="welcome">{% trans "Bem-Vindo" %} <span>@{{user.username}}</span></h3>
-    <a class="a-user" href="{% url 'core:profile' %}">{% trans "Perfil" %} <i id="perfil-icon"
-      class="fa-solid fa-user" aria-hidden="true" role="img"></i></a>
-    <a class="a-user" href="{% url 'core:logout' %}">{% trans "Logout" %} <i id="logout-icon" class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
+    <h3 class="welcome">
+      <span class="gradient-text">{% trans "Bem-Vindo" %} @{{user.username}}</span>
+    </h3>
+    <div class="a-user">
+      <a class="gradient-text" href="{% url 'core:profile' %}">{% trans "Perfil" %} <i id="perfil-icon"
+        class="fa-solid fa-user" aria-hidden="true" role="img"></i></a>
+    </div>
+    <div class="a-user">
+      <a class="gradient-text" href="{% url 'core:logout' %}">{% trans "Logout" %} 
+        <i id="logout-icon" class="fa-solid fa-power-off" aria-hidden="true" role="img"></i>
+      </a>
+    </div>
     {% else %}
-      <a class="a-user" href="{% url 'core:profile' %}">{% trans "Perfil" %} <i id="perfil-icon"class="fa-solid fa-user" aria-hidden="true" role="img"></i></a>
-      <a class="a-user" href="{% url 'core:login' %}">{% trans "Entrar" %} <i id="login-icon"
-          class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></a>
-      <a class="a-user" href="{% url 'core:signup' %}">{% trans "Criar Conta" %} <i id="create-icon"
-          class="fa-solid fa-user-plus" aria-hidden="true" role="img"></i></a>
+      <div class="a-user">
+        <a class="gradient-text" href="{% url 'core:profile' %}">{% trans "Perfil" %}
+          <i id="perfil-icon"class="fa-solid fa-user" aria-hidden="true" role="img"></i>
+        </a>
+      </div>
+      <div class="a-user">
+        <a class="gradient-text" href="{% url 'core:login' %}">{% trans "Entrar" %}
+          <i id="login-icon"
+            class="fa-solid fa-power-off" aria-hidden="true" role="img"></i>
+          </a>
+      </div>
+      <div class="a-user">
+        <a class="gradient-text" href="{% url 'core:signup' %}">{% trans "Criar Conta" %} <i id="create-icon"
+            class="fa-solid fa-user-plus" aria-hidden="true" role="img"></i></a>
+      </div>
     {% endif %}
   </div>
   <!-- Seção Projetos -->
