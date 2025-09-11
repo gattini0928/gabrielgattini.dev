@@ -50,15 +50,15 @@ Gabriel Gattini
     </div>
   <!-- Seção Projetos -->
   <section class="container" id="projects">
-    <h2>{% trans "Projetos" %}</h2>
-    <div class="cards-grid">
+    <h2 class="gradient-text">{% trans "Projetos" %}</h2>
+    <div class="cards">
       {% if projects %}
       {% for project in projects %}
       {% if project.status %}
       <div class="card">
-        <h4>{{project.name_translated}}</h4>
+        <h4 class="container-blur">{{project.name_translated}}</h4>
         <div class="card-img">
-          <a href="{% url 'core:project' project.id project.slug_translated  %}"><img class="project-image" src="{{project.thumbnail.url}}" alt="{% trans 'Imagem do Projeto' %}" loading="lazy"/></a>
+          <a href="{% url 'core:project' project.id project.slug_translated  %}"><img class="project-image" src="{{project.thumbnail.url}}" alt="{% trans 'Imagem do Projeto' %}" loading="lazy"></a>
         </div>
         <div class="card-content">
           <div class="technologies">
@@ -67,27 +67,31 @@ Gabriel Gattini
             {% endfor %}
           </div>
           {% if project.code_url %}
-          <div class="code">
-            <a target="_blank" class="a-projects" href="{{project.code_url}}">{% trans "Código" %} <i class="fa-brands fa-github" aria-hidden="true" role="img"></i></a>
-          </div>
-          <div class="video">
-            <a class="a-projects" href="{% url 'core:project' project.id project.slug_translated  %}">Video <i class="fa-solid fa-video" aria-hidden="true" role="img"></i></a>
+          <div class="code-and-video">
+            <div class="code">
+              <a target="_blank" class="a-projects" href="{{project.code_url}}">{% trans "Código" %} <i class="fa-brands fa-github" aria-hidden="true" role="img"></i></a>
+            </div>
+            <div class="video">
+              <a class="a-projects" href="{% url 'core:project' project.id project.slug_translated  %}">Video <i class="fa-solid fa-video" aria-hidden="true" role="img"></i></a>
+            </div>
           </div>
           {% else %}
-          <div class="code">
-            <a target="_blank" class="a-projects" href="">{% trans "Código Privado" %}</a>
-            <i class="fa-brands fa-github" aria-hidden="true" role="img"></i>
-          </div>
-          <div class="video">
-            <a class="a-projects" href="{% url 'core:project' project.id project.slug_translated %}">Video <i class="fa-solid fa-video" aria-hidden="true" role="img"></i></a>
+          <div class="code-and-video">
+            <div class="code">
+              <a target="_blank" class="a-projects" href="">{% trans "Código Privado" %}</a>
+              <i class="fa-brands fa-github" aria-hidden="true" role="img"></i>
+            </div>
+            <div class="video">
+              <a class="a-projects" href="{% url 'core:project' project.id project.slug_translated %}">Video <i class="fa-solid fa-video" aria-hidden="true" role="img"></i></a>
+            </div>
           </div>
           {% endif %}
         </div>
       </div>
       {% else %}
       <div class="card">
-        <p style="font-size: 12px; font-weight:600;">{% trans "Em Desenvolvimento!" %}</p>
-        <h4>{{project.name_translated}}</h4>
+        <span class="text-grey">{% trans "Em Desenvolvimento!" %}</span>
+        <h4 class="container-blur">{{project.name_translated}}</h4>
         <div class="card-img">
           <img class="project-image" src="{{project.thumbnail.url}}" alt="{% trans 'Imagem do Projeto' %}">
         </div>
@@ -97,13 +101,15 @@ Gabriel Gattini
             <img src="{{ technology.technology_img }}" alt="{% trans 'Linguagem de Programação ou Framework' %}" loading="lazy" />
             {% endfor %}
           </div>
-          <div class="code">
-            <span class="a-projects">{% trans "Código" %}</span>
-            <i class="fa-brands fa-github" aria-hidden="true" role="img"></i>
-          </div>
-          <div class="video">
-            <span class="a-projects">Video</span>
-            <i class="fa-solid fa-video" aria-hidden="true" role="img"></i>
+          <div class="code-and-video">
+            <div class="code">
+              <span class="a-projects">{% trans "Código" %}</span>
+              <i class="fa-brands fa-github" aria-hidden="true" role="img"></i>
+            </div>
+            <div class="video">
+              <span class="a-projects">Video</span>
+              <i class="fa-solid fa-video" aria-hidden="true" role="img"></i>
+            </div>
           </div>
         </div>
       </div>
@@ -114,7 +120,7 @@ Gabriel Gattini
         <div class="no-projects">
           <p class="no-projects-message">
             {% trans "Se você está vendo esta mensagem, algo deu errado, você deveria estar vendo todos meus projetos." %} 
-            <strong class="underline">{% trans "Por favor" %}</strong> 
+            <strong class="bold">{% trans "Por favor" %}</strong> 
             {% trans "peço que reporte isto como bug no ícone de besouro." %}
             <i class="fa-solid fa-face-sad-cry"></i>
           </p>
