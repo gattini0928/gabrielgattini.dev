@@ -24,3 +24,11 @@ def global_forms(request):
         "bug_errors":bug_errors,
         "comment_errors":comment_errors,
     }
+
+def device_type(request):
+    user_agent = request.META.get('HTTP_USER_AGENT', '').lower()
+    if 'mobile' in user_agent:
+        return {'is_mobile': True, 'is_tablet': False}
+    elif 'ipad' in user_agent or 'tablet' in user_agent:
+        return {'is_mobile': False, 'is_tablet': True}
+    return {'is_mobile': False, 'is_tablet': False}  # desktop

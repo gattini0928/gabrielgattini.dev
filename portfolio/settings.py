@@ -112,6 +112,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'core.context_processors.global_forms',
+                'core.context_processors.device_type',
                 'django_auto_logout.context_processors.auto_logout_client',
             ],
         },

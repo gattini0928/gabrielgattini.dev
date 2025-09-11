@@ -8,7 +8,7 @@ window.onload = function() {
     const navbarMobile = document.getElementById("navbar-mobile");
 
     const notificationModal = document.getElementById("patch-notes");
-    const feedbackForm = document.getElementById("container-feedback");
+    const commentForm = document.getElementById("container-comment");
     const bugReportForm = document.getElementById("container-bug-report");
 
     if (!commentIcon) console.warn("Elemento 'feedback-icon' não encontrado!");
@@ -33,7 +33,7 @@ window.onload = function() {
     if (commentIcon) {
     commentIcon.addEventListener('click', () => {
         closeNavbarMobile();
-        toggleDisplay(feedbackForm);
+        toggleDisplay(commentForm);
         notificationModal.style.display = "none";
         bugReportForm.style.display = "none";
 
@@ -48,7 +48,7 @@ if (bugIcon) {
         }
         toggleDisplay(bugReportForm);
         notificationModal.style.display = "none";
-        feedbackForm.style.display = "none";
+        commentForm.style.display = "none";
 
     });
 }
@@ -59,7 +59,7 @@ if (bugIcon) {
             menubar.click();
         }
         toggleDisplay(notificationModal);
-        feedbackForm.style.display = "none";
+        commentForm.style.display = "none";
         bugReportForm.style.display = "none";
         notificationModal.scrollTop = 0;
     })
@@ -75,7 +75,7 @@ if (bugIcon) {
     cancelBtns.forEach(btn => {
         btn.addEventListener('click', () => {
             closeNavbarMobile();
-            feedbackForm.style.display = "none";
+            commentForm.style.display = "none";
             bugReportForm.style.display = "none";
         });
     });

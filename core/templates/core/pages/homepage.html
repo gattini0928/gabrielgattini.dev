@@ -11,17 +11,8 @@ Gabriel Gattini
 <link rel="stylesheet" href="{% static 'css/partials/footer.css' %}" />
 {% endblock %}
 {% block content %}
-{% include 'core/navbars/navbar.html' %}
+{% include 'core/navbars/navbar-homepage.html' %}
 <main>
-  {% comment %} <div class="themes">
-    <i class="fa-solid fa-palette"></i>
-    <div class="circle" id="light-modern-theme"></div>
-    <div class="circle" id="blood-modern-theme"></div>
-    <div class="circle" id="neon-modern-theme"></div>
-    <div class="circle" id="ocean-modern-theme"></div>
-    <div class="circle" id="fire-modern-theme"></div>
-    <div class="circle" id="black-white-modern-theme"></div>
-  </div> {% endcomment %}
   <div class="user-manager">
     {% if user.is_authenticated %}
     <h3 class="welcome">

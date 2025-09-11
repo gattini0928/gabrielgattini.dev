@@ -1,0 +1,129 @@
+{% load static %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+<header id="header-top">
+    <div class="nav-toggle">
+      <button id="menu-burguer" aria-expanded="false" aria-controls="nav-panel" aria-label="Open Themes">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <nav class="navbar" id="nav-panel" role="menu" aria-hidden="true">
+      <div class="a-nav">
+        <a href="#projects" class="gradient-text">{% trans "Projetos" %}</a>
+        <i class="fa-solid fa-laptop-code" aria-hidden="true" role="img"></i>
+      </div>
+      <div class="a-nav">
+        <a href="#aboutme" class="gradient-text">{% trans "Sobre Mim" %}</a>
+        <i class="fa-solid fa-book-open-reader" aria-hidden="true" role="img"></i>
+      </div>
+      <div class="a-nav">
+        <a href="#skills" class="gradient-text">{% trans "Habilidades" %}</a>
+        <i class="fa-solid fa-lightbulb" aria-hidden="true" role="img"></i>
+      </div>
+      <div class="a-nav">
+        <a href="#donations" class="gradient-text">{% trans "Doação" %}</a>
+         <i class="fa-solid fa-hand-holding-dollar" aria-hidden="true" role="img"></i>
+      </div>
+      <div class="a-nav">
+        <a href="#contacts" class="gradient-text">{% trans "Contato" %}</a>
+        <i id="icon" class="fa-solid fa-at" aria-hidden="true" role="img"></i>
+      </div>
+      <div class="languages">
+        <form action="{% url 'core:set_language' %}" method="post" class="language-form" id="language-form">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="nav-btn" type="submit" name="language" value="pt-br">
+          <img id="brazil" src="{% static 'images/brasil.svg' %}" alt="flag-brasil" />
+        </button>
+        <button class="nav-btn" type="submit" name="language" value="en">
+          <img id="eua" src="{% static 'images/eua.svg' %}" alt="flag-eua" />
+        </button>
+        </form>
+      </div>
+    </nav>
+    </div>
+      <div class="user-manager">
+        {% if user.is_authenticated %}
+          {% if user.username|length > 20 %} 
+            <span class="username-large gradient-text">@{{user.username}}</span>
+          {% else %}
+            <span class="username gradient-text">@{{user.username}}</span>
+          {% endif %}
+      <div class="a-user">
+        <a class="gradient-text" href="{% url 'core:profile' %}">{% trans "Perfil" %} </a> 
+        <i class="fa-solid fa-user" aria-hidden="true" role="img"></i>
+      </div>
+      <div class="a-user">
+        <a class="gradient-text" href="{% url 'core:logout' %}">{% trans "Sair" %}</a>
+        <i class="fa-solid fa-power-off" aria-hidden="true" role="img"></i>
+      </div>
+      {% else %}
+      <div class="a-user">
+        <a class="gradient-text" href="{% url 'core:profile' %}">{% trans "Perfil" %}</a>
+        <i class="fa-solid fa-user" aria-hidden="true" role="img"></i>
+      </div>
+      <div class="a-user">
+        <a class="gradient-text" href="{% url 'core:login' %}">{% trans "Entrar" %}
+        <i class="fa-solid fa-power-off"  aria-hidden="true" role="img"></i>
+      </div>
+        <div class="a-user">
+            <a class="gradient-text" href="{% url 'core:signup' %}">{% trans "Criar Conta" %}
+            <i class="fa-solid fa-user-plus"  aria-hidden="true" role="img"></i>
+      </div>
+    </div>
+    <div class="theme-toggle">
+      <button id="menu-theme" aria-expanded="false" aria-controls="theme-panel" aria-label="Open Themes">
+        <i class="fa-solid fa-palette"></i>
+      </button>
+      <div class="themes" id="theme-panel" role="menu" aria-hidden="true">
+        <div class="circle" id="default-modern-theme" data-theme="default" title="Default Theme"></div>
+        <div class="circle" id="glassphorm-modern-theme" data-theme="glassphorm" title="Glassphorm Theme"></div>
+        <div class="circle" id="blood-modern-theme" data-theme="blood" title="Blood Theme"></div>
+        <div class="circle" id="neon-modern-theme" data-theme="neon" title="Neon Theme"></div>
+        <div class="circle" id="ocean-modern-theme" data-theme="ocean" title="Ocean Theme"></div>
+        <div class="circle" id="fire-modern-theme" data-theme="fire" title="Fire Theme"></div>
+        <div class="circle" id="forest-modern-theme" data-theme="forest" title="Forest Theme"></div>
+        </div>
+    </div>
+  </header>
+  <header id="header-side">
+    <nav class="navbar-desktop">
+      <div class="logo-and-name">
+      <img id="logo"  src="{% static 'images/signature.png' %}"" alt="logo" />
+      <h1 class="gradient-text">Gabriel Gattini</h1>
+      <span class="gradient-text">{% trans "Desenvolvedor Full Stack" %}</span>
+    </div>
+      <div class="a-nav-desktop">
+        <a href="#projects" class="gradient-text">{% trans "Projetos" %}</a>
+        <i class="fa-solid fa-laptop-code" aria-hidden="true" role="img"></i>
+      </div>
+      <div class="a-nav-desktop">
+        <a href="#aboutme" class="gradient-text">{% trans "Sobre Mim" %}</a>
+        <i class="fa-solid fa-book-open-reader" aria-hidden="true" role="img"></i>
+      </div>
+      <div class="a-nav-desktop">
+        <a href="#skills" class="gradient-text">{% trans "Habilidades" %}</a>
+        <i class="fa-solid fa-lightbulb" aria-hidden="true" role="img"></i>
+      </div>
+      <div class="a-nav">
+        <a href="#donations" class="gradient-text">{% trans "Doação" %}</a>
+        <i class="fa-solid fa-hand-holding-dollar"></i>
+      </div>
+      <div class="a-nav-desktop">
+        <a href="#contact" class="gradient-text">{% trans "Contanto" %}</a>
+        <i id="icon" class="fa-solid fa-at" aria-hidden="true" role="img"></i>
+      </div>
+      <div class="languages">
+        <form action="{% url 'core:set_language' %}" method="post" class="language-form" id="language-form">
+          {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="nav-btn" type="submit" name="language" value="pt-br" aria-label="Language Change">
+          <img id="brazil" src="{% static 'images/brasil.svg' %}" alt="flag-brasil" />
+        </button>
+        <button class="nav-btn" type="submit" name="language" value="en" aria-label="Language Change">
+          <img id="eua" src="{% static 'images/eua.svg' %}" alt="flag-eua" />
+        </button>
+        </form>
+      </div>
+    </nav>
+  </header>
+  <script src="{% static 'js/navHomepage.js' %}" defer></script>
