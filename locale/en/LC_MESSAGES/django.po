@@ -217,8 +217,8 @@ msgid "especializado em"
 msgstr "specialized in"
 
 #: .\core\templates\homepage.html:104
-msgid "Meu objetivo é conquistar minha primeira oportunidade na área e evoluir constantemente como programador."
-msgstr "My goal is to secure my first opportunity in the field and continuously grow as a programmer."
+msgid "Meu objetivo é conquistar minha primeira oportunidade na área e evoluir constantemente como desenvolvedor."
+msgstr "My goal is to secure my first opportunity in the field and continuously grow as a developer."
 
 #: .\core\templates\homepage.html:105
 msgid "Tenho experiência com"
@@ -241,8 +241,8 @@ msgid "Além da programação, sou apaixonado por"
 msgstr "Besides programming, I am passionate about"
 
 #: .\core\templates\homepage.html:112
-msgid "musculação, nutrição, psicologia."
-msgstr "weight training, nutrition, psychology."
+msgid "musculação, nutrição, psicologia e tatuagens."
+msgstr "weight training, nutrition, psychology and tattoos."
 
 #: .\core\templates\homepage.html:113
 msgid "Estou sempre buscando melhorar e construir projetos que fazem a diferença."

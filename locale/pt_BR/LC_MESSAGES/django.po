@@ -155,8 +155,8 @@ msgstr "desenvolvedor"
 msgid "specialized in"
 msgstr "especializado em"
 
-msgid "My goal is to secure my first opportunity in the field and continuously grow as a programmer."
-msgstr "Meu objetivo é conquistar minha primeira oportunidade na área e evoluir constantemente como programador."
+msgid "My goal is to secure my first opportunity in the field and continuously grow as a developer."
+msgstr "Meu objetivo é conquistar minha primeira oportunidade na área e evoluir constantemente como desenvolvedor."
 
 msgid "I have experience with"
 msgstr "Tenho experiência com"
@@ -173,8 +173,8 @@ msgstr "Gosto de desafios, resolver problemas e criar aplicações eficientes e 
 msgid "Besides programming, I am passionate about"
 msgstr "Além da programação, sou apaixonado por"
 
-msgid "weight training, nutrition, psychology."
-msgstr "musculação, nutrição, psicologia."
+msgid "weight training, nutrition, psychology and tattoos."
+msgstr "musculação, nutrição, psicologia e tatuagens."
 
 msgid "I am always looking to improve and build projects that make a difference."
 msgstr "Estou sempre buscando melhorar e construir projetos que fazem a diferença."
