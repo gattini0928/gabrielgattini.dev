@@ -273,8 +273,8 @@ msgid "é o que me ajudou a saber lidar com opiniões e crenças diferentes, acr
 msgstr "is what helped me deal with different opinions and beliefs, I believe this is a differentiator,"
 
 #: .\core\templates\homepage.html:126
-msgid "sou uma pessoa"
-msgstr "I am a person"
+msgid "sou"
+msgstr "I am"
 
 #: .\core\templates\homepage.html:126
 msgid "resiliente"
@@ -285,12 +285,12 @@ msgid "e"
 msgstr "and"
 
 #: .\core\templates\homepage.html:127
-msgid "disciplinada"
+msgid "disciplinado"
 msgstr "disciplined"
 
 #: .\core\templates\homepage.html:128
-msgid "que nunca foge de um desafio por mais díficil que possa ser."
-msgstr "who never backs down from a challenge, no matter how difficult it may be."
+msgid "nunca fujo de um desafio por mais díficil que possa ser."
+msgstr "I never shy away from a challenge, no matter how difficult it may be."
 
 #: .\core\templates\homepage.html:129
 msgid "Desejo ingressar nesta área para resolver desafios, construir sistemas novos e ajudar a equipe e a empresa em que estou empregado a"
@@ -858,3 +858,13 @@ msgstr "Do you want to stay logged in?"
 
 msgid "Você já está logado"
 msgstr "You're already logged in"
+
+msgid "Doação"
+msgstr "Donation"
+
+msgid "Nem de perto o mais talentoso, porém o mais dedicado e detalhista"
+msgstr "Not even close to the most talented, but the most dedicated and detail-oriented."
+
+msgid "Tenho plena convicção da minha dedicação e comprometimento em tudo que faço."
+msgstr "I am fully confident in my dedication and commitment to everything I do."
+

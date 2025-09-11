@@ -197,8 +197,8 @@ msgstr "empatia"
 msgid "is what helped me deal with different opinions and beliefs, I believe this is a differentiator,"
 msgstr "é o que me ajudou a saber lidar com opiniões e crenças diferentes, acredito que isso seja um diferencial,"
 
-msgid "I am a person"
-msgstr "sou uma pessoa"
+msgid "I am"
+msgstr "sou"
 
 msgid "resilient"
 msgstr "resiliente"
@@ -207,10 +207,10 @@ msgid "and"
 msgstr "e"
 
 msgid "disciplined"
-msgstr "disciplinada"
+msgstr "disciplinado"
 
-msgid "who never backs down from a challenge, no matter how difficult it may be."
-msgstr "que nunca foge de um desafio por mais díficil que possa ser."
+msgid "I never shy away from a challenge, no matter how difficult it may be."
+msgstr "nunca fujo de um desafio por mais díficil que possa ser."
 
 msgid "I wish to enter this field to solve challenges, build new systems, and help the team and company I work for to"
 msgstr "Desejo ingressar nesta área para resolver desafios, construir sistemas novos e ajudar a equipe e a empresa em que estou empregado a"
@@ -746,3 +746,12 @@ msgstr "Deseja continuar logado?"
 
 msgid "You're already logged in"
 msgstr "Você já está logado"
+
+msgid "Donation"
+msgstr "Doação"
+
+msgid "Not even close to the most talented, but the most dedicated and detail-oriented."
+msgstr "Nem de perto o mais talentoso, porém o mais dedicado e detalhista"
+
+msgid "I am fully confident in my dedication and commitment to everything I do."
+msgstr "Tenho plena convicção da minha dedicação e comprometimento em tudo que faço."
