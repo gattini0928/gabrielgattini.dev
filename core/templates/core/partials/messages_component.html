@@ -1,4 +1,4 @@
-{% load static %}
+{% comment %} {% load static %}
 {% if messages %}
 <div class="container-messages">
   {% for message in messages %}
@@ -10,6 +10,24 @@
       <i class="fa-solid fa-circle-info" class="check"></i>
       {% elif message.tags == "error" %}
       <i class="fa-solid fa-circle-xmark" class="check"></i>
+      {% endif %}
+    </span>
+  {% endfor %}
+</div>
+{% endif %} {% endcomment %}
+
+{% load static %}
+{% if messages %}
+<div class="container-messages">
+  {% for message in messages %}
+    <span class="{{ message.tags }}-msg">
+      {{message}}
+      {% if message.tags == "success" %}
+      <i class="fa-solid fa-square-check check"></i>
+      {% elif message.tags == "info" %}
+      <i class="fa-solid fa-circle-info check"></i>
+      {% elif message.tags == "error" %}
+      <i class="fa-solid fa-circle-xmark check"></i>
       {% endif %}
     </span>
   {% endfor %}

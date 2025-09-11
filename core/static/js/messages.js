@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const messages = document.querySelectorAll('.message');
+    const messages = document.querySelectorAll('.container-messages');
 
     messages.forEach((msg) => {
         setTimeout(() => {
