@@ -41,35 +41,46 @@
       </div>
     </nav>
     </div>
-      <div class="user-manager">
-        {% if user.is_authenticated %}
-          {% if user.username|length > 20 %} 
-            <span class="username-large gradient-text">@{{user.username}}</span>
-          {% else %}
-            <span class="username gradient-text">@{{user.username}}</span>
-          {% endif %}
+    <div class="user-manager">
+  {% if user.is_authenticated %}
+    <span class="username gradient-text">@{{ user.username }}</span>
+    <div class="a-users">
       <div class="a-user">
-        <a class="gradient-text" href="{% url 'core:profile' %}">{% trans "Perfil" %} </a> 
+        <a class="gradient-text" href="{% url 'core:profile' %}">{% trans 'Perfil' %}</a>
         <i class="fa-solid fa-user" aria-hidden="true" role="img"></i>
       </div>
       <div class="a-user">
-        <a class="gradient-text" href="{% url 'core:logout' %}">{% trans "Sair" %}</a>
+        <a class="gradient-text" href="{% url 'core:logout' %}">{% trans 'Sair' %}</a>
         <i class="fa-solid fa-power-off" aria-hidden="true" role="img"></i>
       </div>
-      {% else %}
+    </div>
+  {% else %}
+    <div class="a-user">
+      <a class="gradient-text" href="{% url 'core:login' %}">{% trans "Entrar" %}</a>
+      <i class="fa-solid fa-power-off" aria-hidden="true" role="img"></i>
+    </div>
+    <div class="a-user">
+      <a class="gradient-text" href="{% url 'core:signup' %}">{% trans "Criar Conta" %}</a>
+      <i class="fa-solid fa-user-plus" aria-hidden="true" role="img"></i>
+    </div>
+  {% endif %}
+</div>
+{% if user.is_authenticated and user.username|length > 20 %}
+  <div class="user-manager-large-username">
+    <span class="username username-large gradient-text">@{{ user.username }}</span>
+    <div class="a-users">
       <div class="a-user">
-        <a class="gradient-text" href="{% url 'core:profile' %}">{% trans "Perfil" %}</a>
+        <a class="gradient-text" href="{% url 'core:profile' %}">{% trans 'Perfil' %}</a>
         <i class="fa-solid fa-user" aria-hidden="true" role="img"></i>
       </div>
       <div class="a-user">
-        <a class="gradient-text" href="{% url 'core:login' %}">{% trans "Entrar" %}
-        <i class="fa-solid fa-power-off"  aria-hidden="true" role="img"></i>
-      </div>
-        <div class="a-user">
-            <a class="gradient-text" href="{% url 'core:signup' %}">{% trans "Criar Conta" %}
-            <i class="fa-solid fa-user-plus"  aria-hidden="true" role="img"></i>
+        <a class="gradient-text" href="{% url 'core:logout' %}">{% trans 'Sair' %}</a>
+        <i class="fa-solid fa-power-off" aria-hidden="true" role="img"></i>
       </div>
     </div>
+  </div>
+{% endif %}
+
     <div class="theme-toggle">
       <button id="menu-theme" aria-expanded="false" aria-controls="theme-panel" aria-label="Open Themes">
         <i class="fa-solid fa-palette"></i>

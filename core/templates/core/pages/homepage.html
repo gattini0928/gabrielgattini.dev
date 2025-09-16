@@ -13,41 +13,7 @@ Gabriel Gattini
 {% block content %}
 {% include 'core/navbars/navbar-homepage.html' %}
 <main>
-  <div class="user-manager-desktop" id="user-manager">
-      <div class="themes" id="theme-panel" role="menu" aria-hidden="true">
-        <div class="circle" id="default-modern-theme" data-theme="default" title="Default Theme"></div>
-        <div class="circle" id="glassphorm-modern-theme" data-theme="glassphorm" title="Glassphorm Theme"></div>
-        <div class="circle" id="blood-modern-theme" data-theme="blood" title="Blood Theme"></div>
-        <div class="circle" id="neon-modern-theme" data-theme="neon" title="Neon Theme"></div>
-        <div class="circle" id="ocean-modern-theme" data-theme="ocean" title="Ocean Theme"></div>
-        <div class="circle" id="fire-modern-theme" data-theme="fire" title="Fire Theme"></div>
-        <div class="circle" id="forest-modern-theme" data-theme="forest" title="Forest Theme"></div>
-      </div>
-      {% if user.is_authenticated %}
-        <span class="username gradient-text">{{user.username}}</span>
-      <div class="a-user">
-        <a class="gradient-text" href="{% url 'core:profile' %}">{% trans 'Perfil' %} </a> 
-        <i class="fa-solid fa-user" aria-hidden="true" role="img"></i>
-      </div>
-      <div class="a-user">
-        <a class="gradient-text" href="{% url 'core:logout' %}">{% trans 'Sair' %}</a>
-        <i class="fa-solid fa-power-off" aria-hidden="true" role="img"></i>
-      </div>
-      {% else %}
-      <div class="a-user">
-        <a class="gradient-text" href="{% url 'core:profile' %}">{% trans "Perfil" %} </a> 
-        <i class="fa-solid fa-user" aria-hidden="true" role="img"></i>
-      </div>
-      <div class="a-user">
-        <a class="gradient-text" href="{% url 'core:login' %}">{% trans 'Entrar' %}</a>
-        <i class="fa-solid fa-power-off" aria-hidden="true" role="img"></i>
-      </div>
-      <div class="a-user">
-        <a class="gradient-text" href="{% url 'core:signup' %}">{% trans "Cria Conta" %}</a>
-        <i class="fa-solid fa-user-plus" aria-hidden="true" role="img"></i>
-      </div>
-      {% endif %}
-    </div>
+  {% include 'core/navbars/user_manager.html' %}
   <!-- Seção Projetos -->
   <section class="container" id="projects">
     <h2 class="gradient-text">{% trans "Projetos" %}</h2>
@@ -184,57 +150,246 @@ Gabriel Gattini
       <span class="github">Github</span>
     </div>
   </section>
-  {% include 'core/partials/footer.html' %}
-  <!-- Icones com modais -->
- {% if user.is_authenticated %}
-  <div class="container-patch-notes">
-    <div class="notification-wrapper">
-      <i class="fa-solid fa-bell" id="bell-icon" aria-hidden="true" role="img"></i>
-      {% if request.user.unseen_notifications_count > 0 %}
-        <span class="notification-count">
-          {{ request.user.unseen_notifications_count }}
-        </span>
-      {% endif %}
-    </div>
-
-    <div class="patch-notes" id="patch-notes">
-      <h4>{% trans "Notificações" %}</h4>
-      <strong>{% trans "Notas de Atualizações" %}:</strong>
-
-      {% if notifications %}
-        {% for notification in notifications %}
-          {% if LANGUAGE_CODE == 'pt-br' %}
-            <p>{{ notification.created_at|date:"d/m/Y" }}</p>
-          {% else %}
-            <p>{{ notification.created_at|date:"m/d/Y" }}</p>
-          {% endif %}
-          <p>{{ notification.title_translated }}:</p>
-          {% if notification.link %}
-            <a href="{{ notification.link }}" class="tooltip a-notification" data-tooltip="{{ notification.title_translated }}" target="_blank">
-              {{ notification.description_translated }}
-            </a>
-          {% else %}
-            <span class="tooltip a-notification" data-tooltip="{{ notification.title_pt }}">
-              {{ notification.description_translated }}
-            </span>
-          {% endif %}
-        {% endfor %}
+  <section id="donations">
+    {% if LANGUAGE_CODE == 'pt-br' %}
+    <div class="donations-mobile">
+        <div class="copy-msg-container">
+            <p class="copy-msg">{% trans 'Link Copiado!' %}</p>
+            <i class="fa-regular fa-clipboard"></i>
+          </div>
+          <div class="pix-text">
+            <i class="fa-solid fa-mug-saucer"></i>
+            <span>{% trans "Me ajude com um cafézinho!" %}</span>
+            <i class="fa-solid fa-sack-dollar"></i>
+          </div>
+            <div class="pix-key">
+              <i class="fa-brands fa-pix"></i>
+              <button onclick="copyToClipboard('00020126360014BR.GOV.BCB.PIX0114+55519950844915204000053039865802BR5922Gabriel Elgert Gattini6009SAO PAULO62140510fBcOnLfCa26304B832')" aria-label="{% trans 'Copiar Pix' %}" class="copy-btn">
+              <i class="fa-solid fa-copy"></i>{% trnas "Copiar PIX" %}
+              </button>
+            </div>
+      </div>
       {% else %}
-        <p style="text-align: center;">{% trans "Nenhuma atualização no momento" %}</p>
+      <div class="donation-mobile">
+          <div class="copy-msg-container">
+            <p class="copy-msg">{% trans 'Link Copiado!' %}</p>
+            <i class="fa-regular fa-clipboard"></i>
+          </div>
+          <div class="paypal-text">
+            <i class="fa-solid fa-mug-saucer"></i>
+            <span>{% trans "Me ajude com um cafézinho!" %}</span>
+            <i class="fa-solid fa-sack-dollar"></i>
+          </div>
+            <div class="paypal-key">
+              <i class="fa-brands fa-paypal"></i>
+              <button data-copy="https://www.paypal.com/donate/?business=NKXTVPMJ4T9XY&no_recurring=0&item_name=Apoie+na+minha+jornada+de+Desenvolvedor+de+Software%2C+qualquer+valor+me+ajuda+muito.&currency_code=BRL" onclick="copyToClipboard(this.dataset.copy)" aria-label="{% trans 'Copiar Paypal' %}" class="copy-btn paypal">
+              <i class="fa-solid fa-copy"></i>{% trans "Copiar Paypal" %}
+              </button>
+            </div>
+        </div>
+        {% endif %}
+        <div class="container-notifications-bug-comment-mobile" id="icon-bar">
+          <div class="icons">
+            <div class="notification-wrapper">
+              <i class="fa-solid fa-bell" id="bell-icon" aria-hidden="true" role="img"></i>
+                {% if request.user.unseen_notifications_count > 0 %}
+                    <span class="notification-count">
+                      {{ request.user.unseen_notifications_count }}
+                    </span>
+                {% endif %}
+            </div>
+            <i class="fa-solid fa-comment" id="comment-icon" aria-hidden="true" role="img"></i>
+            <i class="fa-solid fa-bug" id="bug-icon" aria-hidden="true" role="img"></i>
+          </div>
+        </div>
+        {% if user.is_authenticated %}
+        <div class="patch-notes" id="patch-notes">
+            <h4>{% trans "Notificações" %}</h4>
+            <strong>{% trans "Notas de Atualizações" %}:</strong>
+            {% if notifications %}
+              {% for notification in notifications %}
+                {% if LANGUAGE_CODE == 'pt-br' %}
+                  <p>{{ notification.created_at|date:"d/m/Y" }}</p>
+                {% else %}
+                  <p>{{ notification.created_at|date:"m/d/Y" }}</p>
+                {% endif %}
+                <p>{{ notification.title_translated }}:</p>
+                {% if notification.link %}
+                <a href="{{ notification.link }}" class="tooltip a-notification" data-tooltip="{{ notification.title_translated }}" target="_blank">
+                  {{ notification.description_translated }}
+                </a>
+                {% else %}
+              <span class="tooltip a-notification" data-tooltip="{{ notification.title_pt }}">
+                {{ notification.description_translated }}
+              </span>
+              {% endif %}
+            {% endfor %}
+          {% else %}
+          <p style="text-align: center;">{% trans "Nenhuma atualização no momento" %}</p>
+        {% endif %}
+        <button class="patch-notes-btn" aria-label="Fechar">{% trans "Fechar" %}</button>
+      </div>
+        <div class="container-comment" id="container-comment">
+          <div class="cancel-button-wrapper">
+            <div class="line-1"></div>
+            <div class="line-2"></div>
+          </div>
+          <form action="{% url 'core:comment' %}" id="feedback-form" method="post">
+            {% csrf_token %}
+            <label for="comment" class="gradient-text">{% trans "Comentário" %}</label>
+            <textarea class="textarea js-textarea" name="content" id="comment"
+              placeholder="{% trans 'Descreva o que achou até aqui.' %}" data-max="2000" oninput="updateCounter()">{{comment_form.content.value|default_if_none:""}}</textarea>
+            <div class="js-char-count">0 / 2000</div>
+              {% if comment_form.content.errors %}
+                <div class="form-error">{{comment_form.content.errors.0}}</div>
+              {% endif %}
+            <button class="btn" type="submit">{% trans 'Enviar' %}</button>
+          </form>
+        </div>
+      <div class="container-bug-report" id="container-bug-report">
+      <div class="cancel-button-wrapper">
+        <div class="line-1"></div>
+        <div class="line-2"></div>
+      </div>
+      <form action="{% url 'core:bug' %}" id="bug-report-form" method="post">
+        {% csrf_token %}
+        <label for="bug-report" class="gradient-text">{% trans "Reportar Bug" %}</label>
+        <textarea class="textarea js-textarea" name="content" id="bug-report"
+          placeholder="{% trans 'Descreva com detalhes o erro que você encontrou.' %}" data-max="2000" oninput="updateCounter()">{{bug_form.content.value|default_if_none:""}}</textarea>
+          <div class="js-char-count">0 / 2000</div>
+            {% if bug_form.content.errors %}
+              <div class="form-error">{{ bug_form.content.errors.0 }}</div>
+            {% endif %}
+        <button class="btn" type="submit">{% trans 'Enviar' %}</button>
+      </form>
+    </div>
+      {% if LANGUAGE_CODE == 'pt-br' %}
+      <div class="pix-fallback-text">
+          <div class="copy-msg-container">
+            <p class="copy-msg">{% trans "Link Copiado" %}</p>
+            <i class="fa-regular fa-clipboard"></i>
+          </div>
+        <i class="fa-solid fa-mobile-screen-button"></i>
+        <p><strong>{% trans "Abra seu app do banco e escaneie ou" %}</strong></p>
+        <button onclick="copyToClipboard('00020126360014BR.GOV.BCB.PIX0114+55519950844915204000053039865802BR5922Gabriel Elgert Gattini6009SAO PAULO62140510fBcOnLfCa26304B832')" aria-label="{% trans'Copiar Pix' %}" class="copy-btn pix-btn">
+          <i class="fa-solid fa-copy" aria-hidden="true" role="img"></i>{% trans "Copiar PIX" %}
+        </button>
+      </div>
       {% endif %}
-      <button class="patch-notes-btn">{% trans "Fechar" %}</button>
-    </div>
-  </div>
-{% else %}
-  <div class="container-patch-notes">
-    <div class="anonymous-container-notification">
-      <i class="fa-solid fa-bell-slash" id="bell-icon" aria-hidden="true" role="img"></i>
-      <span>{% trans  "Faça Login para receber notificações" %}</span>
-    </div>
-  </div>
-{% endif %}
-
-</div>
-  {% include "core/partials/bugandfeedback.html" %}
+      <div class="donation-and-modals-desktop">
+        {% if LANGUAGE_CODE == 'pt-br' %}
+        <div class="pix-container">
+          <div class="pix-text">
+              <i class="fa-solid fa-mug-saucer"></i>
+              <strong>{% trans "Me ajude com um cafézinho!" %}</strong>
+              <i class="fa-solid fa-sack-dollar"></i>
+          </div>
+          <div class="pix-img-wrapper">
+              <img src="{% static 'images/pix.png' %}" alt="Pix QRCODE">
+          </div>
+        </div>
+        {% else %}
+        <div class="paypal-key">
+          <i class="fa-brands fa-paypal"></i>
+            <button data-copy="https://www.paypal.com/donate/?business=NKXTVPMJ4T9XY&no_recurring=0&item_name=Apoie+na+minha+jornada+de+Desenvolvedor+de+Software%2C+qualquer+valor+me+ajuda+muito.&currency_code=BRL" onclick="copyToClipboard(this.dataset.copy)" aria-label="{% trans 'Copiar PayPal' %} class="copy-btn paypal">
+            <i class="fa-solid fa-copy"></i>{% trans 'Copiar Paypal' %}
+            </button>
+        </div>
+        <div class="paypal-container">
+          <div class="copy-msg-container">
+            <p class="copy-msg">{% trans 'Link Copiado!' %}</p>
+            <i class="fa-regular fa-clipboard"></i>
+          </div>
+          <div class="paypal-text">
+              <i class="fa-solid fa-mug-saucer"></i>
+              <span>{% trans 'Me ajude com um cafézinho!' %}</span>
+              <i class="fa-solid fa-sack-dollar"></i>
+          </div>
+          <div class="paypal-img-wrapper">
+              <img src="{% static 'images/paypal.png' %}" alt="Paypal QRCode">
+          </div>
+        </div>
+        <div class="container-notifications-bug-comment" id="icon-bar">
+          <div class="icons">
+            <div class="notification-wrapper">
+              <i class="fa-solid fa-bell" id="bell-icon" aria-hidden="true" role="img"></i>
+                  {% if request.user.unseen_notifications_count > 0 %}
+                    <span class="notification-count">
+                      {{ request.user.unseen_notifications_count }}
+                    </span>
+                {% endif %}
+            </div>
+            <i class="fa-solid fa-comment" id="comment-icon" aria-hidden="true" role="img"></i>
+            <i class="fa-solid fa-bug" id="bug-icon" aria-hidden="true" role="img"></i>
+          </div>
+          {% if user.is_authenticated %}
+            <div class="patch-notes" id="patch-notes">
+                <h4>{% trans "Notificações" %}</h4>
+                <strong>{% trans "Notas de Atualizações" %}:</strong>
+                {% if notifications %}
+                  {% for notification in notifications %}
+                    {% if LANGUAGE_CODE == 'pt-br' %}
+                      <p>{{ notification.created_at|date:"d/m/Y" }}</p>
+                    {% else %}
+                      <p>{{ notification.created_at|date:"m/d/Y" }}</p>
+                    {% endif %}
+                    <p>{{ notification.title_translated }}:</p>
+                    {% if notification.link %}
+                    <a href="{{ notification.link }}" class="tooltip a-notification" data-tooltip="{{ notification.title_translated }}" target="_blank">
+                      {{ notification.description_translated }}
+                    </a>
+                    {% else %}
+                  <span class="tooltip a-notification" data-tooltip="{{ notification.title_pt }}">
+                    {{ notification.description_translated }}
+                  </span>
+                  {% endif %}
+                {% endfor %}
+              {% else %}
+              <p style="text-align: center;">{% trans "Nenhuma atualização no momento" %}</p>
+            {% endif %}
+            <button class="patch-notes-btn" aria-label="Fechar">{% trans "Fechar" %}</button>
+          </div>
+            <div class="container-comment" id="container-comment">
+              <div class="cancel-button-wrapper">
+                <div class="line-1"></div>
+                <div class="line-2"></div>
+              </div>
+              <form action="{% url 'core:comment' %}" id="feedback-form" method="post">
+                {% csrf_token %}
+                <label for="comment" class="gradient-text">{% trans "Comentário" %}</label>
+                <textarea class="textarea js-textarea" name="content" id="comment"
+                  placeholder="{% trans 'Descreva o que achou até aqui.' %}" data-max="2000" oninput="updateCounter()">{{comment_form.content.value|default_if_none:""}}</textarea>
+                <div class="js-char-count">0 / 2000</div>
+                  {% if comment_form.content.errors %}
+                    <div class="form-error">{{comment_form.content.errors.0}}</div>
+                  {% endif %}
+                <button class="btn" type="submit">{% trans 'Enviar' %}</button>
+              </form>
+            </div>
+          <div class="container-bug-report" id="container-bug-report">
+          <div class="cancel-button-wrapper">
+            <div class="line-1"></div>
+            <div class="line-2"></div>
+          </div>
+          <form action="{% url 'core:bug' %}" id="bug-report-form" method="post">
+            {% csrf_token %}
+            <label for="bug-report" class="gradient-text">{% trans "Reportar Bug" %}</label>
+            <textarea class="textarea js-textarea" name="content" id="bug-report"
+              placeholder="{% trans 'Descreva com detalhes o erro que você encontrou.' %}" data-max="2000" oninput="updateCounter()">{{bug_form.content.value|default_if_none:""}}</textarea>
+              <div class="js-char-count">0 / 2000</div>
+                {% if bug_form.content.errors %}
+                  <div class="form-error">{{ bug_form.content.errors.0 }}</div>
+                {% endif %}
+            <button class="btn" type="submit">{% trans 'Enviar' %}</button>
+          </form>
+        </div>
+        </div>
+        <span class="text-grey">{% trans "Faça Login para receber notificações" %}</span>
+    </section>
+  {% include 'core/partials/footer.html' %}
+  {% comment %} {% include "core/partials/bugandfeedback.html" %} {% endcomment %}
 </main>
+{% endblock %}
+{% block js %}
+  <script src='{% static "js/mobileDonation.js" %}'></script>
 {% endblock %}
