@@ -6,7 +6,7 @@
 Gabriel Gattini
 {% endblock %}
 {% block css %}
-<link rel="stylesheet" href="{% static 'css/navbars/navhome.css' %}" />
+<link rel="stylesheet" href="{% static 'css/navbars/navHomepage.css' %}" />
 <link rel="stylesheet" href="{% static 'css/pages/homepage.css' %}" />
 <link rel="stylesheet" href="{% static 'css/partials/footer.css' %}" />
 {% endblock %}
@@ -96,6 +96,14 @@ Gabriel Gattini
     <!-- Sobre mim -->
   <section class="container" id="aboutme">
     <h2 class="gradient-text">{% trans 'Sobre Mim' %}</h2>
+    <div class="video-wrapper">
+      {% comment %} PT-BR {% endcomment %}
+        <iframe src="https://www.youtube.com/embed/_gMspY_WI5s" title="YouTube video player"
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
     <div class="container-aboutme">
       <p class="container-text">
         {% trans 'Bem-vindo me chamo' %} <span class="bold">Gabriel Gattini</span>,
@@ -150,7 +158,7 @@ Gabriel Gattini
       <span class="github">Github</span>
     </div>
   </section>
-  <section id="donations">
+<section id="donations">
     {% if LANGUAGE_CODE == 'pt-br' %}
     <div class="donations-mobile">
         <div class="copy-msg-container">
@@ -165,7 +173,7 @@ Gabriel Gattini
             <div class="pix-key">
               <i class="fa-brands fa-pix"></i>
               <button onclick="copyToClipboard('00020126360014BR.GOV.BCB.PIX0114+55519950844915204000053039865802BR5922Gabriel Elgert Gattini6009SAO PAULO62140510fBcOnLfCa26304B832')" aria-label="{% trans 'Copiar Pix' %}" class="copy-btn">
-              <i class="fa-solid fa-copy"></i>{% trnas "Copiar PIX" %}
+              <i class="fa-solid fa-copy"></i>{% trans "Copiar PIX" %}
               </button>
             </div>
       </div>
@@ -228,7 +236,7 @@ Gabriel Gattini
           <p style="text-align: center;">{% trans "Nenhuma atualização no momento" %}</p>
         {% endif %}
         <button class="patch-notes-btn" aria-label="Fechar">{% trans "Fechar" %}</button>
-      </div>
+      </div>  
         <div class="container-comment" id="container-comment">
           <div class="cancel-button-wrapper">
             <div class="line-1"></div>
@@ -271,7 +279,7 @@ Gabriel Gattini
           </div>
         <i class="fa-solid fa-mobile-screen-button"></i>
         <p><strong>{% trans "Abra seu app do banco e escaneie ou" %}</strong></p>
-        <button onclick="copyToClipboard('00020126360014BR.GOV.BCB.PIX0114+55519950844915204000053039865802BR5922Gabriel Elgert Gattini6009SAO PAULO62140510fBcOnLfCa26304B832')" aria-label="{% trans'Copiar Pix' %}" class="copy-btn pix-btn">
+        <button onclick="copyToClipboard('00020126360014BR.GOV.BCB.PIX0114+55519950844915204000053039865802BR5922Gabriel Elgert Gattini6009SAO PAULO62140510fBcOnLfCa26304B832')" aria-label="{% trans 'Copiar Pix' %}" class="copy-btn pix-btn">
           <i class="fa-solid fa-copy" aria-hidden="true" role="img"></i>{% trans "Copiar PIX" %}
         </button>
       </div>
@@ -291,7 +299,7 @@ Gabriel Gattini
         {% else %}
         <div class="paypal-key">
           <i class="fa-brands fa-paypal"></i>
-            <button data-copy="https://www.paypal.com/donate/?business=NKXTVPMJ4T9XY&no_recurring=0&item_name=Apoie+na+minha+jornada+de+Desenvolvedor+de+Software%2C+qualquer+valor+me+ajuda+muito.&currency_code=BRL" onclick="copyToClipboard(this.dataset.copy)" aria-label="{% trans 'Copiar PayPal' %} class="copy-btn paypal">
+            <button data-copy="https://www.paypal.com/donate/?business=NKXTVPMJ4T9XY&no_recurring=0&item_name=Apoie+na+minha+jornada+de+Desenvolvedor+de+Software%2C+qualquer+valor+me+ajuda+muito.&currency_code=BRL" onclick="copyToClipboard(this.dataset.copy)" aria-label="{% trans 'Copiar PayPal' %}" class="copy-btn paypal">
             <i class="fa-solid fa-copy"></i>{% trans 'Copiar Paypal' %}
             </button>
         </div>
@@ -309,6 +317,7 @@ Gabriel Gattini
               <img src="{% static 'images/paypal.png' %}" alt="Paypal QRCode">
           </div>
         </div>
+        {% endif %}
         <div class="container-notifications-bug-comment" id="icon-bar">
           <div class="icons">
             <div class="notification-wrapper">
@@ -322,6 +331,7 @@ Gabriel Gattini
             <i class="fa-solid fa-comment" id="comment-icon" aria-hidden="true" role="img"></i>
             <i class="fa-solid fa-bug" id="bug-icon" aria-hidden="true" role="img"></i>
           </div>
+          
           {% if user.is_authenticated %}
             <div class="patch-notes" id="patch-notes">
                 <h4>{% trans "Notificações" %}</h4>
@@ -384,10 +394,13 @@ Gabriel Gattini
           </form>
         </div>
         </div>
+        {% endif %}
+        {% else %}
         <span class="text-grey">{% trans "Faça Login para receber notificações" %}</span>
+        {% endif %}
     </section>
+
   {% include 'core/partials/footer.html' %}
-  {% comment %} {% include "core/partials/bugandfeedback.html" %} {% endcomment %}
 </main>
 {% endblock %}
 {% block js %}

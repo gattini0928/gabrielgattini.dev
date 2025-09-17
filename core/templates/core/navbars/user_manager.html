@@ -1,15 +1,17 @@
+{% load static %}
+{% load i18n %}
   <div class="user-manager-desktop" id="user-manager">
       <div class="themes" id="theme-panel" role="menu" aria-hidden="true">
-        <div class="circle" id="default-modern-theme" data-theme="default" title="Default Theme"></div>
-        <div class="circle" id="glassphorm-modern-theme" data-theme="glassphorm" title="Glassphorm Theme"></div>
-        <div class="circle" id="blood-modern-theme" data-theme="blood" title="Blood Theme"></div>
-        <div class="circle" id="neon-modern-theme" data-theme="neon" title="Neon Theme"></div>
-        <div class="circle" id="ocean-modern-theme" data-theme="ocean" title="Ocean Theme"></div>
-        <div class="circle" id="fire-modern-theme" data-theme="fire" title="Fire Theme"></div>
-        <div class="circle" id="forest-modern-theme" data-theme="forest" title="Forest Theme"></div>
+       <div class="circle tooltip-theme" data-tooltip="Default Theme" id="default-modern-theme" data-theme="default" title="Default Theme"></div>
+        <div class="circle tooltip-theme" data-tooltip="Glassphorm Theme" id="glassphorm-modern-theme" data-theme="glassphorm" title="Glassphorm Theme"></div>
+        <div class="circle tooltip-theme" data-tooltip="Blood Modern Theme" id="blood-modern-theme" data-theme="blood" title="Blood Theme"></div>
+        <div class="circle tooltip-theme" data-tooltip="Neon Modern Theme" id="neon-modern-theme" data-theme="neon" title="Neon Theme"></div>
+        <div class="circle tooltip-theme" data-tooltip="Ocean Modern Theme" id="ocean-modern-theme" data-theme="ocean" title="Ocean Theme"></div>
+        <div class="circle tooltip-theme" data-tooltip="Fire Modern Theme" id="fire-modern-theme" data-theme="fire" title="Fire Theme"></div>
+        <div class="circle tooltip-theme" data-tooltip="Forest Modern Theme" id="forest-modern-theme" data-theme="forest" title="Forest Theme"></div>
       </div>
       {% if user.is_authenticated %}
-        <span class="username gradient-text">{{user.username}}</span>
+        <span class="username gradient-text">@{{user.username}}</span>
       <div class="a-user">
         <a class="gradient-text" href="{% url 'core:profile' %}">{% trans 'Perfil' %} </a> 
         <i class="fa-solid fa-user" aria-hidden="true" role="img"></i>

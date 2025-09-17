@@ -755,3 +755,19 @@ msgstr "Nem de perto o mais talentoso, porém o mais dedicado e detalhista"
 
 msgid "I am fully confident in my dedication and commitment to everything I do."
 msgstr "Tenho plena convicção da minha dedicação e comprometimento em tudo que faço."
+
+msgid "Link copied!"
+msgstr "Link copiado!"
+
+msgid "Copy PIX"
+msgstr "Copiar PIX"
+
+msgid "Copy PayPal"
+msgstr "Copiar PayPal"
+
+msgid "Buy me a coffee!"
+msgstr "Me ajude com um cafézinho!"
+
+msgid "Open your banking app and scan or"
+msgstr "Abra seu app do banco e escaneie ou"
+

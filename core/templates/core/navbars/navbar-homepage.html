@@ -41,12 +41,12 @@
       </div>
     </nav>
     </div>
-    <div class="user-manager">
+<div class="{% if user.username|length >= 20 %}user-manager-large-username{% else %}user-manager{% endif %}">
   {% if user.is_authenticated %}
-    <span class="username gradient-text">@{{ user.username }}</span>
+    <span class="username {% if user.username|length >= 20 %}username-large{% endif %} gradient-text">@{{ user.username }}</span>
     <div class="a-users">
       <div class="a-user">
-        <a class="gradient-text" href="{% url 'core:profile' %}">{% trans 'Perfil' %}</a>
+        <a class="gradient-text" href="{% url 'core:profile' %}">{% trans "Perfil" %}</a>
         <i class="fa-solid fa-user" aria-hidden="true" role="img"></i>
       </div>
       <div class="a-user">
@@ -55,51 +55,42 @@
       </div>
     </div>
   {% else %}
-    <div class="a-user">
-      <a class="gradient-text" href="{% url 'core:login' %}">{% trans "Entrar" %}</a>
-      <i class="fa-solid fa-power-off" aria-hidden="true" role="img"></i>
-    </div>
-    <div class="a-user">
-      <a class="gradient-text" href="{% url 'core:signup' %}">{% trans "Criar Conta" %}</a>
-      <i class="fa-solid fa-user-plus" aria-hidden="true" role="img"></i>
-    </div>
-  {% endif %}
-</div>
-{% if user.is_authenticated and user.username|length > 20 %}
-  <div class="user-manager-large-username">
-    <span class="username username-large gradient-text">@{{ user.username }}</span>
     <div class="a-users">
       <div class="a-user">
-        <a class="gradient-text" href="{% url 'core:profile' %}">{% trans 'Perfil' %}</a>
+        <a class="gradient-text" href="{% url 'core:profile' %}">{% trans "Perfil" %}</a>
         <i class="fa-solid fa-user" aria-hidden="true" role="img"></i>
       </div>
       <div class="a-user">
-        <a class="gradient-text" href="{% url 'core:logout' %}">{% trans 'Sair' %}</a>
+        <a class="gradient-text" href="{% url 'core:login' %}">{% trans "Entrar" %}</a>
         <i class="fa-solid fa-power-off" aria-hidden="true" role="img"></i>
       </div>
+      <div class="a-user">
+        <a class="gradient-text" href="{% url 'core:signup' %}">{% trans "Criar Conta" %}</a>
+        <i class="fa-solid fa-user-plus" aria-hidden="true" role="img"></i>
+      </div>
     </div>
-  </div>
-{% endif %}
-
+  {% endif %}
+</div>
+</div>
     <div class="theme-toggle">
       <button id="menu-theme" aria-expanded="false" aria-controls="theme-panel" aria-label="Open Themes">
         <i class="fa-solid fa-palette"></i>
       </button>
       <div class="themes" id="theme-panel" role="menu" aria-hidden="true">
-        <div class="circle" id="default-modern-theme" data-theme="default" title="Default Theme"></div>
-        <div class="circle" id="glassphorm-modern-theme" data-theme="glassphorm" title="Glassphorm Theme"></div>
-        <div class="circle" id="blood-modern-theme" data-theme="blood" title="Blood Theme"></div>
-        <div class="circle" id="neon-modern-theme" data-theme="neon" title="Neon Theme"></div>
-        <div class="circle" id="ocean-modern-theme" data-theme="ocean" title="Ocean Theme"></div>
-        <div class="circle" id="fire-modern-theme" data-theme="fire" title="Fire Theme"></div>
-        <div class="circle" id="forest-modern-theme" data-theme="forest" title="Forest Theme"></div>
-        </div>
+        <div class="circle tooltip-theme" data-tooltip="Default Theme" id="default-modern-theme" data-theme="default" title="Default Theme"></div>
+        <div class="circle tooltip-theme" data-tooltip="Glassphorm Theme" id="glassphorm-modern-theme" data-theme="glassphorm" title="Glassphorm Theme"></div>
+        <div class="circle tooltip-theme" data-tooltip="Blood Modern Theme" id="blood-modern-theme" data-theme="blood" title="Blood Theme"></div>
+        <div class="circle tooltip-theme" data-tooltip="Neon Modern Theme" id="neon-modern-theme" data-theme="neon" title="Neon Theme"></div>
+        <div class="circle tooltip-theme" data-tooltip="Ocean Modern Theme" id="ocean-modern-theme" data-theme="ocean" title="Ocean Theme"></div>
+        <div class="circle tooltip-theme" data-tooltip="Fire Modern Theme" id="fire-modern-theme" data-theme="fire" title="Fire Theme"></div>
+        <div class="circle tooltip-theme" data-tooltip="Forest Modern Theme" id="forest-modern-theme" data-theme="forest" title="Forest Theme"></div>
+      </div>
     </div>
   </header>
   <header id="header-side">
     <nav class="navbar-desktop">
       <div class="logo-and-name">
-      <img id="logo"  src="{% static 'images/signature.png' %}"" alt="logo" />
+      <img id="logo"  src="{% static 'images/signature.png' %}" alt="logo" />
       <h1 class="gradient-text">Gabriel Gattini</h1>
       <span class="gradient-text">{% trans "Desenvolvedor Full Stack" %}</span>
     </div>
@@ -120,7 +111,7 @@
         <i class="fa-solid fa-hand-holding-dollar"></i>
       </div>
       <div class="a-nav-desktop">
-        <a href="#contact" class="gradient-text">{% trans "Contanto" %}</a>
+        <a href="#contacts" class="gradient-text">{% trans "Contato" %}</a>
         <i id="icon" class="fa-solid fa-at" aria-hidden="true" role="img"></i>
       </div>
       <div class="languages">
