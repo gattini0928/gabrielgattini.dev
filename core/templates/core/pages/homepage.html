@@ -1,7 +1,8 @@
 {% extends 'core/partials/base.html' %}
 {% load static %}
 {% load i18n %}
-{% get_current_language as LANGUAGE_CODE %}
+{% comment %} {% get_current_language as LANGUAGE_CODE %} {% endcomment %}
+{% get_current_language as current_lang %}
 {% block title %}
 Gabriel Gattini
 {% endblock %}
@@ -159,7 +160,7 @@ Gabriel Gattini
     </div>
   </section>
 <section id="donations">
-    {% if LANGUAGE_CODE == 'pt-br' %}
+    {% if request.LANGUAGE_CODE == 'pt-br' %}
     <div class="donation-mobile">
         <div class="copy-msg-container">
             <p class="copy-msg">{% trans 'Link Copiado!' %}</p>
@@ -178,7 +179,7 @@ Gabriel Gattini
         </div>
     </div>
 {% else %}
-    <div class="donation-mobile"> <!-- MUDEI PARA donations-mobile TAMBÉM -->
+    <div class="donation-mobile">
         <div class="copy-msg-container">
             <p class="copy-msg">{% trans 'Link Copiado!' %}</p>
             <i class="fa-regular fa-clipboard"></i>
@@ -191,51 +192,58 @@ Gabriel Gattini
         <div class="paypal-key">
             <i class="fa-brands fa-paypal"></i>
             <button data-copy="https://www.paypal.com/donate/?business=NKXTVPMJ4T9XY&no_recurring=0&item_name=Apoie+na+minha+jornada+de+Desenvolvedor+de+Software%2C+qualquer+valor+me+ajuda+muito.&currency_code=BRL" onclick="copyToClipboard(this.dataset.copy)" aria-label="{% trans 'Copiar Paypal' %}" class="copy-btn paypal">
-                <i class="fa-solid fa-copy"></i>{% trans "Copiar Paypal" %}
+                <i class="fa-solid fa-copy"></i>{% trans "Copiar PayPal" %}
             </button>
         </div>
     </div>
   {% endif %}
         <div class="container-notifications-bug-comment-mobile" id="icon-bar">
           <div class="icons">
+          {% if user.is_authenticated %}
             <div class="notification-wrapper">
-              <i class="fa-solid fa-bell" id="bell-icon" aria-hidden="true" role="img"></i>
-                {% if request.user.unseen_notifications_count > 0 %}
-                    <span class="notification-count">
-                      {{ request.user.unseen_notifications_count }}
-                    </span>
-                {% endif %}
-            </div>
-            <i class="fa-solid fa-comment" id="comment-icon" aria-hidden="true" role="img"></i>
-            <i class="fa-solid fa-bug" id="bug-icon" aria-hidden="true" role="img"></i>
-          </div>
-        </div>
-        {% if user.is_authenticated %}
-        <div class="patch-notes" id="patch-notes">
-            <h4>{% trans "Notificações" %}</h4>
-            <strong>{% trans "Notas de Atualizações" %}:</strong>
-            {% if notifications %}
-              {% for notification in notifications %}
-                {% if LANGUAGE_CODE == 'pt-br' %}
-                  <p>{{ notification.created_at|date:"d/m/Y" }}</p>
-                {% else %}
-                  <p>{{ notification.created_at|date:"m/d/Y" }}</p>
-                {% endif %}
-                <p>{{ notification.title_translated }}:</p>
-                {% if notification.link %}
-                <a href="{{ notification.link }}" class="tooltip a-notification" data-tooltip="{{ notification.title_translated }}" target="_blank">
-                  {{ notification.description_translated }}
-                </a>
-                {% else %}
-              <span class="tooltip a-notification" data-tooltip="{{ notification.title_pt }}">
-                {{ notification.description_translated }}
-              </span>
-              {% endif %}
-            {% endfor %}
-          {% else %}
-          <p style="text-align: center;">{% trans "Nenhuma atualização no momento" %}</p>
+        <i class="fa-solid fa-bell" id="bell-icon" aria-hidden="true" role="img"></i>
+        {% if request.user.unseen_notifications_count > 0 %}
+          <span class="notification-count">
+            {{ request.user.unseen_notifications_count }}
+          </span>
         {% endif %}
-        <button class="patch-notes-btn" aria-label="Fechar">{% trans "Fechar" %}</button>
+      </div>
+    {% else %}
+      <div class="anonymous-patch-notes">
+        <i class="fa-solid fa-bell-slash"></i>
+        <span class="anonymous-text">{% trans "Faça Login para receber notificações" %}</span>
+      </div>
+    {% endif %}
+    <i class="fa-solid fa-comment" id="comment-icon" aria-hidden="true" role="img"></i>
+    <i class="fa-solid fa-bug" id="bug-icon" aria-hidden="true" role="img"></i>
+  </div>
+    {% if user.is_authenticated %}
+    <div class="patch-notes" id="patch-notes">
+        <h4>{% trans "Notificações" %}</h4>
+        <strong>{% trans "Notas de Atualizações" %}:</strong>
+          {% if notifications %}
+            {% for notification in notifications %}
+              {% if request.LANGUAGE_CODE == 'pt-br' %}
+                <p>{{ notification.created_at|date:"d/m/Y" }}</p>
+              {% else %}
+                <p>{{ notification.created_at|date:"m/d/Y" }}</p>
+              {% endif %}
+              <p>{{ notification.title_translated }}:</p>
+              {% if notification.link %}
+              <a href="{{ notification.link }}" class="tooltip a-notification" data-tooltip="{{ notification.title_translated }}" target="_blank">
+                {{ notification.description_translated }}
+              </a>
+              {% else %}
+            <span class="tooltip a-notification" data-tooltip="{{ notification.title_pt }}">
+              {{ notification.description_translated }}
+            </span>
+            {% endif %}
+          {% endfor %}
+        {% else %}
+        <p style="text-align: center;">{% trans "Nenhuma atualização no momento" %}</p>
+      {% endif %}
+      <button class="patch-notes-btn" aria-label="Fechar">{% trans "Fechar" %}</button>
+    {% endif %}
       </div>  
         <div class="container-comment" id="container-comment">
           <div class="cancel-button-wrapper">
@@ -271,7 +279,7 @@ Gabriel Gattini
         <button class="btn" type="submit">{% trans 'Enviar' %}</button>
       </form>
     </div>
-      {% if LANGUAGE_CODE == 'pt-br' %}
+      {% if request.LANGUAGE_CODE == 'pt-br' %}
       <div class="pix-fallback-text">
           <div class="copy-msg-container">
             <p class="copy-msg">{% trans "Link Copiado" %}</p>
@@ -285,7 +293,7 @@ Gabriel Gattini
       </div>
       {% endif %}
       <div class="donation-and-modals-desktop">
-        {% if LANGUAGE_CODE == 'pt-br' %}
+        {% if request.LANGUAGE_CODE == 'pt-br' %}
         <div class="pix-container">
           <div class="pix-text">
               <i class="fa-solid fa-mug-saucer"></i>
@@ -300,7 +308,7 @@ Gabriel Gattini
         <div class="paypal-key">
           <i class="fa-brands fa-paypal"></i>
             <button data-copy="https://www.paypal.com/donate/?business=NKXTVPMJ4T9XY&no_recurring=0&item_name=Apoie+na+minha+jornada+de+Desenvolvedor+de+Software%2C+qualquer+valor+me+ajuda+muito.&currency_code=BRL" onclick="copyToClipboard(this.dataset.copy)" aria-label="{% trans 'Copiar PayPal' %}" class="copy-btn paypal">
-            <i class="fa-solid fa-copy"></i>{% trans 'Copiar Paypal' %}
+            <i class="fa-solid fa-copy"></i>{% trans 'Copiar PayPal' %}
             </button>
         </div>
         <div class="paypal-container">
@@ -320,45 +328,53 @@ Gabriel Gattini
         {% endif %}
         <div class="container-notifications-bug-comment" id="icon-bar">
           <div class="icons">
-            <div class="notification-wrapper">
-              <i class="fa-solid fa-bell" id="bell-icon" aria-hidden="true" role="img"></i>
-                  {% if request.user.unseen_notifications_count > 0 %}
-                    <span class="notification-count">
-                      {{ request.user.unseen_notifications_count }}
-                    </span>
-                {% endif %}
-            </div>
-            <i class="fa-solid fa-comment" id="comment-icon" aria-hidden="true" role="img"></i>
-            <i class="fa-solid fa-bug" id="bug-icon" aria-hidden="true" role="img"></i>
-          </div>
-          
-          {% if user.is_authenticated %}
-            <div class="patch-notes" id="patch-notes">
-                <h4>{% trans "Notificações" %}</h4>
-                <strong>{% trans "Notas de Atualizações" %}:</strong>
-                {% if notifications %}
-                  {% for notification in notifications %}
-                    {% if LANGUAGE_CODE == 'pt-br' %}
-                      <p>{{ notification.created_at|date:"d/m/Y" }}</p>
-                    {% else %}
-                      <p>{{ notification.created_at|date:"m/d/Y" }}</p>
-                    {% endif %}
-                    <p>{{ notification.title_translated }}:</p>
-                    {% if notification.link %}
-                    <a href="{{ notification.link }}" class="tooltip a-notification" data-tooltip="{{ notification.title_translated }}" target="_blank">
-                      {{ notification.description_translated }}
-                    </a>
-                    {% else %}
-                  <span class="tooltip a-notification" data-tooltip="{{ notification.title_pt }}">
-                    {{ notification.description_translated }}
-                  </span>
-                  {% endif %}
-                {% endfor %}
+    {% if user.is_authenticated %}
+      <div class="notification-wrapper">
+        <i class="fa-solid fa-bell" id="bell-icon" aria-hidden="true" role="img"></i>
+        {% if request.user.unseen_notifications_count > 0 %}
+          <span class="notification-count">
+            {{ request.user.unseen_notifications_count }}
+          </span>
+        {% endif %}
+      </div>
+    {% else %}
+      <div class="anonymous-patch-notes">
+        <i class="fa-solid fa-bell-slash"></i>
+        <span class="anonymous-text">{% trans "Faça Login para receber notificações" %}</span>
+      </div>
+    {% endif %}
+    <i class="fa-solid fa-comment" id="comment-icon" aria-hidden="true" role="img"></i>
+    <i class="fa-solid fa-bug" id="bug-icon" aria-hidden="true" role="img"></i>
+  </div>
+  
+  {% if user.is_authenticated %}
+      <div class="patch-notes" id="patch-notes">
+          <h4>{% trans "Notificações" %}</h4>
+          <strong>{% trans "Notas de Atualizações" %}:</strong>
+          {% if notifications %}
+            {% for notification in notifications %}
+              {% if request.LANGUAGE_CODE == 'pt-br' %}
+                <p>{{ notification.created_at|date:"d/m/Y" }}</p>
               {% else %}
-              <p style="text-align: center;">{% trans "Nenhuma atualização no momento" %}</p>
+                <p>{{ notification.created_at|date:"m/d/Y" }}</p>
+              {% endif %}
+              <p>{{ notification.title_translated }}:</p>
+              {% if notification.link %}
+              <a href="{{ notification.link }}" class="tooltip a-notification" data-tooltip="{{ notification.title_translated }}" target="_blank">
+                {{ notification.description_translated }}
+              </a>
+              {% else %}
+            <span class="tooltip a-notification" data-tooltip="{{ notification.title_pt }}">
+              {{ notification.description_translated }}
+            </span>
             {% endif %}
-            <button class="patch-notes-btn" aria-label="Fechar">{% trans "Fechar" %}</button>
-          </div>
+          {% endfor %}
+        {% else %}
+        <p style="text-align: center;">{% trans "Nenhuma atualização no momento" %}</p>
+      {% endif %}
+      <button class="patch-notes-btn" aria-label="Fechar">{% trans "Fechar" %}</button>
+    {% endif %}
+      </div>
             <div class="container-comment" id="container-comment">
               <div class="cancel-button-wrapper">
                 <div class="line-1"></div>
@@ -393,11 +409,7 @@ Gabriel Gattini
             <button class="btn" type="submit">{% trans 'Enviar' %}</button>
           </form>
         </div>
-        </div>
-        {% endif %}
-        {% else %}
-        <span class="text-grey">{% trans "Faça Login para receber notificações" %}</span>
-        {% endif %}
+      </div>
     </section>
 
   {% include 'core/partials/footer.html' %}
