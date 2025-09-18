@@ -160,42 +160,42 @@ Gabriel Gattini
   </section>
 <section id="donations">
     {% if LANGUAGE_CODE == 'pt-br' %}
-    <div class="donations-mobile">
+    <div class="donation-mobile">
         <div class="copy-msg-container">
             <p class="copy-msg">{% trans 'Link Copiado!' %}</p>
             <i class="fa-regular fa-clipboard"></i>
-          </div>
-          <div class="pix-text">
+        </div>
+        <div class="pix-text">
             <i class="fa-solid fa-mug-saucer"></i>
             <span>{% trans "Me ajude com um cafézinho!" %}</span>
             <i class="fa-solid fa-sack-dollar"></i>
-          </div>
-            <div class="pix-key">
-              <i class="fa-brands fa-pix"></i>
-              <button onclick="copyToClipboard('00020126360014BR.GOV.BCB.PIX0114+55519950844915204000053039865802BR5922Gabriel Elgert Gattini6009SAO PAULO62140510fBcOnLfCa26304B832')" aria-label="{% trans 'Copiar Pix' %}" class="copy-btn">
-              <i class="fa-solid fa-copy"></i>{% trans "Copiar PIX" %}
-              </button>
-            </div>
-      </div>
-      {% else %}
-      <div class="donation-mobile">
-          <div class="copy-msg-container">
+        </div>
+        <div class="pix-key">
+            <i class="fa-brands fa-pix"></i>
+            <button onclick="copyToClipboard('00020126360014BR.GOV.BCB.PIX0114+55519950844915204000053039865802BR5922Gabriel Elgert Gattini6009SAO PAULO62140510fBcOnLfCa26304B832')" aria-label="{% trans 'Copiar Pix' %}" class="copy-btn">
+                <i class="fa-solid fa-copy"></i>{% trans "Copiar PIX" %}
+            </button>
+        </div>
+    </div>
+{% else %}
+    <div class="donation-mobile"> <!-- MUDEI PARA donations-mobile TAMBÉM -->
+        <div class="copy-msg-container">
             <p class="copy-msg">{% trans 'Link Copiado!' %}</p>
             <i class="fa-regular fa-clipboard"></i>
-          </div>
-          <div class="paypal-text">
+        </div>
+        <div class="paypal-text">
             <i class="fa-solid fa-mug-saucer"></i>
             <span>{% trans "Me ajude com um cafézinho!" %}</span>
             <i class="fa-solid fa-sack-dollar"></i>
-          </div>
-            <div class="paypal-key">
-              <i class="fa-brands fa-paypal"></i>
-              <button data-copy="https://www.paypal.com/donate/?business=NKXTVPMJ4T9XY&no_recurring=0&item_name=Apoie+na+minha+jornada+de+Desenvolvedor+de+Software%2C+qualquer+valor+me+ajuda+muito.&currency_code=BRL" onclick="copyToClipboard(this.dataset.copy)" aria-label="{% trans 'Copiar Paypal' %}" class="copy-btn paypal">
-              <i class="fa-solid fa-copy"></i>{% trans "Copiar Paypal" %}
-              </button>
-            </div>
         </div>
-        {% endif %}
+        <div class="paypal-key">
+            <i class="fa-brands fa-paypal"></i>
+            <button data-copy="https://www.paypal.com/donate/?business=NKXTVPMJ4T9XY&no_recurring=0&item_name=Apoie+na+minha+jornada+de+Desenvolvedor+de+Software%2C+qualquer+valor+me+ajuda+muito.&currency_code=BRL" onclick="copyToClipboard(this.dataset.copy)" aria-label="{% trans 'Copiar Paypal' %}" class="copy-btn paypal">
+                <i class="fa-solid fa-copy"></i>{% trans "Copiar Paypal" %}
+            </button>
+        </div>
+    </div>
+  {% endif %}
         <div class="container-notifications-bug-comment-mobile" id="icon-bar">
           <div class="icons">
             <div class="notification-wrapper">
