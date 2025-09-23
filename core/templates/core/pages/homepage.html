@@ -201,7 +201,7 @@ Gabriel Gattini
           <div class="icons">
           {% if user.is_authenticated %}
             <div class="notification-wrapper">
-        <i class="fa-solid fa-bell" id="bell-icon" aria-hidden="true" role="img"></i>
+        <i class="fa-solid fa-bell" id="bell-icon-mobile" aria-hidden="true" role="img"></i>
         {% if request.user.unseen_notifications_count > 0 %}
           <span class="notification-count">
             {{ request.user.unseen_notifications_count }}
@@ -214,12 +214,46 @@ Gabriel Gattini
         <span class="anonymous-text">{% trans "Faça Login para receber notificações" %}</span>
       </div>
     {% endif %}
-    <i class="fa-solid fa-comment" id="comment-icon" aria-hidden="true" role="img"></i>
-    <i class="fa-solid fa-bug" id="bug-icon" aria-hidden="true" role="img"></i>
+    <i class="fa-solid fa-comment" id="comment-icon-mobile" aria-hidden="true" role="img"></i>
+    <i class="fa-solid fa-bug" id="bug-icon-mobile" aria-hidden="true" role="img"></i>
+    <div class="container-comment" id="container-comment-mobile">
+        <div class="cancel-button-wrapper">
+            <div class="line-1"></div>
+            <div class="line-2"></div>
+          </div>
+          <form action="{% url 'core:comment' %}" id="feedback-form" method="post">
+            {% csrf_token %}
+            <label for="comment" class="gradient-text">{% trans "Comentário" %}</label>
+            <textarea class="textarea js-textarea" name="content" id="comment"
+              placeholder="{% trans 'Descreva o que achou até aqui.' %}" data-max="2000" oninput="updateCounter()">{{comment_form.content.value|default_if_none:""}}</textarea>
+            <div class="js-char-count">0 / 2000</div>
+              {% if comment_form.content.errors %}
+                <div class="form-error">{{comment_form.content.errors.0}}</div>
+              {% endif %}
+            <button class="btn" type="submit">{% trans 'Enviar' %}</button>
+          </form>
+        </div>
+      <div class="container-bug-report" id="container-bug-report-mobile">
+      <div class="cancel-button-wrapper">
+        <div class="line-1"></div>
+        <div class="line-2"></div>
+      </div>
+      <form action="{% url 'core:bug' %}" id="bug-report-form" method="post">
+        {% csrf_token %}
+        <label for="bug-report" class="gradient-text">{% trans "Reportar Bug" %}</label>
+        <textarea class="textarea js-textarea" name="content" id="bug-report"
+          placeholder="{% trans 'Descreva com detalhes o erro que você encontrou.' %}" data-max="2000" oninput="updateCounter()">{{bug_form.content.value|default_if_none:""}}</textarea>
+          <div class="js-char-count">0 / 2000</div>
+            {% if bug_form.content.errors %}
+              <div class="form-error">{{ bug_form.content.errors.0 }}</div>
+            {% endif %}
+        <button class="btn" type="submit">{% trans 'Enviar' %}</button>
+      </form>
+    </div>
   </div>
     {% if user.is_authenticated %}
-    <div class="patch-notes" id="patch-notes">
-        <h4>{% trans "Notificações" %}</h4>
+    <div class="patch-notes" id="patch-notes-mobile">
+        <h4 class='gradient-text'>{% trans "Notificações" %}</h4>
         <strong>{% trans "Notas de Atualizações" %}:</strong>
           {% if notifications %}
             {% for notification in notifications %}
@@ -245,40 +279,6 @@ Gabriel Gattini
       <button class="patch-notes-btn" aria-label="Fechar">{% trans "Fechar" %}</button>
     {% endif %}
       </div>  
-        <div class="container-comment" id="container-comment">
-          <div class="cancel-button-wrapper">
-            <div class="line-1"></div>
-            <div class="line-2"></div>
-          </div>
-          <form action="{% url 'core:comment' %}" id="feedback-form" method="post">
-            {% csrf_token %}
-            <label for="comment" class="gradient-text">{% trans "Comentário" %}</label>
-            <textarea class="textarea js-textarea" name="content" id="comment"
-              placeholder="{% trans 'Descreva o que achou até aqui.' %}" data-max="2000" oninput="updateCounter()">{{comment_form.content.value|default_if_none:""}}</textarea>
-            <div class="js-char-count">0 / 2000</div>
-              {% if comment_form.content.errors %}
-                <div class="form-error">{{comment_form.content.errors.0}}</div>
-              {% endif %}
-            <button class="btn" type="submit">{% trans 'Enviar' %}</button>
-          </form>
-        </div>
-      <div class="container-bug-report" id="container-bug-report">
-      <div class="cancel-button-wrapper">
-        <div class="line-1"></div>
-        <div class="line-2"></div>
-      </div>
-      <form action="{% url 'core:bug' %}" id="bug-report-form" method="post">
-        {% csrf_token %}
-        <label for="bug-report" class="gradient-text">{% trans "Reportar Bug" %}</label>
-        <textarea class="textarea js-textarea" name="content" id="bug-report"
-          placeholder="{% trans 'Descreva com detalhes o erro que você encontrou.' %}" data-max="2000" oninput="updateCounter()">{{bug_form.content.value|default_if_none:""}}</textarea>
-          <div class="js-char-count">0 / 2000</div>
-            {% if bug_form.content.errors %}
-              <div class="form-error">{{ bug_form.content.errors.0 }}</div>
-            {% endif %}
-        <button class="btn" type="submit">{% trans 'Enviar' %}</button>
-      </form>
-    </div>
       {% if request.LANGUAGE_CODE == 'pt-br' %}
       <div class="pix-fallback-text">
           <div class="copy-msg-container">
@@ -330,7 +330,7 @@ Gabriel Gattini
           <div class="icons">
     {% if user.is_authenticated %}
       <div class="notification-wrapper">
-        <i class="fa-solid fa-bell" id="bell-icon" aria-hidden="true" role="img"></i>
+        <i class="fa-solid fa-bell" id="bell-icon-desktop" aria-hidden="true" role="img"></i>
         {% if request.user.unseen_notifications_count > 0 %}
           <span class="notification-count">
             {{ request.user.unseen_notifications_count }}
@@ -343,13 +343,46 @@ Gabriel Gattini
         <span class="anonymous-text">{% trans "Faça Login para receber notificações" %}</span>
       </div>
     {% endif %}
-    <i class="fa-solid fa-comment" id="comment-icon" aria-hidden="true" role="img"></i>
-    <i class="fa-solid fa-bug" id="bug-icon" aria-hidden="true" role="img"></i>
+    <i class="fa-solid fa-comment" id="comment-icon-desktop" aria-hidden="true" role="img"></i>
+    <i class="fa-solid fa-bug" id="bug-icon-desktop" aria-hidden="true" role="img"></i>
+    <div class="container-comment" id="container-comment-desktop">
+              <div class="cancel-button-wrapper">
+                <div class="line-1"></div>
+                <div class="line-2"></div>
+              </div>
+              <form action="{% url 'core:comment' %}" id="feedback-form" method="post">
+                {% csrf_token %}
+                <label for="comment" class="gradient-text">{% trans "Comentário" %}</label>
+                <textarea class="textarea js-textarea" name="content" id="comment"
+                  placeholder="{% trans 'Descreva o que achou até aqui.' %}" data-max="2000" oninput="updateCounter()">{{comment_form.content.value|default_if_none:""}}</textarea>
+                <div class="js-char-count">0 / 2000</div>
+                  {% if comment_form.content.errors %}
+                    <div class="form-error">{{comment_form.content.errors.0}}</div>
+                  {% endif %}
+                <button class="btn" type="submit">{% trans 'Enviar' %}</button>
+              </form>
+            </div>
+          <div class="container-bug-report" id="container-bug-report-desktop">
+          <div class="cancel-button-wrapper">
+            <div class="line-1"></div>
+            <div class="line-2"></div>
+          </div>
+          <form action="{% url 'core:bug' %}" id="bug-report-form" method="post">
+            {% csrf_token %}
+            <label for="bug-report" class="gradient-text">{% trans "Reportar Bug" %}</label>
+            <textarea class="textarea js-textarea" name="content" id="bug-report"
+              placeholder="{% trans 'Descreva com detalhes o erro que você encontrou.' %}" data-max="2000" oninput="updateCounter()">{{bug_form.content.value|default_if_none:""}}</textarea>
+              <div class="js-char-count">0 / 2000</div>
+                {% if bug_form.content.errors %}
+                  <div class="form-error">{{ bug_form.content.errors.0 }}</div>
+                {% endif %}
+            <button class="btn" type="submit">{% trans 'Enviar' %}</button>
+          </form>
+        </div>
   </div>
-  
   {% if user.is_authenticated %}
-      <div class="patch-notes" id="patch-notes">
-          <h4>{% trans "Notificações" %}</h4>
+      <div class="patch-notes" id="patch-notes-desktop">
+          <h4 class='gradient-text'>{% trans "Notificações" %}</h4>
           <strong>{% trans "Notas de Atualizações" %}:</strong>
           {% if notifications %}
             {% for notification in notifications %}
@@ -375,40 +408,6 @@ Gabriel Gattini
       <button class="patch-notes-btn" aria-label="Fechar">{% trans "Fechar" %}</button>
     {% endif %}
       </div>
-            <div class="container-comment" id="container-comment">
-              <div class="cancel-button-wrapper">
-                <div class="line-1"></div>
-                <div class="line-2"></div>
-              </div>
-              <form action="{% url 'core:comment' %}" id="feedback-form" method="post">
-                {% csrf_token %}
-                <label for="comment" class="gradient-text">{% trans "Comentário" %}</label>
-                <textarea class="textarea js-textarea" name="content" id="comment"
-                  placeholder="{% trans 'Descreva o que achou até aqui.' %}" data-max="2000" oninput="updateCounter()">{{comment_form.content.value|default_if_none:""}}</textarea>
-                <div class="js-char-count">0 / 2000</div>
-                  {% if comment_form.content.errors %}
-                    <div class="form-error">{{comment_form.content.errors.0}}</div>
-                  {% endif %}
-                <button class="btn" type="submit">{% trans 'Enviar' %}</button>
-              </form>
-            </div>
-          <div class="container-bug-report" id="container-bug-report">
-          <div class="cancel-button-wrapper">
-            <div class="line-1"></div>
-            <div class="line-2"></div>
-          </div>
-          <form action="{% url 'core:bug' %}" id="bug-report-form" method="post">
-            {% csrf_token %}
-            <label for="bug-report" class="gradient-text">{% trans "Reportar Bug" %}</label>
-            <textarea class="textarea js-textarea" name="content" id="bug-report"
-              placeholder="{% trans 'Descreva com detalhes o erro que você encontrou.' %}" data-max="2000" oninput="updateCounter()">{{bug_form.content.value|default_if_none:""}}</textarea>
-              <div class="js-char-count">0 / 2000</div>
-                {% if bug_form.content.errors %}
-                  <div class="form-error">{{ bug_form.content.errors.0 }}</div>
-                {% endif %}
-            <button class="btn" type="submit">{% trans 'Enviar' %}</button>
-          </form>
-        </div>
       </div>
     </section>
 
