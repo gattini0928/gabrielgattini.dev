@@ -184,9 +184,9 @@ h1 {
   flex-direction: column;
   gap: 1rem;
   padding: 1rem;
-  max-width: calc(100% - 2rem);
+  max-width: 120px;
+  width: 100%;
   box-sizing: border-box;
-  width: 100px;                   
   height: auto;
   z-index: 9999;
   opacity: 0;
@@ -455,7 +455,6 @@ pointer-events: auto;
 
   .navbar {
     max-width: 150px;
-    width: 100%;
   }
 
   .a-user, .username {
