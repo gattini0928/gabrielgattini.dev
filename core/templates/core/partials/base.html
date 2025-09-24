@@ -48,7 +48,7 @@
   {% with redirect_url=next_page|default:request.GET.next_page %}
     <script>
       document.addEventListener('DOMContentLoaded', () => {
-        // redireciona 4000ms depois — deixa a mensagem aparecer/fade antes
+        // redireciona 3000ms depois — deixa a mensagem aparecer/fade antes
         setTimeout(() => {
           window.location.href = "{{ redirect_url|escapejs }}";
         }, 3000);
