@@ -116,12 +116,11 @@
       <div class="feedbacks">
         <div class="feedback">
           <div class="feedback-info">
-            <span class="feedback-date">
-              <i class="fa-solid fa-calendar-days"></i>{% trans "Data" %}:</span>
+            <span class="feedback-date">{% trans "Data" %}:</span>
             {% if request.LANGUAGE_CODE == 'pt-br' %}
-            <p>{{ feedback.created_at|date:"d/m/Y" }}</p>
+            <span>{{ feedback.created_at|date:"d/m/Y" }}</span>
             {% else %}
-            <p>{{ feedback.created_at|date:"m/d/Y" }}</p>
+            <span>{{ feedback.created_at|date:"m/d/Y" }}</span>
             {% endif %}
             <span class="feedback-type gradient-text">{% trans "Projeto" %}:</span>
             <span>{{ feedback.project }}</span>
@@ -173,20 +172,21 @@
       <div class="feedbacks">
         <div class="feedback">
           <div class="feedback-info">
-            <span class="feedback-date">
-              <i class="fa-solid fa-calendar-days">{% trans "Data" %}:</span>
+            <div class="feedback-date">
+              <i class="fa-solid fa-calendar"></i>
+                <span>{% trans "Data" %}:</span>
+              </div>
             {% if request.LANGUAGE_CODE == 'pt-br' %}
-            <p>{{ comment.created_at|date:"d/m/Y" }}</p>
+            <span>{{ comment.created_at|date:"d/m/Y" }}</span>
             {% else %}
-            <p>{{ comment.created_at|date:"m/d/Y" }}</p>
+            <span>{{ comment.created_at|date:"m/d/Y" }}</span>
             {% endif %}
             <span class="feedback-type">{% trans "Comentário" %}</span>
           </div>
 
           <form action="{% url 'core:update_comment' comment.id %}" method="post" class="form-feedback">
             {% csrf_token %}
-            <label class="label-feedback" for="content">{% trans "Comentário" %}</label>
-
+            {% comment %} <label class="label-feedback" for="content">{% trans "Comentário" %}</label> {% endcomment %}
             <div class="textarea-wrapper">
               <textarea class="textarea js-textarea" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ comment.content|escape }}</textarea>
               <div class="js-char-count">0 / 2000</div>
