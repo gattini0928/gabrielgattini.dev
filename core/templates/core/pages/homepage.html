@@ -99,10 +99,16 @@ Gabriel Gattini
     <h2 class="gradient-text">{% trans 'Sobre Mim' %}</h2>
     <div class="video-wrapper">
       {% comment %} PT-BR {% endcomment %}
-        <iframe src="https://www.youtube.com/embed/_gMspY_WI5s" title="YouTube video player"
-          frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        <div class="video-container">
+          <div class="video-skeleton" id="video-skeleton">
+            <div class="skeleton-thumbnail"></div>
+            <div class="skeleton-play-button"></div>
+          </div>
+          <iframe class="aboutme-video" src="https://www.youtube.com/embed/_gMspY_WI5s" title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy">
+          </iframe>
         </div>
       </div>
     <div class="container-aboutme">
@@ -197,7 +203,7 @@ Gabriel Gattini
           </div>
       </div>
     {% endif %}
-          <div class="container-notifications-bug-comment-mobile" id="icon-bar">
+        <div class="container-notifications-bug-comment-mobile" id="icon-bar">
           <div class="icons">
             {% if user.is_authenticated %}
             <div class="notification-wrapper">
@@ -417,4 +423,5 @@ Gabriel Gattini
 {% endblock %}
 {% block js %}
   <script src='{% static "js/mobileDonation.js" %}'></script>
+  <script src='{% static "js/skeletonHomepage.js" %}'></script>
 {% endblock %}
