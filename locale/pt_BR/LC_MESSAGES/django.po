@@ -84,8 +84,8 @@ msgstr "Relembrou sua senha?"
 msgid "Now log in here"
 msgstr "Agora faça login aqui"
 
-msgid "Digite seu E-mail"
-msgstr "Type your E-mail"
+msgid "Type your E-mail"
+msgstr "Digite seu E-mail"
 
 msgid "Send Recovery Link"
 msgstr "Enviar Link de Recuperação"
@@ -733,7 +733,7 @@ msgid "Invalid file"
 msgstr "Arquivo inválido"
 
 msgid "For your security, your session expired in 30 minutes. Please log in again to continue"
-msgstr "Para sua segurança sessão expirou após 10 minutos, faça login novamente para continuar"
+msgstr "Para sua segurança sessão expirou após 30 minutos, faça login novamente para continuar"
 
 msgid "Session expires in "
 msgstr "Sessão expira em "
