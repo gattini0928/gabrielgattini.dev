@@ -140,8 +140,7 @@
               <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}">
                 <i class="fa-solid fa-pen-to-square"></i>
               </button>
-
-              <button type="button" class="btn-remove" data-text="{% trans 'Remover' %}">
+              <button type="button" class="btn-remove" id="trash-icon" data-text="{% trans 'Remover' %}">
                 <i class="fa-solid fa-trash"></i>
               </button>
             </div>
@@ -194,12 +193,11 @@
                 <div class="form-error">{{ comment_form.content.errors.0 }}</div>
               {% endif %}
             </div>
-
             <div class="form-feedback-btn-wrapper">
               <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}">
                 <i class="fa-solid fa-pen-to-square"></i>
               </button>
-              <button type="button" class="btn-remove" data-text="{% trans 'Remover' %}">
+              <button type="button" class="btn-remove" id="trash-icon" data-text="{% trans 'Remover' %}">
                 <i class="fa-solid fa-trash"></i>
               </button>
             </div>
@@ -265,7 +263,6 @@
 {% include "core/partials/footer.html" %}
 
 {% block js %}
-<script src="{% static 'js/modalProfileForm.js' %}" defer></script>
 <script src="{% static 'js/forms.js' %}" defer></script>
 {% endblock %}
 {% endblock %}
