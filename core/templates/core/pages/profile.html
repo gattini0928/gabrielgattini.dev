@@ -182,38 +182,36 @@
             {% endif %}
             <span class="feedback-type">{% trans "Comentário" %}</span>
           </div>
-
-          <form action="{% url 'core:update_comment' comment.id %}" method="post" class="form-feedback">
-            {% csrf_token %}
-            {% comment %} <label class="label-feedback" for="content">{% trans "Comentário" %}</label> {% endcomment %}
-            <div class="textarea-wrapper">
-              <textarea class="textarea js-textarea" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ comment.content|escape }}</textarea>
-              <div class="js-char-count">0 / 2000</div>
-              {% if comment_form.content.errors %}
-                <div class="form-error">{{ comment_form.content.errors.0 }}</div>
-              {% endif %}
-            </div>
-            <div class="form-feedback-btn-wrapper">
+          <div class="form-feedback">
+            <form action="{% url 'core:update_comment' comment.id %}" method="post">
+              {% csrf_token %}
+              {% comment %} <label class="label-feedback" for="content">{% trans "Comentário" %}</label> {% endcomment %}
+              <div class="textarea-wrapper">
+                <textarea class="textarea js-textarea" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ comment.content|escape }}</textarea>
+                <div class="js-char-count">0 / 2000</div>
+                {% if comment_form.content.errors %}
+                  <div class="form-error">{{ comment_form.content.errors.0 }}</div>
+                {% endif %}
+              </div>
+            </form>
+          <div class="form-feedback-btn-wrapper">
               <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}">
                 <i class="fa-solid fa-pen-to-square"></i>
               </button>
               <button type="button" class="btn-remove" id="trash-icon" data-text="{% trans 'Remover' %}">
                 <i class="fa-solid fa-trash"></i>
               </button>
-            </div>
-          </form>
-
-          <!-- Confirmar remoção (separado, não aninhado no form) -->
-          <div class="container-remove-feedback">
-            <form action="{% url 'core:delete_comment' comment.id %}" method="post" class="remove-content-form">
-              {% csrf_token %}
-              <p class="p-form-remove">{% trans "Tem certeza que deseja remover esse comentário?" %}</p>
-              <div class="remove-content-btns">
-                <button type="submit" class="remove-btn">{% trans "Sim" %}</button>
-                <button class="cancel-btn" type="button">{% trans "Não" %}</button>
+              <div class="container-remove-feedback">
+                <form action="{% url 'core:delete_comment' comment.id %}" method="post" class="remove-content-form">
+                  {% csrf_token %}
+                  <p class="p-form-remove">{% trans "Tem certeza que deseja remover esse comentário?" %}</p>
+                  <div class="remove-content-btns">
+                    <button type="submit" class="remove-btn">{% trans "Sim" %}</button>
+                    <button class="cancel-btn" type="button">{% trans "Não" %}</button>
+                  </div>
+                </form>
               </div>
-            </form>
-          </div>
+            </div>
         </div>
       </div>
     {% endfor %}
