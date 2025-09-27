@@ -14,40 +14,43 @@
 {% block content %}
 <a href="{% url 'core:homepage' %}"><i class="fa-solid fa-house"></i></a>
 <main class="signup-container">
-    <div class="instructions">
-        <h3>{% trans "Instruções para criar uma conta" %} <i class="fa-solid fa-circle-info"></i></h3>
-        <div class="instructions-list-container">
-            <div class="instruction-and-icon" id="username-instructions">
+    <div class="instructions-bug-and-comment">
+        <div class="instructions">
+            <h3>{% trans "Instruções para criar uma conta" %} <i class="fa-solid fa-circle-info"></i></h3>
+            <div class="instructions-list-container">
+                <div class="instruction-and-icon" id="username-instructions">
+                        <ul class="insctruction-list">
+                            <span class="instruction-icon-and-text">
+                                <i class="fa-solid fa-address-card"></i>
+                                <strong class="strong">{% trans "Nome de usuário:" %}</strong>
+                                </span>
+                                <li class="instruction-text"><i class="fa-solid fa-asterisk"></i><span>{% trans "Sem espaços" %}</span></li>
+                                <li class="instruction-text"><i class="fa-solid fa-asterisk"></i><span>{% trans "Sem '@' ou '#'" %}</span></li>
+                                <li class="instruction-text"> <i class="fa-solid fa-asterisk"></i><span>{% trans "Não pode ser e‑mail" %}</span></li>
+                                <li class="instruction-text"> <i class="fa-solid fa-asterisk"></i><span>{% trans "6 a 25 caracteres" %}</span></li>
+                        </ul>
+                    </div>
+                    <div class="instruction-and-icon" id="email-instructions">
                     <ul class="insctruction-list">
                         <span class="instruction-icon-and-text">
-                            <i class="fa-solid fa-address-card"></i>
-                            <strong class="strong">{% trans "Nome de usuário:" %}</strong>
-                            </span>
-                            <li class="instruction-text"><i class="fa-solid fa-asterisk"></i><span>{% trans "Sem espaços" %}</span></li>
-                            <li class="instruction-text"><i class="fa-solid fa-asterisk"></i><span>{% trans "Sem '@' ou '#'" %}</span></li>
-                            <li class="instruction-text"> <i class="fa-solid fa-asterisk"></i><span>{% trans "Não pode ser e‑mail" %}</span></li>
-                            <li class="instruction-text"> <i class="fa-solid fa-asterisk"></i><span>{% trans "6 a 25 caracteres" %}</span></li>
+                            <i class="fa-solid fa-envelope"></i>
+                            <strong class="strong">{% trans "Email:" %}</strong>
+                        </span>
+                        <li class="instruction-text">
+                            <i class="fa-solid fa-asterisk"></i>
+                            <span>{% trans "Permitidos: gmail.com, outlook.com, hotmail.com, icloud.com ou yahoo.com" %}</span>
+                        </li>
                     </ul>
-                </div>
-                <div class="instruction-and-icon" id="email-instructions">
-                <ul class="insctruction-list">
-                    <span class="instruction-icon-and-text">
-                        <i class="fa-solid fa-envelope"></i> 
-                        <strong class="strong">{% trans "Email:" %}</strong>
-                    </span>
-                    <li class="instruction-text">
-                        <i class="fa-solid fa-asterisk"></i>
-                        <span>{% trans "Permitidos: gmail.com, outlook.com, hotmail.com, icloud.com ou yahoo.com" %}</span>
-                    </li>
-                </ul>
-                <div class="already-have-account">
-                    <span>{% trans "Já possui uma conta? Entre aqui" %}</span>
-                    <a href="{% url 'core:login' %}" class="already-have-account-link">
-                        <i class="fa-solid fa-power-off"></i>
-                    </a>
+                    <div class="already-have-account">
+                        <span>{% trans "Já possui uma conta? Entre aqui" %}</span>
+                        <a href="{% url 'core:login' %}" class="already-have-account-link">
+                            <i class="fa-solid fa-power-off"></i>
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
+        {% include "core/partials/bugandcomment.html" %}
     </div>
     {% load socialaccount %}
     <div class="create-account-form">

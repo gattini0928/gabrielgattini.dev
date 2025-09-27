@@ -23,7 +23,7 @@
 {% block content %}
 {% include 'core/navbars/navprojects.html' %}
 <main>
-    <h1>{{project.name_translated}}</h1>
+    <h1 class="gradient-text">{{project.name_translated}}</h1>
     <div class="container-project">
         <div class="video-card">
             <h2>{% trans 'Vídeo de Apresentação' %}</h2>
@@ -67,7 +67,9 @@
     </div>
     {% include 'core/partials/feedback.html' %}
   </div>
-  {% include "core/partials/footer.html" %}
-    {% include "core/partials/bugandfeedback.html" %}
+  <div class="footer-bug-comment">
+    {% include "core/partials/footer.html" %}
+    {% include "core/partials/bugandcomment.html" %}
+    </div>
 </main>
 {% endblock %}

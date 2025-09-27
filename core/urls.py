@@ -32,6 +32,7 @@ urlpatterns = [
     path('logout/', logout, name='logout'),
     path('i18n/setlang/', set_language, name='set_language'),
     path('robots.txt', TemplateView.as_view(template_name='robots.txt', content_type="text/plain")),
+    path('test-invalid-token/', lambda request: render(request, 'core/forms/invalid_token.html'), name='test_invalid_token'),
 ]
 
 # Teste para erros
@@ -41,7 +42,7 @@ urlpatterns = [
 #     path('test-403/', trigger_403),
 #     path('test-400/', trigger_400),
 #     path('test-500/', trigger_500),
-#     path('test-invalid-token/', lambda request: render(request, 'core/forms/invalid_token.html'), name='test_invalid_token'),
+# path('test-invalid-token/', lambda request: render(request, 'core/forms/invalid_token.html'), name='test_invalid_token'),
 #     path('test-error-500/', test_error_500, name='test_error_500'),
 # ]
 

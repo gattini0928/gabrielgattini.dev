@@ -116,19 +116,21 @@
       <div class="feedbacks">
         <div class="feedback">
           <div class="feedback-info">
-            <span class="feedback-date">{% trans "Data" %}:</span>
+            <span class="feedback-date">
+              <i class="fa-solid fa-calendar"></i>
+              {% trans "Data" %}</span>
             {% if request.LANGUAGE_CODE == 'pt-br' %}
             <span>{{ feedback.created_at|date:"d/m/Y" }}</span>
             {% else %}
             <span>{{ feedback.created_at|date:"m/d/Y" }}</span>
             {% endif %}
             <span class="feedback-type gradient-text">{% trans "Projeto" %}:</span>
-            <span>{{ feedback.project }}</span>
           </div>
-          <!-- Atualizar feedback -->
-          <form action="{% url 'core:update_feedback' feedback.id %}" method="post" class="form-feedback">
+          <span>{{ feedback.project }}</span>
+          
+          <div class="form-feedback">
+          <form action="{% url 'core:update_feedback' feedback.id %}" method="post">
             {% csrf_token %}
-            <label class="label-feedback" for="content">Feedback:</label>
             <div class="textarea-wrapper">
               <textarea class="textarea js-textarea" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ feedback.content|escape }}</textarea>
               <div class="js-char-count">0 / 2000</div>
@@ -136,26 +138,25 @@
                   <div class="form-error">{{ feedback_form.content.errors.0 }}</div>
                 {% endif %}
               </div>
-            <div class="form-feedback-btn-wrapper">
+          </form>
+          <div class="form-feedback-btn-wrapper">
               <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}">
                 <i class="fa-solid fa-pen-to-square"></i>
               </button>
               <button type="button" class="btn-remove" id="trash-icon" data-text="{% trans 'Remover' %}">
                 <i class="fa-solid fa-trash"></i>
               </button>
-            </div>
-          </form>
-
-          <!-- Confirmar remoção -->
-          <div class="container-remove-feedback">
-            <form action="{% url 'core:delete_feedback' feedback.id %}" method="post" class="remove-content-form">
-              {% csrf_token %}
-              <p class="p-form-remove">{% trans "Tem certeza que deseja remover esse feedback?" %}</p>
-              <div class="remove-content-btns">
-                <button type="submit" class="remove-btn">{% trans "Sim" %}</button>
-                <button class="cancel-btn" type="button">{% trans "Não" %}</button>
+              <div class="container-remove-feedback">
+              <form action="{% url 'core:delete_feedback' feedback.id %}" method="post" class="remove-content-form">
+                {% csrf_token %}
+                <p class="p-form-remove">{% trans "Tem certeza que deseja remover esse feedback?" %}</p>
+                <div class="remove-content-btns">
+                  <button type="submit" class="remove-btn">{% trans "Sim" %}</button>
+                  <button class="cancel-btn" type="button">{% trans "Não" %}</button>
+                </div>
+              </form>
               </div>
-            </form>
+            </div>
           </div>
         </div>
       </div>
@@ -185,7 +186,6 @@
           <div class="form-feedback">
             <form action="{% url 'core:update_comment' comment.id %}" method="post">
               {% csrf_token %}
-              {% comment %} <label class="label-feedback" for="content">{% trans "Comentário" %}</label> {% endcomment %}
               <div class="textarea-wrapper">
                 <textarea class="textarea js-textarea" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ comment.content|escape }}</textarea>
                 <div class="js-char-count">0 / 2000</div>
@@ -220,44 +220,7 @@
     {% endif %}
   </div>
 </div>
-<div class="container-bug-comment">
-    <i class="fa-solid fa-comment" id="comment-icon-mobile" aria-hidden="true" role="img"></i>
-    <i class="fa-solid fa-bug" id="bug-icon-mobile" aria-hidden="true" role="img"></i>
-      <div class="container-comment" id="container-comment-mobile">
-          <div class="cancel-button-wrapper">
-              <div class="line-1"></div>
-              <div class="line-2"></div>
-            </div>
-            <form action="{% url 'core:comment' %}" id="feedback-form" method="post">
-              {% csrf_token %}
-              <label for="comment" class="gradient-text">{% trans "Comentário" %}</label>
-              <textarea class="textarea js-textarea" name="content" id="comment"
-                placeholder="{% trans 'Descreva o que achou até aqui.' %}" data-max="2000" oninput="updateCounter()">{{comment_form.content.value|default_if_none:""}}</textarea>
-              <div class="js-char-count">0 / 2000</div>
-                {% if comment_form.content.errors %}
-                  <div class="form-error">{{comment_form.content.errors.0}}</div>
-                {% endif %}
-              <button class="btn" type="submit">{% trans 'Enviar' %}</button>
-            </form>
-          </div>
-        <div class="container-bug-report" id="container-bug-report-mobile">
-        <div class="cancel-button-wrapper">
-          <div class="line-1"></div>
-          <div class="line-2"></div>
-        </div>
-        <form action="{% url 'core:bug' %}" id="bug-report-form" method="post">
-          {% csrf_token %}
-          <label for="bug-report" class="gradient-text">{% trans "Reportar Bug" %}</label>
-          <textarea class="textarea js-textarea" name="content" id="bug-report"
-            placeholder="{% trans 'Descreva com detalhes o erro que você encontrou.' %}" data-max="2000" oninput="updateCounter()">{{bug_form.content.value|default_if_none:""}}</textarea>
-            <div class="js-char-count">0 / 2000</div>
-              {% if bug_form.content.errors %}
-                <div class="form-error">{{ bug_form.content.errors.0 }}</div>
-              {% endif %}
-          <button class="btn" type="submit">{% trans 'Enviar' %}</button>
-        </form>
-      </div>
-    </div>
+{% include "core/partials/bugandcomment.html" %}
 {% include "core/partials/footer.html" %}
 
 {% block js %}

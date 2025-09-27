@@ -761,7 +761,3 @@ def logout(request):
 # def test_error_500(request):
 #     1 / 0
 #     return HttpResponse('Deu ruim')
-
-#Futuramente
-# def blog(request):
-#     return render(request, "blog/pages/feed.html")

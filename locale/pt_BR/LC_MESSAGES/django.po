@@ -435,8 +435,6 @@ msgstr "Nenhuma atualização no momento"
 msgid "Expired Link"
 msgstr "Link Expirado"
 
-msgid "Enviar Link de Recuperação"
-msgstr "Send Recovery Link"
 
 msgid "Click on the button below to reset your password:"
 msgstr "Clique no botão abaixo para redefinir sua senha:"
