@@ -220,8 +220,10 @@
     {% endif %}
   </div>
 </div>
-{% include "core/partials/bugandcomment.html" %}
-{% include "core/partials/footer.html" %}
+<div class="footer-bug-comment">
+  {% include "core/partials/bugandcomment.html" %}
+  {% include "core/partials/footer.html" %}
+</div>
 
 {% block js %}
 <script src="{% static 'js/forms.js' %}" defer></script>

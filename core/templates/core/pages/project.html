@@ -65,11 +65,35 @@
             <span class="finished-date"><i class="fa-solid fa-calendar-days"></i> {{project.created_at|date:"m/d/Y"}}</span>
         {% endif %}
     </div>
-    {% include 'core/partials/feedback.html' %}
+<div class="container-feedback-project">
+    <div class="feedback-wrapper">
+        <form action="{% url 'core:project' project.id project.slug_translated %}" id="project-feedback-form" method="POST">
+            {% csrf_token %}
+            <label class="label-feedback-project gradient-text" for="content">Feedback</label>
+            <textarea class="textarea-project js-textarea" name="content" id="content" placeholder="{% trans 'O que você achou do projeto?' %}" data-max="2000" oninput="updateCounter()">{{feedback_form.content.value|default_if_none:""}}</textarea>
+            <div class="js-char-count">0 / 2000</div>
+            {% if form_errors.content %}
+                <div class="form-error">{{ form_errors.content.0 }}</div>
+            {% endif %}
+            <div class="container-stars">
+                <input type="hidden" class="rating-value" name="rating" value="0">
+                <i data-value="1" class="fa-solid fa-star star" role="button" aria-label="1 estrela"></i>
+                <i data-value="2" class="fa-solid fa-star star" role="button" aria-label="2 estrela"></i>
+                <i data-value="3" class="fa-solid fa-star star" role="button" aria-label="3 estrela"></i>
+                <i data-value="4" class="fa-solid fa-star star" role="button" aria-label="4 estrela"></i>
+                <i data-value="5" class="fa-solid fa-star star" role="button" aria-label="5 estrela"></i>
+            </div>
+            <button type="submit" class="form-btn">{% trans 'Enviar' %}</button>
+        </form>
+    </div>
+</div>
   </div>
   <div class="footer-bug-comment">
-    {% include "core/partials/footer.html" %}
     {% include "core/partials/bugandcomment.html" %}
+    {% include "core/partials/footer.html" %}
     </div>
 </main>
+{% endblock %}
+{% block js %}
+<script src="{% static 'js/stars.js' %}"></script>
 {% endblock %}
