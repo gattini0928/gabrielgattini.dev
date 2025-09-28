@@ -227,7 +227,7 @@ Gabriel Gattini
               <div class="line-1"></div>
               <div class="line-2"></div>
             </div>
-            <form action="{% url 'core:comment' %}" id="feedback-form" method="post">
+            <form action="{% url 'core:comment' %}" id="comment-form" method="post">
               {% csrf_token %}
               <label for="comment" class="gradient-text">{% trans "Comentário" %}</label>
               <textarea class="textarea js-textarea" name="content" id="comment"
@@ -357,7 +357,7 @@ Gabriel Gattini
                   <div class="line-1"></div>
                   <div class="line-2"></div>
                 </div>
-                <form action="{% url 'core:comment' %}" id="feedback-form" method="post">
+                <form action="{% url 'core:comment' %}" id="comment-form" method="post">
                   {% csrf_token %}
                   <label for="comment" class="gradient-text">{% trans "Comentário" %}</label>
                   <textarea class="textarea js-textarea" name="content" id="comment"
