@@ -116,7 +116,7 @@ def social_redirect(request):
 def login(request):
     activate(request.LANGUAGE_CODE)   
     login_form = LoginForm(request.POST or None)
-    if request.method == "POST": 
+    if request.method == "POST":
         if login_form.is_valid():
             user = login_form.get_user()
             remember_me = login_form.cleaned_data.get('remember_me')
