@@ -30,6 +30,8 @@ from threading import Thread
 from .utils.emails.emails import send_email_async
 from .utils.client_ip.get_client_ip import get_client_ip
 from .utils.regex_content.normalize import normalize_text_for_form
+from .utils.ratelimit_ip import key_ip_or_session
+from django_ratelimit.decorators import ratelimit
 import uuid
 from django.core.cache import cache
 from django.http import Http404
@@ -113,9 +115,13 @@ def social_redirect(request):
     return redirect(f"{reverse(target_view)}?next_page={next_page}&from_auth=1")
 
 @anonymous_required(redirect_to="core:homepage", session_flag="from_auth")
+@ratelimit(key=key_ip_or_session, rate='5/30m', method='POST', block=False)
 def login(request):
     activate(request.LANGUAGE_CODE)   
     login_form = LoginForm(request.POST or None)
+    if getattr(request, 'limited', False):
+        messages.error(request, _('Você tentou fazer login muitas vezes, tente novamente após 30 minutos'))
+        return render(request, 'core/pages/login.html', {'login_form': login_form, 'next_page':request.GET.get('next_page')})
     if request.method == "POST":
         if login_form.is_valid():
             user = login_form.get_user()
