@@ -382,7 +382,8 @@ def bug(request):
                 request.session["anon_bug_ids"] = recent_bug_ids
 
             subject = f"🐞 Novo Bug Reportado por {request.user.username if request.user.is_authenticated else 'Anônimo'}"
-            message = f"Descrição do Bug:\n\n{bug.content.replace("", " ")}"
+            content = (bug.content or '').strip()
+            message = f"Descrição do Bug:\n\n{content}"
 
             # destinatário como lista; tenta pegar da env, senão usa DEFAULT_FROM_EMAIL
             recipient = os.getenv("EMAIL_HOST_USER") or settings.DEFAULT_FROM_EMAIL
@@ -495,7 +496,7 @@ def comment(request):
     subject = f"📰 Novo Comentário feito por {request.user.username if request.user.is_authenticated else 'Anônimo'}"
     message = f"Comentário:\n\n{comment.content}"
     recipient = os.getenv('EMAIL_HOST_USER') or settings.DEFAULT_FROM_EMAIL
-    to = [recipient]
+    to = [recipient] 
     email = EmailMultiAlternatives(subject=subject, body=message, from_email=settings.DEFAULT_FROM_EMAIL, to=to)
     t = Thread(target=send_email_async, args=(email,))
     t.daemon = True
