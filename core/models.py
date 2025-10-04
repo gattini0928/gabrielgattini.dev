@@ -110,7 +110,7 @@ class Feedback(models.Model):
 
     def __str__(self):
         user_str = self.user.username if self.user else 'Anonymous'
-        return f'{user_str} - {self.project.name} {self.rating}'
+        return f'{user_str} - {self.project.name_pt} {self.rating}'
 
 class Technology(models.Model):
     name = models.CharField(max_length=50)

@@ -18,8 +18,8 @@ Gabriel Gattini
   <!-- Seção Projetos -->
   <section class="container" id="projects">
     <h2 class="gradient-text">{% trans "Projetos" %}</h2>
+    {% if projects %}
     <div class="cards">
-      {% if projects %}
       {% for project in projects %}
       {% if project.status %}
       <div class="card">
