@@ -120,6 +120,9 @@ def login(request):
     activate(request.LANGUAGE_CODE)   
     login_form = LoginForm(request.POST or None)
     if getattr(request, 'limited', False):
+        # Celery para email aqui
+        ip = request.META.get("REMOTE_ADDR")
+        logger.warning("Rate limit no login:", extra={"ip":ip, "path":request.path})
         messages.error(request, _('Você tentou fazer login muitas vezes, tente novamente após 30 minutos'))
         return render(request, 'core/pages/login.html', {'login_form': login_form, 'next_page':request.GET.get('next_page')})
     if request.method == "POST":
@@ -138,10 +141,18 @@ def login(request):
             return redirect(f"{reverse('core:login')}?next_page={reverse('core:homepage')}") # &from_auth=1
     return render(request, 'core/pages/login.html', {'login_form':login_form, 'next_page': request.GET.get('next_page')}) 
 
+@ratelimit(key=key_ip_or_session, rate='3/h', method='POST', block=False)
 @anonymous_required(redirect_to="core:homepage", session_flag="from_auth")
 def signup(request):
     signup_errors = {}
     signup_form = SignUpForm(request.POST or None)
+    if getattr(request, 'limited', False):
+        # Celery para email aqui
+        ip = request.META.get("REMOTE_ADDR")
+        logger.warning("Rate limit no signup:", extra={"ip":ip, "path":request.path})
+        messages.error(request, _('Você tentou criar muitas contas, tente novamente após 1 hora'))
+        return render(request, 'core/pages/signup.html', {'signup_form':signup_form,
+        'signup_errors':signup_errors, 'next_page': request.GET.get('next_page')})
     if request.method == "POST":
         if signup_form.is_valid():
             user = signup_form.save(commit=False)
@@ -158,8 +169,14 @@ def signup(request):
     return render(request, 'core/pages/signup.html', {'signup_form':signup_form,
         'signup_errors':signup_errors, 'next_page': request.GET.get('next_page')})
 
+@ratelimit(key=key_ip_or_session, rate='3/h', method='POST', block=False)
 def forgot_password(request):
     activate(request.LANGUAGE_CODE)
+    if getattr(request, 'limited', False):
+        ip = request.META.get("REMOTE_ADDR")
+        logging.warning("Rate limit no esqueci minha senha", extra={"ip":ip, "path":request.path})
+        messages.error(_("Você solicitou a troca de senha muitas vezes, tente novamente mais tarde"))
+        return render(request, 'core/forms/forgot_password.html')
     if request.method == 'POST':
         email = request.POST.get('email', '').strip()
         user = User.objects.filter(email=email).first()
@@ -187,8 +204,14 @@ def forgot_password(request):
             return redirect("core:forgot_password")
     return render(request, 'core/forms/forgot_password.html')
 
+@ratelimit(key=key_ip_or_session, rate='3/h', method='POST', block=False)
 def reset_password(request, uidb64, token):
     activate(request.LANGUAGE_CODE)
+    if getattr(request, 'limited', False):
+        ip = request.META.get("REMOTE_ADDR")
+        logging.warning("Rate limit no reset de senha", extra={"ip":ip, "path":request.path})
+        messages.error(_("Você tentou a trocar sua senha muitas vezes, tente novamente mais tarde"))
+        return render(request, 'core/forms/reset_password.html', {"form_errors":form_errors, "form":form})
     try:
         uid = force_str(urlsafe_base64_decode(uidb64))
         user = User.objects.get(pk=uid)
@@ -216,8 +239,14 @@ def password_reseted(request):
     return render(request, "core/forms/password_reseted.html")
 
 #Implementar Cache
+@ratelimit(key=key_ip_or_session, rate='5/h', method='POST', block=False)
 def project(request, project_id, slug):
     activate(request.LANGUAGE_CODE)
+    if getattr(request, 'limited', False):
+        ip = request.META.get("REMOTE_ADDR")
+        logging.warning(f"Rate limit no projeto {project_id}", extra={"ip":ip, "path":request.path})
+        messages.error(_("Você enviar muitos feedbacks de uma vez, tente novamente mais tarde"))
+        return redirect("core:project", project_id=project_id, slug=slug)
     project = Project.get_by_id_and_lang_slug(project_id, slug)
     first_error = None
     feedback_form = FeedbackProjectForm()
@@ -335,8 +364,14 @@ def project(request, project_id, slug):
         'form_errors': form_errors,
     })
 
+@ratelimit(key=key_ip_or_session, rate='5/h', method='POST', block=False)
 def bug(request):
     activate(request.LANGUAGE_CODE)
+    if getattr(request, 'limited', False):
+        ip = request.META.get("REMOTE_ADDR")
+        logging.warning("Rate limit para bug", extra={"ip":ip, "path":request.path})
+        messages.error(_("Você tentou reportar um bug muitas vezes, tente novamente mais tarde"))
+        return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
     if request.method == 'POST':
         form = BugForm(request.POST)
         if form.is_valid():
@@ -430,8 +465,14 @@ def bug(request):
         form = BugForm()
     return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
 
+@ratelimit(key=key_ip_or_session, rate='5/h', method='POST', block=False)
 def comment(request):
     activate(request.LANGUAGE_CODE)
+    if getattr(request, 'limited', False):
+        ip = request.META.get("REMOTE_ADDR")
+        logging.warning("Rate limit para comentario", extra={"ip":ip, "path":request.path})
+        messages.error(_("Você tentou enviar muitos comentários, tente novamente mais tarde"))
+        return render(request, 'core/forms/forgot_password.html')
     if request.method != 'POST':
         return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
 
