@@ -882,3 +882,24 @@ msgstr "Buy me a coffee!"
 
 msgid "Abra seu app do banco e escaneie ou"
 msgstr "Open your banking app and scan or"
+
+msgid "Você tentou fazer login muitas vezes, tente novamente após 30 minutos"
+msgstr "You tried to log in too many times, please try again after 30 minutes"
+
+msgid "Você tentou criar muitas contas, tente novamente após 1 hora"
+msgstr "You tried to create too many accounts, please try again after 1 hour"
+
+msgid "Você solicitou a troca de senha muitas vezes, tente novamente mais tarde"
+msgstr "You requested a password reset too many times, please try again later"
+
+msgid "Você tentou a trocar sua senha muitas vezes, tente novamente mais tarde"
+msgstr "You tried to change your password too many times, please try again later"
+
+msgid "Você enviou muitos feedbacks de uma vez, tente novamente mais tarde"
+msgstr "You sent too many feedbacks at once. Please try again later"
+
+msgid "Você tentou reportar um bug muitas vezes, tente novamente mais tarde"
+msgstr "You tried to report a bug too many times, please try again later."
+
+msgid "Você tentou enviar muitos comentários, tente novamente mais tarde"
+msgstr "You tried to submit too many comments, please try again later"

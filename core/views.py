@@ -245,7 +245,7 @@ def project(request, project_id, slug):
     if getattr(request, 'limited', False):
         ip = request.META.get("REMOTE_ADDR")
         logging.warning(f"Rate limit no projeto {project_id}", extra={"ip":ip, "path":request.path})
-        messages.error(_("Você enviar muitos feedbacks de uma vez, tente novamente mais tarde"))
+        messages.error(_("Você enviou muitos feedbacks de uma vez. Tente novamente mais tarde"))
         return redirect("core:project", project_id=project_id, slug=slug)
     project = Project.get_by_id_and_lang_slug(project_id, slug)
     first_error = None

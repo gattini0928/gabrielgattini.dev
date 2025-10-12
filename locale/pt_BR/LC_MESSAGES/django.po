@@ -435,7 +435,6 @@ msgstr "Nenhuma atualização no momento"
 msgid "Expired Link"
 msgstr "Link Expirado"
 
-
 msgid "Click on the button below to reset your password:"
 msgstr "Clique no botão abaixo para redefinir sua senha:"
 
@@ -768,4 +767,25 @@ msgstr "Me ajude com um cafézinho!"
 
 msgid "Open your banking app and scan or"
 msgstr "Abra seu app do banco e escaneie ou"
+
+msgid "You tried to log in too many times, please try again after 30 minutes"
+msgstr "Você tentou fazer login muitas vezes, tente novamente após 30 minutos"
+
+msgid "You tried to create too many accounts, please try again after 1 hour"
+msgstr "Você tentou criar muitas contas, tente novamente após 1 hora"
+
+msgid "You requested a password reset too many times, please try again later"
+msgstr "Você solicitou a troca de senha muitas vezes, tente novamente mais tarde"
+
+msgid "You tried to change your password too many times, please try again later"
+msgstr "Você tentou a trocar sua senha muitas vezes, tente novamente mais tarde"
+
+msgid "You sent too many feedbacks at once. Please try again later"
+msgstr "Você enviou muitos feedbacks de uma vez, tente novamente mais tarde"
+
+msgid "You tried to report a bug too many times, please try again later."
+msgstr "Você tentou reportar um bug muitas vezes, tente novamente mais tarde"
+
+msgid "You tried to submit too many comments, please try again later"
+msgstr "Você tentou enviar muitos comentários, tente novamente mais tarde"
 
