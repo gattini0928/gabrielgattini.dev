@@ -25,7 +25,9 @@ Gabriel Gattini
       <div class="card">
         <h4 class="container-blur">{{project.name_translated}}</h4>
         <div class="card-img">
-          <a href="{% url 'core:project' project.id project.slug_translated  %}"><img class="project-image" src="{{project.thumbnail.url}}" alt="{% trans 'Imagem do Projeto' %}" loading="lazy"></a>
+          <a href="{% url 'core:project' project.id project.slug_translated  %}">
+            <div class="img-skeleton" aria-hidden="true"></div>
+            <img class="project-image lazy-img" data-src="{{project.thumbnail.url}}" alt="{% trans 'Imagem do Projeto' %}" loading="lazy"></a>
         </div>
         <div class="card-content">
           <div class="technologies">
@@ -60,7 +62,8 @@ Gabriel Gattini
         <span class="text-grey">{% trans "Em Desenvolvimento!" %}</span>
         <h4 class="container-blur">{{project.name_translated}}</h4>
         <div class="card-img">
-          <img class="project-image" src="{{project.thumbnail.url}}" alt="{% trans 'Imagem do Projeto' %}">
+          <div class="img-skeleton" aria-hidden="true"></div>
+          <img class="project-image lazy-img" data-src="{{project.thumbnail.url}}" alt="{% trans 'Imagem do Projeto' %}">
         </div>
         <div class="card-content">
           <div class="technologies">
@@ -98,12 +101,12 @@ Gabriel Gattini
   <section class="container" id="aboutme">
     <h2 class="gradient-text">{% trans 'Sobre Mim' %}</h2>
     <div class="video-wrapper">
-        <div class="video-container">
-          <div class="video-skeleton" id="video-skeleton">
+        <div class="video-container" id="video-skeleton" aria-busy="false">
+          <div class="video-skeleton" role="status" aria-hidden="true">
             <div class="skeleton-thumbnail"></div>
-            <div class="skeleton-play-button"></div>
-          </div>
-          <iframe class="aboutme-video" src="https://www.youtube.com/embed/_gMspY_WI5s" title="YouTube video player"
+            <button class="skeleton-play-button" aria-label="{% trans 'Reproduzir vídeo' %}"></button>
+          </div> 
+          <iframe class="aboutme-video" data-src="https://www.youtube.com/embed/_gMspY_WI5s" title="YouTube video player"
             frameborder="0"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy">

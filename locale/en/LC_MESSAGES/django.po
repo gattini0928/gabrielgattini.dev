@@ -903,3 +903,10 @@ msgstr "You tried to report a bug too many times, please try again later."
 
 msgid "Você tentou enviar muitos comentários, tente novamente mais tarde"
 msgstr "You tried to submit too many comments, please try again later"
+
+msgid "Reproduzir vídeo"
+msgstr "Play video"
+
+msgid "Imagem indisponível"
+msgstr "Image unavailable"
+

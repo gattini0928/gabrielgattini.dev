@@ -789,3 +789,9 @@ msgstr "Você tentou reportar um bug muitas vezes, tente novamente mais tarde"
 msgid "You tried to submit too many comments, please try again later"
 msgstr "Você tentou enviar muitos comentários, tente novamente mais tarde"
 
+msgid "Play video"
+msgstr "Reproduzir vídeo"
+
+msgid "Image unavailable"
+msgstr "Imagem indisponível"
+
