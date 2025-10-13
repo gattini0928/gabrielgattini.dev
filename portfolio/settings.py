@@ -271,7 +271,7 @@ LOGGING = {
     'disable_existing_loggers': False,
     'formatters': {
         'verbose': {
-            'format': '[{asctime}] {levelname} {name} {message}',
+            'format': '[{asctime}]:{levelname} - {name} - {module}.py (line {lineno:d}). {message}',
             'style': '{',
         },
     },
@@ -283,7 +283,7 @@ LOGGING = {
             'stream': 'ext://sys.stdout',
         },
         'file': {
-            'level': 'ERROR',
+            'level': 'WARNING',
             'class': 'logging.FileHandler',
             'filename': os.path.join(LOG_DIR, 'errors.log'),
             'formatter': 'verbose',
@@ -295,7 +295,7 @@ LOGGING = {
         },
     },
     'loggers': {
-        '': {  # root logger
+        '': { 
             'handlers': ['console', 'file', 'mail_admins'],
             'level': 'INFO',
             'propagate': True,

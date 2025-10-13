@@ -45,6 +45,7 @@ logger = logging.getLogger(__name__)
 load_dotenv()
 
 def homepage(request):
+    # logger.error("Testando Erro")
     activate(request.LANGUAGE_CODE)
     projects = Project.objects.all()
     user_notifications = []
@@ -792,6 +793,7 @@ def logout(request):
     messages.info(request, _('%(username)s você foi deslogado com sucesso')
                       % {'username': user.username})
     return redirect("core:login")
+
 
 
 # Testes de paginas de erro

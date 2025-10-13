@@ -14,12 +14,12 @@ if DEBUG:
     log_file = log_directory / 'email_error.log'
     handler = logging.handlers.RotatingFileHandler(
         filename=str(log_file),
-        maxBytes=5 * 1024 * 1024,  # 5 MB por arquivo
+        maxBytes=5 * 1024 * 1024, 
         backupCount=3,
         encoding='utf-8'
     )
 else:
-    handler = logging.StreamHandler()  # stdout
+    handler = logging.StreamHandler()
 
 formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
 handler.setFormatter(formatter)
@@ -28,8 +28,7 @@ logger = logging.getLogger('email')
 logger.setLevel(logging.DEBUG if DEBUG else logging.INFO)
 if not logger.handlers:
     logger.addHandler(handler)
-    logger.propagate = False  # evita duplicar mensagens caso o root logger também tenha handler
-
+    logger.propagate = False
 
 def send_email_async(email_message):
     try:
