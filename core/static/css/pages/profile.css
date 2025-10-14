@@ -800,6 +800,7 @@ border-radius: 0.2rem;
     gap: 1.5rem;
     justify-content: center;
     flex-direction: column;
+    margin: 0 auto;
 }
 
 @media(min-width:480px) {
@@ -856,6 +857,7 @@ border-radius: 0.2rem;
   }
 
   .footer-bug-comment {
+    width: 50%;
     flex-direction: row;
 }
 }

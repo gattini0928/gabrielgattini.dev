@@ -229,7 +229,7 @@ footer {
 
 @media(min-width: 768px) {
   footer{
-    max-width: 1400px;
+    max-width: 600px;
     width: 100%;
   }
 
