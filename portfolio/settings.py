@@ -237,7 +237,6 @@ AUTO_LOGOUT = {'IDLE_TIME':1800, 'REDIRECT_TO_LOGIN_IMMEDIATELY':True,
 'MESSAGE': _('Para sua segurança sessão expirou após 30 minutos, faça login novamente para continuar')}
 # Logout após 30 minutos
 
-
 CACHES = {
     "default": {
         "BACKEND": "django_redis.cache.RedisCache",

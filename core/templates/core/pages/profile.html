@@ -110,7 +110,7 @@
 
   <!-- Feedbacks -->
   <h3 class="gradient-text">{% trans "Seus Feedbacks" %}</h3>
-  <div class="container-feedbacks">
+  <div class="container-feedbacks" id="container-feedbacks">
     {% if feedbacks %}
     {% for feedback in feedbacks %}
       <div class="feedbacks">
@@ -132,7 +132,7 @@
           <form action="{% url 'core:update_feedback' feedback.id %}" method="post">
             {% csrf_token %}
             <div class="textarea-wrapper">
-              <textarea class="textarea js-textarea" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ feedback.content|escape }}</textarea>
+              <textarea class="textarea js-textarea feedback-item {% if forloop.counter > 3 %} extra {% endif %}" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ feedback.content|escape }}</textarea>
               <div class="js-char-count">0 / 2000</div>
                 {% if feedback_form.content.errors %}
                   <div class="form-error">{{ feedback_form.content.errors.0 }}</div>
@@ -161,25 +161,22 @@
         </div>
       </div>
     {% endfor %}
-    <div class="load-more-and-less">
-      {% if comments|length > 3%}
-      <button type="button">Ver mais</button>
-      {% else %}
-        <button type="button">Ver menos</button>
-      {% endif %}
-    </div>
+    {% if feedbacks|length > 3 %}
+      <button type="button" class="show-more">Ver mais</button>
+      <button type="button" class="show-less" style="display:none">Ver menos</button>
+    {% endif %}
     {% else %}
       <div class="span-profile-emoji">{% trans "Você ainda não publicou nenhum feedback ou removeu todos" %} <img src="{% static 'images/grimacing.png' %}" alt="emoji"></div>
     {% endif %}
   </div>
   <h3 class="gradient-text">{% trans "Seus Comentários" %}</h3>
-    <div class="container-feedbacks">
+    <div class="container-comments" id="container-comment">
     {% if comments %}
     {% for comment in comments %}
-      <div class="feedbacks">
-        <div class="feedback">
-          <div class="feedback-info">
-            <div class="feedback-date">
+      <div class="comments">
+        <div class="comment">
+          <div class="comment-info">
+            <div class="comment-date">
               <i class="fa-solid fa-calendar"></i>
                 <span>{% trans "Data" %}:</span>
               </div>
@@ -188,27 +185,27 @@
             {% else %}
             <span>{{ comment.created_at|date:"m/d/Y" }}</span>
             {% endif %}
-            <span class="feedback-type">{% trans "Comentário" %}</span>
+            <span class="comment-type">{% trans "Comentário" %}</span>
           </div>
-          <div class="form-feedback">
+          <div class="form-comment">
             <form action="{% url 'core:update_comment' comment.id %}" method="post">
               {% csrf_token %}
               <div class="textarea-wrapper">
-                <textarea class="textarea js-textarea" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ comment.content|escape }}</textarea>
+                <textarea class="textarea js-textarea comment-item {% if forloop.counter > 3 %} extra{% endif %}" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ comment.content|escape }}</textarea>
                 <div class="js-char-count">0 / 2000</div>
                 {% if comment_form.content.errors %}
                   <div class="form-error">{{ comment_form.content.errors.0 }}</div>
                 {% endif %}
               </div>
             </form>
-          <div class="form-feedback-btn-wrapper">
+          <div class="form-comment-btn-wrapper">
               <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}">
                 <i class="fa-solid fa-pen-to-square"></i>
               </button>
               <button type="button" class="btn-remove" id="trash-icon" data-text="{% trans 'Remover' %}">
                 <i class="fa-solid fa-trash"></i>
               </button>
-              <div class="container-remove-feedback">
+              <div class="container-remove-comment">
                 <form action="{% url 'core:delete_comment' comment.id %}" method="post" class="remove-content-form">
                   {% csrf_token %}
                   <p class="p-form-remove">{% trans "Tem certeza que deseja remover esse comentário?" %}</p>
@@ -222,15 +219,10 @@
         </div>
       </div>
     {% endfor %}
-    <div class="load-more-and-less">
-      {% if comments|length > 3 %}
-        <button type="button">Ver mais</button>
-        <button type="button" style="{display:none}">Ver menos</button>
-      {% else %}
-        <button type="button" style="{display:none}">Ver mais</button>
-        <button type="button">Ver menos</button>
-      {% endif %}
-    </div>
+    {% if comments|length > 3 %}
+      <button id="show-more" type="button" class="show-more">Ver mais</button>
+      <button id="show-less" type="button" class="show-less" style="display:none">Ver menos</button>
+    {% endif %}
     {% else %}
       <div class="span-profile-emoji">{% trans "Você ainda não publicou nenhum comentário ou removeu todos" %} <img src="{% static 'images/grimacing.png' %}" alt="emoji"></div>
     {% endif %}
@@ -243,5 +235,6 @@
 
 {% block js %}
 <script src="{% static 'js/forms.js' %}" defer></script>
+<script src="{% static 'js/loadMore.js' %}"></script>
 {% endblock %}
 {% endblock %}

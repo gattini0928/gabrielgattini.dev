@@ -234,12 +234,12 @@ h3 {
   margin: 0 auto;
 }
 
-.feedback-type, .feedback-date {
+.feedback-type, .feedback-date, .comment-date {
   font-size: 1.4rem;
   color: var(--text-color);
 }
 
-.feedbacks {
+.feedbacks, .comments {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -251,7 +251,7 @@ h3 {
   flex-wrap: wrap;
 }
 
-.feedback {
+.feedback, .comment {
   position: relative;
   display: flex;
   align-items: center;
@@ -265,14 +265,14 @@ h3 {
   margin: 0 auto;
 }
 
-.feedback-date {
+.feedback-date, .comment-date {
   display: flex;
   align-items: center;
   gap: 0.5rem;
   justify-content: center;
 }
 
-.feedback-date i {
+.feedback-date i, .comment-date i {
   color: var(--python-yellow);
 }
 
@@ -295,7 +295,7 @@ h3 {
   height: 2rem;
 }
 
-.feedback-info {
+.feedback-info, .comment-info {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -305,12 +305,12 @@ h3 {
   height: auto;
 }
 
-.feedback-info span {
+.feedback-info span, .comment-info span {
   font-size: 1.4rem;
   color: var(--text-color);
 }
 
-.form-feedback {
+.form-feedback, .form-comment {
   position: relative;
   display: flex;
   align-items: center;
@@ -324,7 +324,13 @@ h3 {
   background-color: var(--bg-primary);
 }
 
-.form-feedback-btn-wrapper {
+.feedback-item.extra, .comment-item.extra { 
+  display: none; 
+}
+.container-feedbacks.expanded .feedback-item.extra { display: flex; }
+.container-comment.expanded .comment-item.extra { display: flex; }
+
+.form-feedback-btn-wrapper, .form-comment-btn-wrapper {
   position: relative;
   display: flex;
   align-items: center;
@@ -333,24 +339,29 @@ h3 {
   margin-top: 2rem;
 }
 
-.form-feedback-btn-wrapper .fa-pen-to-square, .fa-trash {
+.form-feedback-btn-wrapper .fa-pen-to-square, .fa-trash,
+.form-comment-btn-wrapper .fa-pen-to-square, .fa-trash {
   cursor: pointer;
   margin-right: 1rem;
   font-size: 1.8rem;
   transition: all 0.3s ease-in-out;
 }
-.form-feedback-btn-wrapper .fa-pen-to-square {
+.form-feedback-btn-wrapper .fa-pen-to-square,
+.form-comment-btn-wrapper .fa-pen-to-square {
   color: rgba(81, 141, 250, 0.90);
 }
 
-.form-feedback-btn-wrapper .fa-trash {
+.form-feedback-btn-wrapper .fa-trash,
+.form-comment-btn-wrapper .fa-trash {
   color: rgba(218, 40, 40, 0.9);
 } 
-.form-feedback-btn-wrapper .fa-pen-to-square:hover {
+.form-feedback-btn-wrapper .fa-pen-to-square:hover,
+.form-comment-btn-wrapper .fa-pen-to-square:hover {
   color: rgba(119, 166, 252, 0.9);
 }
 
-.form-feedback-btn-wrapper .fa-trash:hover {
+.form-feedback-btn-wrapper .fa-trash:hover,
+.form-comment-btn-wrapper .fa-trash:hover {
   color: rgba(224, 75, 75, 0.906);
 } 
 
@@ -546,7 +557,7 @@ border: var(--border-light);
 opacity: 1;
 }
 
-.container-remove-feedback {
+.container-remove-feedback, .container-remove-comment {
   display: none;
   position: absolute;
   top: 0;
@@ -805,7 +816,8 @@ border-radius: 0.2rem;
     font-size: 1.6rem;
   }
 
-  .form-feedback-btn-wrapper .fa-pen-to-square, .fa-trash {
+  .form-feedback-btn-wrapper .fa-pen-to-square, .fa-trash,
+  .form-comment-btn-wrapper .fa-pen-to-square, .fa-trash {
   font-size: 2rem;
 }
 }
@@ -832,7 +844,7 @@ border-radius: 0.2rem;
     font-size: 1.6rem;
   }
 
-  .form-feedback {
+  .form-feedback, .form-comment {
     flex-direction: row;
     gap: 2rem;
     align-items: center;
