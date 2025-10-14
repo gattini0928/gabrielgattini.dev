@@ -910,3 +910,9 @@ msgstr "Play video"
 msgid "Imagem indisponível"
 msgstr "Image unavailable"
 
+msgid "Foto de perfil"
+msgstr "Profile picture"
+
+msgid "Foto de perfil padrão"
+msgstr "Default profile picture"
+

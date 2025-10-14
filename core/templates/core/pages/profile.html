@@ -24,9 +24,9 @@
       {% csrf_token %}
       <div class="img-wrapper">
         {% if user.profile_picture and user.profile_picture.url %}
-          <img id="profile-img" src="{{ user.profile_picture.url }}" alt="Foto de perfil">
+          <img id="profile-img" src="{{ user.profile_picture.url }}" alt="{% trans 'Foto de perfil' %}">
         {% else %}
-          <img id="profile-img" src="{% static 'images/default.jpg' %}" alt="Foto de perfil padrão">
+          <img id="profile-img" src="{% static 'images/default.jpg' %}" alt="{% trans 'Foto de perfil padrão' %}">
         {% endif %}
       </div>
       <div class="label-input-profile-form">
@@ -161,6 +161,13 @@
         </div>
       </div>
     {% endfor %}
+    <div class="load-more-and-less">
+      {% if comments|length > 3%}
+      <button type="button">Ver mais</button>
+      {% else %}
+        <button type="button">Ver menos</button>
+      {% endif %}
+    </div>
     {% else %}
       <div class="span-profile-emoji">{% trans "Você ainda não publicou nenhum feedback ou removeu todos" %} <img src="{% static 'images/grimacing.png' %}" alt="emoji"></div>
     {% endif %}
@@ -215,6 +222,15 @@
         </div>
       </div>
     {% endfor %}
+    <div class="load-more-and-less">
+      {% if comments|length > 3 %}
+        <button type="button">Ver mais</button>
+        <button type="button" style="{display:none}">Ver menos</button>
+      {% else %}
+        <button type="button" style="{display:none}">Ver mais</button>
+        <button type="button">Ver menos</button>
+      {% endif %}
+    </div>
     {% else %}
       <div class="span-profile-emoji">{% trans "Você ainda não publicou nenhum comentário ou removeu todos" %} <img src="{% static 'images/grimacing.png' %}" alt="emoji"></div>
     {% endif %}

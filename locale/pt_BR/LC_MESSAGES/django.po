@@ -795,3 +795,9 @@ msgstr "Reproduzir vídeo"
 msgid "Image unavailable"
 msgstr "Imagem indisponível"
 
+msgid "Profile picture"
+msgstr "Foto de perfil"
+
+msgid "Default profile picture"
+msgstr "Foto de perfil padrão"
+
