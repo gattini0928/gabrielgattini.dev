@@ -3,9 +3,10 @@
   <tr>
     <td>
       <h2 style="color: rgba(42, 79, 165, 1); font-size: 24px; font-weight: bold; margin-bottom: 16px;">
-        {% blocktrans with username=user.username %}
-          Obrigado {{ username }} por me ajudar com seu feedback! Vou guardar com carinho e sempre melhorar. Obrigado também por visitar meu site, sou muito grato 😄
+        {% blocktrans trimmed with username=request.user.username %}
+          Obrigado {{ username }} por me ajudar com seu feedback! Vou guardar com carinho e sempre melhorar. Obrigado também por visitar meu site, sou muito grato
         {% endblocktrans %}
+        😄
       </h2>
     </td>
   </tr>

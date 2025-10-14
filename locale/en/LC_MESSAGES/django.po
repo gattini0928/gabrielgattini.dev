@@ -712,8 +712,8 @@ msgstr "Empty Comment"
 msgid "Feedback sem conteúdo"
 msgstr "Feedback without content"
 
-msgid "Obrigado {{ username }} por me ajudar com seu feedback! Vou guardar com carinho e sempre melhorar. Obrigado também por visitar meu site, sou muito grato"
-msgstr "Thank you {{ username }} for helping me with your feedback! I will keep it safe and always improve. Thank you also for visiting my website, I am very grateful"
+msgid "Obrigado %(username)s por me ajudar com seu feedback! Vou guardar com carinho e sempre melhorar. Obrigado também por visitar meu site, sou muito grato"
+msgstr "Thank you %(username)sfor helping me with your feedback! I will keep it safe and always improve. Thank you also for visiting my website, I am very grateful"
 
 msgid "Se você recebeu este e-mail por engano, apenas ignore."
 msgstr "If you received this email by mistake, just ignore it."
@@ -727,8 +727,11 @@ msgstr "Your feedback makes all the difference and helps me improve my projects.
 msgid "Seu comentário significa muito para mim e me ajuda a evoluir tanto no lado profissional quanto no pessoal."
 msgstr "Your comment means a lot to me and helps me grow both professionally and personally."
 
-msgid "Obrigado {{ username }} por me reportar um bug no site! Você acabou de ajudar outros usuários, irei consertar o mais rápido possível. Obrigado também por visitar meu site, sou muito grato"
-msgstr "Thank you, {{ username }}, for reporting a bug on my site! You just helped other users, and I’ll fix it as soon as possible. Thanks also for visiting my site—I really appreciate it"
+msgid "Obrigado %(username)s por me reportar um bug no site! Você acabou de ajudar outros usuários, irei consertar o mais rápido possível. Obrigado também por visitar meu site, sou muito grato"
+msgstr "Thank you, %(username)s, for reporting a bug on my site! You just helped other users, and I’ll fix it as soon as possible. Thanks also for visiting my site—I really appreciate it"
+
+msgid "Obrigado %(username)s pelo seu comentário! Vou guardar com carinho e sempre trazer o melhor suporte. Obrigado também por visitar meu site, sou muito grato"
+msgstr "Thank you, %(username)s, for your comment! I’ll cherish it and always do my best to provide great support. Thank you also for visiting my website — I’m truly grateful."
 
 msgid "Já estou providenciando as medidas necessárias para consertar este bug."
 msgstr "I am already taking the necessary steps to fix this bug."
