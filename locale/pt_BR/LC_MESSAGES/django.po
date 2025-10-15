@@ -804,3 +804,9 @@ msgstr "Foto de perfil"
 msgid "Default profile picture"
 msgstr "Foto de perfil padrão"
 
+msgid "Maintenance"
+msgstr "Manutenção"
+
+msgid "Oops! The site is under maintenance — Gabriel is battling his own code"
+msgstr "Oops! O site está em manutenção, o Gabriel esta lutando contra seu próprio sistema"
+

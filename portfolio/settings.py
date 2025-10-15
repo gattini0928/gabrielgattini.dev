@@ -70,7 +70,6 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 
 MIDDLEWARE = [
-    'core.middleware.MaintenanceModeMiddleWare'
     'django.middleware.security.SecurityMiddleware',
     # 'whitenoise.middleware.WhiteNoiseMiddleware', #DEPLOY
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -83,10 +82,11 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'allauth.account.middleware.AccountMiddleware',
     'core.middleware.error_log.CustomErrorMiddleware',
+    'core.middleware.maintenance_page.MaintenanceModeMiddleware',
     'django_auto_logout.middleware.auto_logout',
 ]
 
-MAINTENANCE_MODE = os.getenv("MANTENANCE_MODE")
+MAINTENANCE_MODE = os.getenv("MANTENANCE_MODE", "False").lower() in ("1", "true", "yes")
 
 ADMINS = [
     ('Gabriel', os.getenv("EMAIL_HOST_USER")),
@@ -263,8 +263,6 @@ CACHES = {
 # SECURE_HSTS_PRELOAD = True
 # SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 
-import os
-
 LOG_DIR = os.path.join(BASE_DIR, "logs")
 os.makedirs(LOG_DIR, exist_ok=True)  # garante que exista
 
@@ -315,33 +313,3 @@ LOGGING = {
     },
 }
 
-# LOGGING = {
-#     'version': 1,
-#     'disable_existing_loggers': False,
-#     'formatters': {
-#         'verbose': {
-#             'format': '[{asctime}] {levelname} {name} {message}',
-#             'style': '{',
-#         },
-#     },
-#     'handlers': {
-#         'file': {
-#             'level': 'ERROR',
-#             'class': 'logging.FileHandler',
-#             'filename': os.path.join(BASE_DIR, 'logs/errors.log'),
-#             'formatter': 'verbose',
-#         },
-#         'mail_admins': {
-#             'level': 'ERROR',
-#             'class': 'django.utils.log.AdminEmailHandler',
-#             'include_html': True,
-#         },
-#     },
-#     'loggers': {
-#         'django': {
-#             'handlers': ['file', 'mail_admins'],
-#             'level': 'ERROR',
-#             'propagate': True,
-#         },
-#     },
-# }

@@ -166,7 +166,35 @@ color: rgb(225, 176, 52);
 .signature {
     width: 10rem;
     height: 5rem;
+    cursor: pointer;
 }
+
+.text-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;  
+  height: 100vh;          
+  margin: 0;
+  flex-direction: column;
+  padding: 2rem;
+}
+
+.signature-big {
+    width: 20rem;
+    height: 10rem;
+    cursor: pointer;
+}
+
+.maintenance-text {
+    display: flex;
+    font-size:1.8rem;
+    gap: 1rem;
+}
+
+.maintenance-text i {
+    margin-top: 0.5rem;
+}
+
 
 @media(min-width:380px) {
     .down {

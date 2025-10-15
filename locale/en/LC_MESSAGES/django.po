@@ -919,3 +919,10 @@ msgstr "Profile picture"
 msgid "Foto de perfil padrão"
 msgstr "Default profile picture"
 
+msgid "Manutenção"
+msgstr "Maintenance"
+
+msgid "Oops! O site está em manutenção, o Gabriel esta lutando contra seu próprio sistema"
+msgstr "Oops! The site is under maintenance — Gabriel is battling his own code"
+
+

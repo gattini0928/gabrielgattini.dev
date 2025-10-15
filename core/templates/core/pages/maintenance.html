@@ -8,5 +8,11 @@
 <link rel="stylesheet" href="{% static 'css/status_code/maintenance.css' %}">
 {% endblock %}
 {% block content %}
-    <h1>O Site esta em manutenção no momento, volte novamente mais tarde <i class="fa-solid fa-screwdriver-wrench"></h1>
+    <div class="text-container">
+         <a href="{% url 'core:homepage' %}"><img src="{% static 'images/signature.png' %}" alt="Brand Image" class="signature-big"></a>
+        <span class="maintenance-text">
+            {% trans "Oops! O site está em manutenção, o Gabriel esta lutando contra seu próprio sistema" %}
+            <i class="fa-solid fa-wrench"></i>
+        </span> 
+    </div>
 {% endblock %}
