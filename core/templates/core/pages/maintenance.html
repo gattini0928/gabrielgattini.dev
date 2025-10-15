@@ -1,0 +1,12 @@
+{% extends "core/partials/base.html" %}
+{% load static %}
+{% load i18n %}
+{% block title %} 
+{% trans 'Manutenção' %}
+{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/status_code/maintenance.css' %}">
+{% endblock %}
+{% block content %}
+    <h1>O Site esta em manutenção no momento, volte novamente mais tarde <i class="fa-solid fa-screwdriver-wrench"></h1>
+{% endblock %}

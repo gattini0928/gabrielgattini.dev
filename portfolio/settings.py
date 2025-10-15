@@ -70,6 +70,7 @@ SOCIALACCOUNT_PROVIDERS = {
 }
 
 MIDDLEWARE = [
+    'core.middleware.MaintenanceModeMiddleWare'
     'django.middleware.security.SecurityMiddleware',
     # 'whitenoise.middleware.WhiteNoiseMiddleware', #DEPLOY
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -84,6 +85,8 @@ MIDDLEWARE = [
     'core.middleware.error_log.CustomErrorMiddleware',
     'django_auto_logout.middleware.auto_logout',
 ]
+
+MAINTENANCE_MODE = os.getenv("MANTENANCE_MODE")
 
 ADMINS = [
     ('Gabriel', os.getenv("EMAIL_HOST_USER")),
