@@ -12,6 +12,7 @@ document.addEventListener("DOMContentLoaded", function() {
     const commentForms = document.querySelectorAll("#container-comment-mobile, #container-comment-desktop");
     const bugReportForms = document.querySelectorAll("#container-bug-report-mobile, #container-bug-report-desktop");
     const removeFeedbackForm = document.querySelectorAll(".container-remove-feedback");
+    const removeCommentForm = document.querySelectorAll(".container-remove-comment");
     
     const cancelBtns = document.querySelectorAll(".cancel-button-wrapper, .cancel-btn");
     const closeNotificationBtns = document.querySelectorAll(".patch-notes-btn");
@@ -22,6 +23,7 @@ document.addEventListener("DOMContentLoaded", function() {
         commentForms.forEach(form => form.style.display = "none");
         bugReportForms.forEach(form => form.style.display = "none");
         removeFeedbackForm.forEach(form => form.style.display = "none");
+        removeCommentForm.forEach(form => form.style.display = "none");
     }
 
     function closeNavbarMobile() {
@@ -76,8 +78,11 @@ document.addEventListener("DOMContentLoaded", function() {
             e.preventDefault();
             closeAllModals();
             const feedback = icon.closest(".feedback");
-            const modal = feedback?.querySelector(".container-remove-feedback");
-            if (modal) modal.style.display = "flex";
+            const comment = icon.closest(".comment");
+            const modalFeedback = feedback?.querySelector(".container-remove-feedback");
+            const modalComment = comment?.querySelector(".container-remove-comment");
+            const modal = modalFeedback ?? modalComment
+            if(modal) {modal.style.display = 'flex';}
         });
     });
 
