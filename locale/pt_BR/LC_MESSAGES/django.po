@@ -242,6 +242,9 @@ msgstr "Contato"
 msgid "Full Stack Developer"
 msgstr "Desenvolvedor Full Stack"
 
+msgid "Backend Developer"
+msgstr "Desenvolvedor Backend"
+
 msgid "Username"
 msgstr "Nome de usuário"
 

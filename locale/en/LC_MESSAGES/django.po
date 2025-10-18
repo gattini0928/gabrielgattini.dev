@@ -338,6 +338,9 @@ msgstr "Contact"
 msgid "Desenvolvedor Full Stack"
 msgstr "Full Stack Developer"
 
+msgid "Desenvolvedor Backend"
+msgstr "Backend Developer"
+
 #: .\core\templates\profile.html:50
 msgid "Username"
 msgstr "Nome de usuário"
