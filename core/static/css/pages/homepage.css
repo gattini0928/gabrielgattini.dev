@@ -80,6 +80,43 @@
   --a-notifation-hover: #1b1b1bd5;
 }
 
+:root[data-theme='ice'] {
+  --text-grey:rgb(30, 30, 30);
+  --text-grey-background: linear-gradient(rgba(118, 118, 118, 0.8), rgba(207, 232, 250, 0.60));
+  --text-grey-border-bottom:solid 2px rgb(79, 79, 79);
+  --text-grey-text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.20);
+  --background-contrast: linear-gradient(rgba(0,0,0,0.4), rgba(0, 0, 0, 0.20));
+  --background-contrast-border:solid 1px rgba(48, 48, 48, 0.3);
+  --container-text-background:rgb(208, 232, 249);
+  --text-shadow-text:2px 2px 4px rgba(255, 255, 255, 0.20);
+  --container-text-border:0.5px solid rgba(0, 0, 0, 0.50);
+  --project-img-card-border:solid 1px rgb(30,30,30);
+  --btn-form-hover:rgb(59, 59, 59);
+  --patch-notes-webkit-scrollbar-track: #e1e1e1;
+  --patch-notes-webkit-scrollbar-thumb: #151515;
+  --patch-notes-webkit-scrollbar-thumb-hover: #1b1b1b;
+  --patch-notes-hover: rgb(71, 71, 71);
+  
+}
+
+:root[data-theme='ice'] .paypal-key .fa-copy{
+  color: whitesmoke;
+}
+
+:root[data-theme='ice'] .a-projects{
+  color: rgb(247, 246, 246);
+}
+
+:root[data-theme='ice'] .btn, 
+:root[data-theme='ice'] .patch-notes-btn {
+  background-color: rgb(41, 41, 41);
+  color: whitesmoke;
+}
+
+:root[data-theme='ice'] .fa-copy {
+  color: #1b1b1b;
+}
+
 :root[data-theme="noir"] .aboutme-video {
   border: 1px solid var(--python-yellow);
 }

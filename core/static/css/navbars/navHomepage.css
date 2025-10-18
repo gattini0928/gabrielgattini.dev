@@ -38,6 +38,27 @@
   --header-scroll-box-shadow:0 6px 24px rgba(124, 124, 124, 0.10);
 }
 
+:root[data-theme="ice"] {
+  --python-blue: #171717;
+  --python-yellow: rgb(51, 50, 50);
+    --python-gradient-text: linear-gradient(
+    90deg,
+    rgb(17, 17, 17),
+    rgb(31, 31, 31),
+    #242424,
+    #2b2b2b
+  ); 
+  --nav-border: solid 1px rgb(30, 30, 30);
+  --nav-toggle-icons: rgb(30,30,30);
+  --header-scroll: rgb(231, 245, 255);
+  --header-scroll-border: 1px solid rgba(30, 30, 30, 0.50);
+  --header-scroll-box-shadow:0 6px 24px rgba(124, 124, 124, 0.10);
+}
+
+:root[data-theme='ice'] .themes {
+  background-color: rgb(207, 232, 250);
+}
+
 :root[data-theme='noir'] .language-form {
   border: 1px solid transparent;
 }
@@ -94,7 +115,7 @@ h1 {
   width: auto;
   padding: 1rem;
   justify-content: center;
-  z-index: 9999;         /* acima do canvas */
+  z-index: 9999;     
   align-items:center;
   position: fixed; 
   max-width: 900px;
@@ -341,7 +362,6 @@ h1 {
   background-clip: text; /* para navegadores que suportam sem prefixo */
   -webkit-text-fill-color: transparent;
   color: transparent; /* fallback */
-  /* font-weight: 600; */
 }
 
 .themes {

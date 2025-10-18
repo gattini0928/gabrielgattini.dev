@@ -34,20 +34,23 @@
   --python-yellow: rgb(51, 50, 50);
     --python-gradient-text: linear-gradient(
     90deg,
-    black,
+    rgb(17, 17, 17),
     rgb(31, 31, 31),
     #242424,
     #2b2b2b
   ); 
   --logo-color:rgb(29, 29, 29);
   --logo-second-color: #8e8e8e;
-  --bg-primary: white;
-  --text-color: #272727;
+  --bg-primary: rgb(231, 245, 255);
+  --text-color: #232323;
   --blur: backdrop-filter: blur(4px);
   --container-blur-bg: rgba(2, 9, 19, 0.50);
   --btn-bg-hover: rgba(3, 15, 66, 0.06);
   --transition-time: 360ms;
   --transition-ease: cubic-bezier(.2,.9,.2,1); 
+  --webkit-scrollbar-track: #e1e1e1;
+  --webkit-scrollbar-thumb: #151515;
+  --webkit-scrollbar-thumb-hover: #1b1b1b;
 }
 
 :root[data-theme="noir"] {
@@ -83,7 +86,6 @@
   --logo-second-color: #d12913;
 }
 
-/* ✅ Neon */
 :root[data-theme="neon"] {
   --logo-color:#0a5ca8;
   --logo-second-color:#b408a3;
@@ -94,7 +96,6 @@
   --transition-ease: cubic-bezier(.2,.9,.2,1); 
 }
 
-/* ✅ Fire */
 :root[data-theme="fire"] {
   --logo-color: #d70808;
   --logo-second-color:#fdbb3e;
@@ -105,7 +106,6 @@
   --transition-ease: cubic-bezier(.2,.9,.2,1); 
 }
 
-/* ✅ Ocean */
 :root[data-theme="ocean"] {
   --logo-color:#0b6fcb;
   --logo-second-color:#a0d9f7;
@@ -116,7 +116,6 @@
   --transition-ease: cubic-bezier(.2,.9,.2,1); 
 }
 
-/* ✅ Forest */
 :root[data-theme="forest"] {
   --logo-color:#074c1f;
   --logo-second-color:#07c46c;
