@@ -53,6 +53,28 @@
   --webkit-scrollbar-thumb-hover: #1b1b1b;
 }
 
+:root[data-theme="blood"] {
+  --python-blue: #5d0c0c;
+  --python-yellow: rgb(187, 24, 24);
+  --bg-primary: #0f0f0f;
+  --text-color: #a43636 !important;
+  --python-gradient-text: linear-gradient(
+    90deg,
+    #5d0c0c,
+    #831212,
+    #ad1a1a,
+    #c21919
+  ); 
+  --btn-bg-hover: rgba(3, 15, 66, 0.06);
+  --transition-time: 360ms;
+  --transition-ease: cubic-bezier(.2,.9,.2,1); 
+  --logo-color:#5d0c0c;
+  --logo-second-color: #d12913;
+  --webkit-scrollbar-track: #1d1d1d;
+  --webkit-scrollbar-thumb: #570505;
+  --webkit-scrollbar-thumb-hover: #820808;
+}
+
 :root[data-theme="noir"] {
   --python-blue: black;
   --python-yellow: rgb(246, 246, 246);
@@ -76,15 +98,6 @@
   --idle-warning-panel-border:solid 1px rgb(194, 194, 194);
 }
 
-:root[data-theme="blood"] {
-  --bg-primary: #0f0f0f;
-  --text-color: #ff6b6b;
-  --btn-bg-hover: rgba(3, 15, 66, 0.06);
-  --transition-time: 360ms;
-  --transition-ease: cubic-bezier(.2,.9,.2,1); 
-  --logo-color:#5d0c0c;
-  --logo-second-color: #d12913;
-}
 
 :root[data-theme="neon"] {
   --logo-color:#0a5ca8;
@@ -165,6 +178,7 @@ body {
 
 ::-webkit-scrollbar {
   width: 1.2rem;
+  border-radius: 0.5rem;
 }
 
 ::-webkit-scrollbar-track {

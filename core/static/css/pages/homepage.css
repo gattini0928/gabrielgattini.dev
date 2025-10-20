@@ -96,7 +96,36 @@
   --patch-notes-webkit-scrollbar-thumb: #151515;
   --patch-notes-webkit-scrollbar-thumb-hover: #1b1b1b;
   --patch-notes-hover: rgb(71, 71, 71);
-  
+}
+
+:root[data-theme="blood"] {
+  --text-grey:rgb(144, 144, 144);
+  --container-text-background:rgba(22, 2, 2, 0.20);
+  --textarea-focus:0px 0px 5px rgba(73, 4, 4, 0.40);
+  --project-img-card-border:solid 1px var(--python-blue);
+  --btn-form-hover:rgb(68, 11, 1);
+  --patch-notes-webkit-scrollbar-track: #1d1d1d;
+  --patch-notes-webkit-scrollbar-thumb: #570505;
+  --patch-notes-webkit-scrollbar-thumb-hover: #820808;
+  --patch-notes-hover: rgb(30, 26, 26);
+  --a-notifation-color: rgb(220, 42, 42);
+  --a-notifation-hover: rgb(30, 26, 26);
+}
+
+:root[data-theme="blood"] .a-projects:hover {
+  color: whitesmoke;
+}
+
+:root[data-theme="blood"]  .container-text { 
+  text-shadow: none;
+}
+
+:root[data-theme="blood"] .bold { 
+  color: rgba(187, 3, 3, 0.742);
+}
+
+:root[data-theme="blood"] .textarea { 
+  caret-color: rgb(247, 67, 67);
 }
 
 :root[data-theme='ice'] .paypal-key .fa-copy{
@@ -142,6 +171,11 @@
   border-color: var(--python-yellow);
   box-shadow: var(--textarea-focus);
 }
+
+:root[data-theme="blood"] h4 {
+  text-shadow: 1px 1px 2px rgba(69, 2, 2, 0.5) !important;
+}
+
 
 h1 {
   font-size: 2.2rem;
