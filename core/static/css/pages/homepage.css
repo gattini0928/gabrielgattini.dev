@@ -900,7 +900,7 @@ img {
   padding: 2rem;
   border-radius: 0.5rem;
   width: 30rem;
-  z-index: 9999;
+  z-index: 99999;
 }
 
 .container-comment[style*="flex"],
