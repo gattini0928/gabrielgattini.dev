@@ -149,6 +149,20 @@
   --a-notifation-color: rgb(220, 42, 42);
 }
 
+:root[data-theme='forest']{
+  --project-img-card-border:solid 1px var(--python-blue);
+  --bold:rgba(117, 250, 126, 0.838);
+  --container-text-background:rgba(1, 24, 4, 0.742);
+  --btn-form-hover:#00501c; 
+  --patch-notes-hover: #00501c;
+  --patch-notes-webkit-scrollbar-track:#022f16;
+  --patch-notes-webkit-scrollbar-thumb: #005641;
+  --patch-notes-webkit-scrollbar-thumb-hover: #016c51;
+  --a-notifation-hover: #00501c;
+  --a-notifation-color: var(--text-color);
+
+}
+
 :root[data-theme="blood"] .a-projects:hover {
   color: whitesmoke;
 }

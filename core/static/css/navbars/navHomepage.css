@@ -82,6 +82,13 @@
   --header-scroll-border: 1px solid rgba(255, 170, 86, 0.3);
 }
 
+:root[data-theme="forest"] {
+  --nav-border: solid 1px rgb(0, 90, 52);
+  --nav-toggle-icons: var(--python-yellow);
+  --header-scroll: var(--bg-primary);
+  --header-scroll-border: 1px solid rgba(86, 255, 106, 0.3);
+}
+
 :root[data-theme="blood"] .themes {
   box-shadow: 0px 2px 2px 0px rgba(75, 75, 75, 0.1);
 }

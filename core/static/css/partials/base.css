@@ -167,9 +167,20 @@
   --logo-second-color:#07c46c;
   --bg-primary: #041816;
   --text-color: #04a85c;
-    --btn-bg-hover: rgba(3, 15, 66, 0.06);
+    --python-blue: rgb(0, 86, 27);
+  --python-yellow: rgb(88, 253, 140);
+    --python-gradient-text: linear-gradient(
+    90deg,
+    rgb(1, 105, 34),
+    rgb(1, 135, 44),
+    rgb(54, 233, 110)
+  ); 
+  --btn-bg-hover: rgba(3, 15, 66, 0.06);
   --transition-time: 360ms;
-  --transition-ease: cubic-bezier(.2,.9,.2,1); 
+  --transition-ease: cubic-bezier(.2,.9,.2,1);
+  --webkit-scrollbar-track: #022f16;
+  --webkit-scrollbar-thumb: #005641;
+  --webkit-scrollbar-thumb-hover: #016c51; 
 }
 
 .logo-mask{
