@@ -627,7 +627,7 @@ img {
   max-width: 200px;
   width: 100%;
   margin: 0 auto;
-  z-index: 2;
+  z-index: 999;
 }
 
 .icons {
@@ -702,7 +702,7 @@ img {
   scroll-padding-top: 2rem;
   border-radius: 0.5rem;
   width: 30rem;
-  z-index: 99999;
+  z-index: 99999 !important;
   overflow-y: auto;
   max-height: 60vh;
 }
@@ -900,7 +900,7 @@ img {
   padding: 2rem;
   border-radius: 0.5rem;
   width: 30rem;
-  z-index: 99999;
+  z-index: 99999 !important;
 }
 
 .container-comment[style*="flex"],

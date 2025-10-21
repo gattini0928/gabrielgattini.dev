@@ -115,7 +115,7 @@ footer {
   flex-direction: column;
   gap: 1rem;
   padding: 1rem;
-  z-index: 999;
+  z-index: 3;
 }
 
 .container-icons {
