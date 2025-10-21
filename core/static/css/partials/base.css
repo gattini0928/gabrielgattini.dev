@@ -132,12 +132,23 @@
 
 :root[data-theme="ocean"] {
   --logo-color:#0b6fcb;
-  --logo-second-color:#a0d9f7;
-  --bg-primary: #043564;
+  --logo-second-color:#79ccf9;
+  --bg-primary:#011324 !important;
   --text-color: #5c9bf4;
+  --python-blue: rgb(167, 198, 255);
+  --python-yellow: rgb(72, 122, 246);
+    --python-gradient-text: linear-gradient(
+    90deg,
+    rgb(96, 140, 251),
+    rgb(118, 155, 250),
+    rgb(164, 189, 251)
+  ); 
     --btn-bg-hover: rgba(3, 15, 66, 0.06);
   --transition-time: 360ms;
-  --transition-ease: cubic-bezier(.2,.9,.2,1); 
+  --transition-ease: cubic-bezier(.2,.9,.2,1);  
+  --webkit-scrollbar-track: #0c214f;
+  --webkit-scrollbar-thumb: #01192f;
+  --webkit-scrollbar-thumb-hover: #02294d;
 }
 
 :root[data-theme="forest"] {

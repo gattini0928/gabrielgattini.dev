@@ -124,6 +124,18 @@
   --text-grey:rgb(224, 151, 252);
 }
 
+:root[data-theme="ocean"] {
+  --project-img-card-border:solid 1px var(--python-yellow);
+  --btn-form-hover:#1c55d18f; 
+  --patch-notes-hover: #1c55d18f;
+  --patch-notes-webkit-scrollbar-track:#0c214f;
+  --patch-notes-webkit-scrollbar-thumb: #01192f;
+  --patch-notes-webkit-scrollbar-thumb-hover: #02294d;
+  --container-text-background:#01192fab;
+  --a-notifation-hover: #142cc6;
+  --text-grey:rgb(190, 189, 190);
+}
+
 :root[data-theme="blood"] .a-projects:hover {
   color: whitesmoke;
 }

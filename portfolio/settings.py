@@ -236,7 +236,7 @@ SOCIALACCOUNT_ADAPTER = 'core.adapters.SocialAccountAdapter'
 RECAPTCHA_PUBLIC_KEY = os.getenv("RECAPTCHA_PUBLIC_KEY")
 RECAPTCHA_PRIVATE_KEY = os.getenv("RECAPTCHA_PRIVATE_KEY")
 
-AUTO_LOGOUT = {'IDLE_TIME':300, 'REDIRECT_TO_LOGIN_IMMEDIATELY':True,
+AUTO_LOGOUT = {'IDLE_TIME':60, 'REDIRECT_TO_LOGIN_IMMEDIATELY':True,
 'MESSAGE': _('Para sua segurança sessão expirou após 30 minutos, faça login novamente para continuar')}
 # Logout após 30 minutos
 
