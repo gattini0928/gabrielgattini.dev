@@ -70,9 +70,16 @@
 }
 
 :root[data-theme="ocean"] {
-  --nav-border: solid 1px rgb(4, 90, 143);
+  --nav-border: solid 1px rgb(4, 90, 143) !important;
   --nav-toggle-icons: var(--python-yellow);
   --header-scroll: var(--bg-primary);
+}
+
+:root[data-theme="fire"] {
+  --nav-border: solid 1px rgb(143, 32, 4);
+  --nav-toggle-icons: var(--python-yellow);
+  --header-scroll: var(--bg-primary);
+  --header-scroll-border: 1px solid rgba(255, 170, 86, 0.3);
 }
 
 :root[data-theme="blood"] .themes {
