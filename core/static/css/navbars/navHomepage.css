@@ -63,6 +63,12 @@
   --header-scroll-box-shadow:0 6px 24px rgba(124, 124, 124, 0.10);
 }
 
+:root[data-theme="neon"] {
+  --nav-border: solid 1px rgb(181, 41, 209);
+  --nav-toggle-icons: rgb(210, 27, 219);
+  --header-scroll: var(--bg-primary);
+}
+
 :root[data-theme="blood"] .themes {
   box-shadow: 0px 2px 2px 0px rgba(75, 75, 75, 0.1);
 }

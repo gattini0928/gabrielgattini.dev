@@ -874,8 +874,8 @@ msgstr "Not even close to the most talented, but the most dedicated and detail-o
 msgid "Tenho plena convicção da minha dedicação e comprometimento em tudo que faço."
 msgstr "I am fully confident in my dedication and commitment to everything I do."
 
-msgid "Link copiado!"
-msgstr "Link copied!"
+msgid "Link Copiado!"
+msgstr "Link Copied!"
 
 msgid "Copiar PIX"
 msgstr "Copy PIX"

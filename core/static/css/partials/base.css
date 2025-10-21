@@ -57,7 +57,7 @@
   --python-blue: #5d0c0c;
   --python-yellow: rgb(187, 24, 24);
   --bg-primary: #0f0f0f;
-  --text-color: #a43636 !important;
+  --text-color: #d27171 !important;
   --python-gradient-text: linear-gradient(
     90deg,
     #5d0c0c,
@@ -100,13 +100,24 @@
 
 
 :root[data-theme="neon"] {
+  --bg-primary: #010221 !important;
+  --python-blue: rgb(30, 90, 201);
+  --python-yellow: rgb(210, 27, 219);
+    --python-gradient-text: linear-gradient(
+    90deg,
+    #4615f8,
+    rgb(148, 19, 203),
+    rgb(215, 40, 224)
+  ); 
   --logo-color:#0a5ca8;
   --logo-second-color:#b408a3;
-  --bg-primary: #010221;
-  --text-color: #b408a3;
+  --text-color: #c04eb5 !important;
   --btn-bg-hover: rgba(3, 15, 66, 0.06);
   --transition-time: 360ms;
-  --transition-ease: cubic-bezier(.2,.9,.2,1); 
+  --transition-ease: cubic-bezier(.2,.9,.2,1);
+  --webkit-scrollbar-track: #10024b;
+  --webkit-scrollbar-thumb: #900482;
+  --webkit-scrollbar-thumb-hover: #b408a3;
 }
 
 :root[data-theme="fire"] {

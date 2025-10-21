@@ -112,11 +112,24 @@
   --a-notifation-hover: rgb(30, 26, 26);
 }
 
+:root[data-theme="neon"] {
+  --project-img-card-border:solid 1px #3d0cd1;
+  --btn-form-hover:#3d0cd18f; 
+  --patch-notes-hover: #3d0cd18f;
+  --patch-notes-webkit-scrollbar-track:#10024b;
+  --patch-notes-webkit-scrollbar-thumb: #900482;
+  --patch-notes-webkit-scrollbar-thumb-hover: #b408a3;
+  --container-text-background:rgba(27, 2, 92, 0.3);
+  --a-notifation-hover: #23067c8f;
+  --text-grey:rgb(224, 151, 252);
+}
+
 :root[data-theme="blood"] .a-projects:hover {
   color: whitesmoke;
 }
 
-:root[data-theme="blood"]  .container-text { 
+:root[data-theme="blood"]  .container-text,
+:root[data-theme="neon"]  .container-text { 
   text-shadow: none;
 }
 
