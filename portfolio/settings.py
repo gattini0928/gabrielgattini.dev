@@ -240,17 +240,17 @@ AUTO_LOGOUT = {'IDLE_TIME':1800, 'REDIRECT_TO_LOGIN_IMMEDIATELY':True,
 'MESSAGE': _('Para sua segurança sessão expirou após 30 minutos, faça login novamente para continuar')}
 # Logout após 30 minutos
 
-CACHES = {
-    "default": {
-        "BACKEND": "django_redis.cache.RedisCache",
-        "LOCATION": os.getenv('REDIS_URL', 'redis://127.0.0.1:6379/0'),
-        "OPTIONS": {
-            "CLIENT_CLASS": "django_redis.client.DefaultClient",
-            "CONNECTION_POOL_KWARGS": {"max_connections": 50, "retry_on_timeout": True},
-        },
-        "KEY_PREFIX": "portfolio",
-    }
-}
+# CACHES = {
+#     "default": {
+#         "BACKEND": "django_redis.cache.RedisCache",
+#         "LOCATION": os.getenv('REDIS_URL', 'redis://127.0.0.1:6379/0'),
+#         "OPTIONS": {
+#             "CLIENT_CLASS": "django_redis.client.DefaultClient",
+#             "CONNECTION_POOL_KWARGS": {"max_connections": 50, "retry_on_timeout": True},
+#         },
+#         "KEY_PREFIX": "portfolio",
+#     }
+# }
 # Verificar em Produção
 # SESSION_COOKIE_SECURE = True                # só em HTTPS True em production
 # CSRF_COOKIE_SECURE = True

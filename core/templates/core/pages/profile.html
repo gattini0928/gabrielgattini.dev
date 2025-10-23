@@ -129,7 +129,7 @@
           <span>{{ feedback.project }}</span>
           
           <div class="form-feedback">
-          <form action="{% url 'core:update_feedback' feedback.id %}" method="post">
+          <form id="update-comment-{{ comment.id }}" action="{% url 'core:update_feedback' feedback.id %}" method="post">
             {% csrf_token %}
             <div class="textarea-wrapper">
               <textarea class="textarea js-textarea feedback-item {% if forloop.counter > 3 %} extra {% endif %}" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ feedback.content|escape }}</textarea>
@@ -140,7 +140,7 @@
               </div>
           </form>
           <div class="form-feedback-btn-wrapper">
-              <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}">
+              <button type="submit" form="update-comment-{{ comment.id  }}" class="btn-update" data-text="{% trans 'Atualizar' %}" onclick="console.log('Update Feedback Button Clicked')">
                 <i class="fa-solid fa-pen-to-square"></i>
               </button>
               <button type="button" class="btn-remove" id="trash-icon" data-text="{% trans 'Remover' %}">
@@ -188,7 +188,7 @@
             <span class="comment-type">{% trans "Comentário" %}</span>
           </div>
           <div class="form-comment">
-            <form action="{% url 'core:update_comment' comment.id %}" method="post">
+            <form id="update-comment-{{ comment.id }}" action="{% url 'core:update_comment' comment.id %}" method="post">
               {% csrf_token %}
               <div class="textarea-wrapper">
                 <textarea class="textarea js-textarea comment-item {% if forloop.counter > 3 %} extra{% endif %}" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ comment.content|escape }}</textarea>
@@ -199,7 +199,7 @@
               </div>
             </form>
           <div class="form-comment-btn-wrapper">
-              <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}">
+              <button type="submit" form="update-comment-{{ comment.id }}" class="btn-update" data-text="{% trans 'Atualizar' %}" onclick="console.log('Update Comment Button Clicked')">
                 <i class="fa-solid fa-pen-to-square"></i>
               </button>
               <button type="button" class="btn-remove" id="trash-icon" data-text="{% trans 'Remover' %}">
