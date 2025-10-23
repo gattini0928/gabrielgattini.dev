@@ -127,12 +127,12 @@
             <span class="feedback-type gradient-text">{% trans "Projeto" %}:</span>
           </div>
           <span>{{ feedback.project }}</span>
-          
-          <div class="form-feedback">
-          <form id="update-comment-{{ comment.id }}" action="{% url 'core:update_feedback' feedback.id %}" method="post">
+      
+          <div class="form-feedback feedback-item {% if forloop.counter > 3 %} extra {% endif %}">
+          <form id="update-feedback-{{ feedback.id }}" action="{% url 'core:update_feedback' feedback.id %}" method="post">
             {% csrf_token %}
             <div class="textarea-wrapper">
-              <textarea class="textarea js-textarea feedback-item {% if forloop.counter > 3 %} extra {% endif %}" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ feedback.content|escape }}</textarea>
+              <textarea class="textarea js-textarea" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ feedback.content|escape }}</textarea>
               <div class="js-char-count">0 / 2000</div>
                 {% if feedback_form.content.errors %}
                   <div class="form-error">{{ feedback_form.content.errors.0 }}</div>
@@ -140,7 +140,7 @@
               </div>
           </form>
           <div class="form-feedback-btn-wrapper">
-              <button type="submit" form="update-comment-{{ comment.id  }}" class="btn-update" data-text="{% trans 'Atualizar' %}" onclick="console.log('Update Feedback Button Clicked')">
+              <button type="submit" form="update-feedback-{{ feedback.id  }}" class="btn-update" data-text="{% trans 'Atualizar' %}" onclick="console.log('Update Feedback Button Clicked')">
                 <i class="fa-solid fa-pen-to-square"></i>
               </button>
               <button type="button" class="btn-remove" id="trash-icon" data-text="{% trans 'Remover' %}">
@@ -187,11 +187,11 @@
             {% endif %}
             <span class="comment-type">{% trans "Comentário" %}</span>
           </div>
-          <div class="form-comment">
+          <div class="form-comment comment-item {% if forloop.counter > 3 %} extra{% endif %}">
             <form id="update-comment-{{ comment.id }}" action="{% url 'core:update_comment' comment.id %}" method="post">
               {% csrf_token %}
               <div class="textarea-wrapper">
-                <textarea class="textarea js-textarea comment-item {% if forloop.counter > 3 %} extra{% endif %}" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ comment.content|escape }}</textarea>
+                <textarea class="textarea js-textarea" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ comment.content|escape }}</textarea>
                 <div class="js-char-count">0 / 2000</div>
                 {% if comment_form.content.errors %}
                   <div class="form-error">{{ comment_form.content.errors.0 }}</div>

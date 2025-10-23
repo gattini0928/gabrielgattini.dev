@@ -324,11 +324,56 @@ h3 {
   background-color: var(--bg-primary);
 }
 
+.show-more, .show-less {
+  font-size: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+  padding: 1rem;
+  color: var(--python-blue);
+  margin: 1.2rem auto 0;
+  background-color: #081116;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  border: 1px solid var(--python-yellow);
+}
+
+.show-more:hover, .show-less:hover {
+  background-color: #0f1d27;
+}
+
 .feedback-item.extra, .comment-item.extra { 
   display: none; 
 }
-.container-feedbacks.expanded .feedback-item.extra { display: flex; }
-.container-comment.expanded .comment-item.extra { display: flex; }
+
+.container-feedbacks{
+  text-align: center;
+  padding: 2rem;
+  border-bottom: 1px solid var(--python-yellow);
+  border-radius: 0.5rem;
+}
+.container-feedbacks.expanded .feedback-item.extra { 
+  display: flex; 
+}
+.container-comments.expanded .comment-item.extra { 
+  display: flex; 
+}
+
+.feedbacks > .feedback > .feedback-item.extra { 
+  display: none !important;
+}
+.container-feedbacks.expanded .feedbacks > .feedback > .feedback-item.extra {
+  display: flex !important;
+}
+
+.comments > .comment > .comment-item.extra { 
+  display: none !important;
+}
+.container-comments.expanded .comments > .comment > .comment-item.extra {
+  display: flex !important;
+}
 
 .form-feedback-btn-wrapper, .form-comment-btn-wrapper {
   position: relative;

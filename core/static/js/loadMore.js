@@ -3,7 +3,7 @@ document.addEventListener('DOMContentLoaded', function () {
   const btnLesses = document.querySelectorAll('.show-less');
 
   if (!btnMores.length && !btnLesses.length) return;
-
+  
   function toggleButtonsForContainer(container, expanded) {
     if (!container) return;
     container.classList.toggle('expanded', expanded);
@@ -14,7 +14,7 @@ document.addEventListener('DOMContentLoaded', function () {
   btnMores.forEach(btn => {
     btn.addEventListener('click', () => {
       const feedbackContainer = btn.closest('.container-feedbacks');
-      const commentContainer = btn.closest('.container-comment');
+      const commentContainer = btn.closest('.container-comments');
       const container = feedbackContainer || commentContainer;
       toggleButtonsForContainer(container, true);
     });
@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', function () {
   btnLesses.forEach(btn => {
     btn.addEventListener('click', () => {
       const feedbackContainer = btn.closest('.container-feedbacks');
-      const commentContainer = btn.closest('.container-comment');
+      const commentContainer = btn.closest('.container-comments');
       const container = feedbackContainer || commentContainer;
       toggleButtonsForContainer(container, false);
       if (container) container.scrollIntoView({ behavior: 'smooth' });
