@@ -354,24 +354,21 @@ h3 {
   border-bottom: 1px solid var(--python-yellow);
   border-radius: 0.5rem;
 }
-.container-feedbacks.expanded .feedback-item.extra { 
-  display: flex; 
-}
-.container-comments.expanded .comment-item.extra { 
-  display: flex; 
-}
 
-.feedbacks > .feedback > .feedback-item.extra { 
-  display: none !important;
-}
-.container-feedbacks.expanded .feedbacks > .feedback > .feedback-item.extra {
+.feedback.collapsed .feedback-info,
+.feedback.collapsed > span,
+.feedback.collapsed .form-feedback { display: none !important; }
+
+.comment.collapsed .comment-info,
+.comment.collapsed .form-comment { display: none !important; }
+
+.container-feedbacks.expanded .feedback-item.extra,
+.container-feedbacks.expanded .form-feedback.feedback-collapsed {
   display: flex !important;
 }
 
-.comments > .comment > .comment-item.extra { 
-  display: none !important;
-}
-.container-comments.expanded .comments > .comment > .comment-item.extra {
+.container-comments.expanded .comment-item.extra,
+.container-comments.expanded .form-comment.comment-collapsed {
   display: flex !important;
 }
 
