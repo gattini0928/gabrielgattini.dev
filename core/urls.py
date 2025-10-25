@@ -37,6 +37,13 @@ urlpatterns = [
 
 # Teste para erros
 
+def trigger_error_sentry(request):
+    division_by_zero = 1 / 0
+urlpatterns += [
+    path('sentry-debug/', trigger_error_sentry),
+]
+
+
 # urlpatterns += [
 #     path('test-404/', trigger_404),
 #     path('test-403/', trigger_403),

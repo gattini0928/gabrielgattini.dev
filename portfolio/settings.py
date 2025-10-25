@@ -1,8 +1,12 @@
 from pathlib import Path
 import os
+import logging
 from dotenv import load_dotenv
 from django.utils.translation import gettext_lazy as _
 from django.contrib.messages import constants as messages
+import sentry_sdk
+from sentry_sdk.integrations.django import DjangoIntegration
+from sentry_sdk.integrations.logging import LoggingIntegration
 
 load_dotenv()
 
@@ -313,3 +317,15 @@ LOGGING = {
     },
 }
 
+sentry_logging = LoggingIntegration(
+    level=logging.INFO,       # INFO e acima vira breadcrumb
+    event_level=logging.WARNING  # WARNING e acima vira evento enviado ao Sentry
+)
+
+sentry_sdk.init(
+    dsn=os.getenv("SENTRY_DSN"),
+    integrations=[sentry_logging, DjangoIntegration()],
+    environment=os.getenv("SENTRY_ENV", "development"),
+    traces_sample_rate=0.0,
+    send_default_pii=True,  
+)
