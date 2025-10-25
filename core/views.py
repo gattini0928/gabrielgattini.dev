@@ -74,7 +74,7 @@ def social_start(request, provider):
     request.session.pop('social_created', None)
     request.session.pop('social_connected_existing', None)
 
-    origin = request.GET.get('origin')  # "login" ou "signup" — coloca isso no href do botão
+    origin = request.GET.get('origin')  # "login" ou "signup" — href do button
     next_page = request.GET.get('next_page')  # ex: reverse('core:homepage') passado como query param
 
     if origin:
@@ -135,6 +135,7 @@ def login(request):
                 request.session.set_expiry(0)
             user.backend = 'core.backends.EmailOrUsernameModelBackend'
             auth_login(request,user)
+            logger.info("Usuário logado: %s", user.username)
             messages.success(request, _(
                     '@%(username)s logado com sucesso, bem vindo ao site!') % {'username': user.username})
             request.session['from_auth'] = True
@@ -160,6 +161,7 @@ def signup(request):
             user.save()
             user.backend = 'core.backends.EmailOrUsernameModelBackend'  
             auth_login(request, user)
+            logger.info("Usuário registrado: %s", user.username)
             messages.success(request, _(
                 '@%(username)s cadastrado com sucesso, bem vindo ao site!') % {'username': user.username})
             request.session['from_auth'] = True
@@ -191,6 +193,10 @@ def forgot_password(request):
                 'user': user,
                 'link': link
             })
+            if not all([token, uid, link]):
+                logger.error("Erro ao gerar token/link para recuperação de senha para email=%s user_id=%s",
+                user.email, user.pk)
+
             text_content = strip_tags(message)
             email_content = EmailMultiAlternatives(
                 'Redefinição de Senha', text_content, settings.DEFAULT_FROM_EMAIL, [user.email])
@@ -244,7 +250,7 @@ def project(request, project_id, slug):
     activate(request.LANGUAGE_CODE)
     # if getattr(request, 'limited', False):
     #     ip = request.META.get("REMOTE_ADDR")
-    #     logging.warning(f"Rate limit no projeto {project_id}", extra={"ip":ip, "path":request.path})
+    #     logger.warning("Rate limit no projeto %s", project_id, extra={"ip": ip, "path": request.path})
     #     messages.error(_("Você enviou muitos feedbacks de uma vez. Tente novamente mais tarde"))
     #     return redirect("core:project", project_id=project_id, slug=slug)
     project = Project.get_by_id_and_lang_slug(project_id, slug)
@@ -301,6 +307,11 @@ def project(request, project_id, slug):
                     cache.set(key, count + 1, timeout=window)
                     #Mensagem de e-mail ao usuário
                     messages.success(request, _("Obrigado pelo seu feedback @%(username)s") % {"username": request.user.username})
+                    logger.info(
+                        "Feedback para o projeto: projeto=%s user=%s",
+                        project.name_pt,
+                        request.user.username if request.user.is_authenticated else "Anônimo"
+                    )
                     message = render_to_string('core/emails/thanks_feedback.html', {
                         'user': request.user,
                         'site_link' : request.build_absolute_uri(
@@ -415,6 +426,8 @@ def bug(request):
             if not request.user.is_authenticated:
                 recent_bug_ids.append(bug.id)
                 request.session["anon_bug_ids"] = recent_bug_ids
+
+            logger.info("Reporte de bug %s", bug.content)
 
             subject = f"🐞 Novo Bug Reportado por {request.user.username if request.user.is_authenticated else 'Anônimo'}"
             content = (bug.content or '').strip()
@@ -533,6 +546,7 @@ def comment(request):
             comment_ids.append(comment.id)
             request.session['anon_comment_ids'] = comment_ids
 
+    logger.info("Comentário %s", comment.content)
     # notificar por e-mail (mantive tuas linhas)
     subject = f"📰 Novo Comentário feito por {request.user.username if request.user.is_authenticated else 'Anônimo'}"
     message = f"Comentário:\n\n{comment.content}"
@@ -670,7 +684,6 @@ def update_profile_picture(request):
         form = ProfilePhotoForm(instance=request.user)
     return render(request, "profile/update_photo.html", {"form":form})
         
-
 def update_feedback(request, feedback_id):
     feedback = get_object_or_404(Feedback, pk=feedback_id)
     feedback_form = FeedbackProjectForm()
@@ -792,7 +805,6 @@ def logout(request):
     messages.info(request, _('%(username)s você foi deslogado com sucesso')
                       % {'username': user.username})
     return redirect("core:login")
-
 
 # Testes de paginas de erro
 # def trigger_404(request):
