@@ -31,6 +31,8 @@ from .utils.emails.emails import send_email_async
 from .utils.client_ip.get_client_ip import get_client_ip
 from .utils.regex_content.normalize import normalize_text_for_form
 from .utils.ratelimit_ip import key_ip_or_session
+from .utils.emails.email_mask import mask_email
+from .utils.ratelimit_helper import *
 from django_ratelimit.decorators import ratelimit
 import uuid
 from django.core.cache import cache
@@ -721,6 +723,45 @@ def profile(request):
             else:
                 form = ProfileForm(request.POST, instance=request.user)
                 if form.is_valid():
+                    USERNAME_LIMIT = 3      # 3 mudanças
+                    USERNAME_WINDOW = 24*3600  # 24h
+
+                    EMAIL_LIMIT = 2
+                    EMAIL_WINDOW = 24*3600
+
+                    PASSWORD_ATTEMPT_LIMIT = 3
+                    PASSWORD_WINDOW = 24*3600
+
+                    new_username = request.POST.get("username")
+                    new_email = request.POST.get("email")
+                    new_password = request.POST.get("password")
+                    
+                    if new_username and new_username != request.user.username:
+                        ok = check_rate_limit_user(
+                            request, request.user, "username", USERNAME_LIMIT, USERNAME_WINDOW,
+                            _("Você só pode alterar o nome de usuário algumas vezes por dia")
+                        )
+                        if not ok:
+                            # re-render com form já preenchido (form já criado abaixo na view)
+                            return render(request, 'core/pages/profile.html', {'form': form, 'form_errors': form_errors, 'days_left': days_left})
+                    # email change
+                    if new_email and new_email != (request.user.email or ""):
+                        ok = check_rate_limit_user(
+                            request, request.user, "email", EMAIL_LIMIT, EMAIL_WINDOW,
+                            _("Você só pode alterar o e-mail algumas vezes por dia")
+                            )
+                        if not ok:
+                            return render(request, 'core/pages/profile.html', {'form': form, 'form_errors': form_errors, 'days_left': days_left})
+                    # password change attempts (se o usuário está tentando setar senha, verificar tentativas)
+                    if new_password:
+                        # você já tem bloqueio de 14 dias; isso evita flood de tentativas de senha
+                        ok = check_rate_limit_user(
+                            request, request.user, "password_attempt", PASSWORD_ATTEMPT_LIMIT, PASSWORD_WINDOW,
+                            _("Muitas tentativas de alteração de senha. Tente novamente mais tarde")
+                        )
+                        if not ok:
+                            return render(request, 'core/pages/profile.html', {'form': form, 'form_errors': form_errors, 'days_left': days_left})
+                        
                     user_obj = form.save(commit=False)
                     password = form.cleaned_data.get("password")
                     if password:

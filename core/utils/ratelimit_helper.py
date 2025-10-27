@@ -25,7 +25,7 @@ def check_rate_limit_user(request, user, action, limit, window_seconds, err_mess
     rl_key = f"rl:profile:user:{user.pk}:{action}"
     count = _incr_cache_key(rl_key, window_seconds)
     if count > limit:
-        msg = err_message or _("Você tentou isso muitas vezes. Tente novamente mais tarde.")
+        msg = err_message or _("Você tentou isso muitas vezes. Tente novamente mais tarde")
         logger.warning("Rate limit profile block", extra={"user": user.pk, "action": action, "key": rl_key, "count": count})
         sentry_sdk.capture_message(f"Rate limit profile: {action} for user {user.pk}", level="warning")
         messages.error(request, msg)

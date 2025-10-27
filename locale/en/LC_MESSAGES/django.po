@@ -928,4 +928,15 @@ msgstr "Maintenance"
 msgid "Oops! O site está em manutenção, o Gabriel esta lutando contra seu próprio sistema"
 msgstr "Oops! The site is under maintenance — Gabriel is battling his own code"
 
+msgid "Você só pode alterar o nome de usuário algumas vezes por dia"
+msgstr "You can only change your username a few times per day"
+
+msgid "Você só pode alterar o e-mail algumas vezes por dia"
+msgstr "Você só pode alterar o e-mail algumas vezes por dia"
+
+msgid "Muitas tentativas de alteração de senha. Tente novamente mais tarde"
+msgstr "Too many password change attempts. Please try again later"
+
+msgid "Você tentou isso muitas vezes. Tente novamente mais tarde"
+msgstr "You’ve tried this too many times. Please try again later"
 
