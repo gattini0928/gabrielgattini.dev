@@ -708,7 +708,14 @@ def profile(request):
     user = request.user
     form_errors = {}
     PASSWORD_CHANGE_BLOCK_DAYS = 14
+    USERNAME_LIMIT = 3
+    USERNAME_WINDOW = 24*3600
+    EMAIL_LIMIT = 2
+    EMAIL_WINDOW = 24*3600
+    PASSWORD_ATTEMPT_LIMIT = 3
+    PASSWORD_WINDOW = 24*3600
     days_left = None
+    
     if user.is_authenticated:
         form = ProfileForm(instance=user)
     else:
@@ -723,15 +730,6 @@ def profile(request):
             else:
                 form = ProfileForm(request.POST, instance=request.user)
                 if form.is_valid():
-                    USERNAME_LIMIT = 3      # 3 mudanças
-                    USERNAME_WINDOW = 24*3600  # 24h
-
-                    EMAIL_LIMIT = 2
-                    EMAIL_WINDOW = 24*3600
-
-                    PASSWORD_ATTEMPT_LIMIT = 3
-                    PASSWORD_WINDOW = 24*3600
-
                     new_username = request.POST.get("username")
                     new_email = request.POST.get("email")
                     new_password = request.POST.get("password")
@@ -776,7 +774,7 @@ def profile(request):
                             hours = remaining.seconds // 3600
                             form.add_error("password", _("Você só poderá alterar a senha novamente em %(days)d dias e %(hours)d horas") % {"days":days, "hours":hours})
                             messages.error(request, _("Você só poderá alterar a senha novamente em %(days)d dias e %(hours)d horas") % {"days": days, "hours": hours})
-                            logger.info("Password change blocked: %s")
+                            logger.info("Password change blocked")
                         else:
                             user_obj.set_password(password)
                             user_obj.last_password_change = timezone.now()
@@ -789,6 +787,12 @@ def profile(request):
                         user_obj.save()
                         messages.success(request,_("Alterações feitas com sucesso"))
                         logger.info("User %s updated profile (username/email).", request.user.pk)
+                        sentry_sdk.capture_message(f"Profile updated for user {request.user.pk}", level="info")
+                        logger.info("Profile change details", extra={
+                            "user": request.user.pk,
+                            "email_old_masked": mask_email(user.email),
+                            "email_new_masked": mask_email(new_email)
+                            })
                         return redirect("core:profile")
                 else:
                     logger.warning("ProfileForm inválido para user %s: %s", request.user.pk, form.errors.as_json())
