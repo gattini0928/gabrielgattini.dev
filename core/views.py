@@ -158,6 +158,9 @@ def social_redirect(request):
     origin = request.session.pop('social_origin', None)  # "login" ou "signup"
     next_page = request.session.pop('social_next', None) or reverse('core:homepage')
 
+    # Decide mensagem (se social_created True -> signup message; caso contrário login)
+    target_view = 'core:signup' if social_created else 'core:login'
+
     logger.info(
         "social_redirect decision",
         extra={
@@ -173,8 +176,6 @@ def social_redirect(request):
         level="info",
         data={"social_created": bool(social_created), "origin": origin}
     )
-    # Decide mensagem (se social_created True -> signup message; caso contrário login)
-    target_view = 'core:signup' if social_created else 'core:login'
 
     # Redireciona para a página escolhida e inclui next_page na querystring
     return redirect(f"{reverse(target_view)}?next_page={next_page}&from_auth=1")
@@ -201,6 +202,12 @@ def login(request):
             user.backend = 'core.backends.EmailOrUsernameModelBackend'
             auth_login(request,user)
             logger.info("Usuário logado: %s", user.username)
+            sentry_sdk.add_breadcrumb(
+            category="login",
+                message="user_authenticated",
+                level="info",
+                data={"user": user.username}
+            )
             messages.success(request, _(
                     '@%(username)s logado com sucesso, bem vindo ao site!') % {'username': user.username})
             request.session['from_auth'] = True
@@ -215,6 +222,7 @@ def signup(request):
     # if getattr(request, 'limited', False):
     #     ip = request.META.get("REMOTE_ADDR")
     #     logger.warning("Rate limit no signup:", extra={"ip":ip, "path":request.path})
+    #     sentry_sdk.capture_message("Rate limit excedido: signup", level="warning")
     #     messages.error(request, _('Você tentou criar muitas contas, tente novamente após 1 hora'))
     #     return render(request, 'core/pages/signup.html', {'signup_form':signup_form,
     #     'signup_errors':signup_errors, 'next_page': request.GET.get('next_page')})
@@ -226,6 +234,12 @@ def signup(request):
             user.backend = 'core.backends.EmailOrUsernameModelBackend'  
             auth_login(request, user)
             logger.info("Usuário registrado: %s", user.username)
+            sentry_sdk.add_breadcrumb(
+                category="signup",
+                message="user_created",
+                level="info",
+                data={"user": user.username}
+            )
             messages.success(request, _(
                 '@%(username)s cadastrado com sucesso, bem vindo ao site!') % {'username': user.username})
             request.session['from_auth'] = True
@@ -241,6 +255,7 @@ def forgot_password(request):
     # if getattr(request, 'limited', False):
     #     ip = request.META.get("REMOTE_ADDR")
     #     logging.warning("Rate limit no esqueci minha senha", extra={"ip":ip, "path":request.path})
+    #     sentry_sdk.capture_message("Rate limit excedido: forgot_password", level="warning")
     #     messages.error(_("Você solicitou a troca de senha muitas vezes, tente novamente mais tarde"))
     #     return render(request, 'core/forms/forgot_password.html')
     if request.method == 'POST':
@@ -260,6 +275,12 @@ def forgot_password(request):
             if not all([token, uid, link]):
                 logger.error("Erro ao gerar token/link para recuperação de senha para email=%s user_id=%s",
                 user.email, user.pk)
+                sentry_sdk.add_breadcrumb(
+                    category="token_uid_link",
+                    message="token_uid_link_empty",
+                    level="error",
+                    data={"user":user.email, "token":token, "uid":uid, "link":link}
+                )
 
             text_content = strip_tags(message)
             email_content = EmailMultiAlternatives(
@@ -280,6 +301,7 @@ def reset_password(request, uidb64, token):
     # if getattr(request, 'limited', False):
     #     ip = request.META.get("REMOTE_ADDR")
     #     logging.warning("Rate limit no reset de senha", extra={"ip":ip, "path":request.path})
+    #     sentry_sdk.capture_message("Rate limit excedido: reset_password", level="warning")
     #     messages.error(_("Você tentou a trocar sua senha muitas vezes, tente novamente mais tarde"))
     #     return render(request, 'core/forms/reset_password.html', {"form_errors":form_errors, "form":form})
     try:
@@ -296,6 +318,13 @@ def reset_password(request, uidb64, token):
                 user.set_password(form.cleaned_data["password"])
                 user.last_password_change = timezone.now()
                 user.save()
+                logger.info("Usuário %s atualizou a senha com sucesso!", user.username)
+                sentry_sdk.add_breadcrumb(
+                    category="reset_password",
+                    message="user_reset_password",
+                    level="info",
+                    data={"user", user.username}
+                )
                 messages.success(request, _("Senha atualizada com sucesso"))
                 return redirect('core:password_reseted')
             else:
@@ -315,6 +344,7 @@ def project(request, project_id, slug):
     # if getattr(request, 'limited', False):
     #     ip = request.META.get("REMOTE_ADDR")
     #     logger.warning("Rate limit no projeto %s", project_id, extra={"ip": ip, "path": request.path})
+    #     sentry_sdk.capture_message("Rate limit excedido: project", level="warning")
     #     messages.error(_("Você enviou muitos feedbacks de uma vez. Tente novamente mais tarde"))
     #     return redirect("core:project", project_id=project_id, slug=slug)
     project = Project.get_by_id_and_lang_slug(project_id, slug)
@@ -376,6 +406,12 @@ def project(request, project_id, slug):
                         project.name_pt,
                         request.user.username if request.user.is_authenticated else "Anônimo"
                     )
+                    sentry_sdk.add_breadcrumb(
+                        category="project_feedback",
+                        message="feedback_project",
+                        level="info",
+                        data={"user": request.user.username, "project": project.name_pt}
+                    )
                     message = render_to_string('core/emails/thanks_feedback.html', {
                         'user': request.user,
                         'site_link' : request.build_absolute_uri(
@@ -395,6 +431,13 @@ def project(request, project_id, slug):
                         request.session['anon_feedback_ids'] = feedback_ids
                     # mensagens
                     else:
+                        logger.info("Feedback de usuário anônimo para o projeto %s", project.name_pt)
+                        sentry_sdk.add_breadcrumb(
+                            category="anon_project",
+                            message="anon_project_feedback",
+                            level="info",
+                            data={"project":project.name_pt}
+                        )
                         messages.success(request, _("Obrigado pelo seu feedback!"))
 
                     # envio de e-mail para mim
@@ -445,6 +488,7 @@ def bug(request):
     # if getattr(request, 'limited', False):
     #     ip = request.META.get("REMOTE_ADDR")
     #     logging.warning("Rate limit para bug", extra={"ip":ip, "path":request.path})
+    #     sentry_sdk.capture_message("Rate limit excedido: bug", info="warning")
     #     messages.error(_("Você tentou reportar um bug muitas vezes, tente novamente mais tarde"))
     #     return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
     if request.method == 'POST':
@@ -492,6 +536,12 @@ def bug(request):
                 request.session["anon_bug_ids"] = recent_bug_ids
 
             logger.info("Reporte de bug %s", bug.content)
+            sentry_sdk.add_breadcrumb(
+                category="bug_report",
+                message="bug_report",
+                level="warning",
+                data={"bug":bug.content}
+                )
 
             subject = f"🐞 Novo Bug Reportado por {request.user.username if request.user.is_authenticated else 'Anônimo'}"
             content = (bug.content or '').strip()
@@ -548,6 +598,7 @@ def comment(request):
     # if getattr(request, 'limited', False):
     #     ip = request.META.get("REMOTE_ADDR")
     #     logging.warning("Rate limit para comentario", extra={"ip":ip, "path":request.path})
+    #     sentry_sdk.capture_message("Rate limit excedido: comment", info="warning")
     #     messages.error(_("Você tentou enviar muitos comentários, tente novamente mais tarde"))
     #     return render(request, 'core/forms/forgot_password.html')
     if request.method != 'POST':
@@ -611,6 +662,12 @@ def comment(request):
             request.session['anon_comment_ids'] = comment_ids
 
     logger.info("Comentário %s", comment.content)
+    sentry_sdk.add_breadcrumb(
+        category="comment",
+        message="comment",
+        level="info",
+        data={"comment":comment.content}
+    )
     # notificar por e-mail (mantive tuas linhas)
     subject = f"📰 Novo Comentário feito por {request.user.username if request.user.is_authenticated else 'Anônimo'}"
     message = f"Comentário:\n\n{comment.content}"

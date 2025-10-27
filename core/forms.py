@@ -99,10 +99,10 @@ class ProfilePhotoForm(forms.ModelForm):
         fields = ['profile_picture']
 
     def clean_profile_picture(self):
-        archive = self.cleaned_data.get('profile_picture')
-        if archive:
-            validate_image_file(archive)
-        return archive
+        file = self.cleaned_data.get('profile_picture')
+        if file:
+            validate_image_file(file)
+        return file
 
 class ProfileForm(forms.ModelForm):
     username = forms.CharField(
