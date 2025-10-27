@@ -254,7 +254,8 @@ AUTO_LOGOUT = {'IDLE_TIME':1800, 'REDIRECT_TO_LOGIN_IMMEDIATELY':True,
 #     }
 # }
 # Verificar em Produção
-# SESSION_COOKIE_SECURE = True                # só em HTTPS True em production
+# SESSION_COOKIE_SECURE = True # só em HTTPS True em production
+# SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 # CSRF_COOKIE_SECURE = True
 # SECURE_SSL_REDIRECT = True
 # SESSION_COOKIE_SAMESITE = 'None'            # permite cross-site (OAuth) coloque None em production
