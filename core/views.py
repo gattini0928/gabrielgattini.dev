@@ -30,7 +30,7 @@ from threading import Thread
 from .utils.emails.emails import send_email_async
 from .utils.client_ip.get_client_ip import get_client_ip
 from .utils.regex_content.normalize import normalize_text_for_form
-from .utils.ratelimit_ip import key_ip_or_session
+from .utils.ratelimit_ip import key_ip_or_session, key_user_or_ip
 from .utils.emails.email_mask import mask_email
 from .utils.ratelimit_helper import *
 from django_ratelimit.decorators import ratelimit
@@ -715,7 +715,7 @@ def profile(request):
     PASSWORD_ATTEMPT_LIMIT = 3
     PASSWORD_WINDOW = 24*3600
     days_left = None
-    
+
     if user.is_authenticated:
         form = ProfileForm(instance=user)
     else:
@@ -740,9 +740,7 @@ def profile(request):
                             _("Você só pode alterar o nome de usuário algumas vezes por dia")
                         )
                         if not ok:
-                            # re-render com form já preenchido (form já criado abaixo na view)
                             return render(request, 'core/pages/profile.html', {'form': form, 'form_errors': form_errors, 'days_left': days_left})
-                    # email change
                     if new_email and new_email != (request.user.email or ""):
                         ok = check_rate_limit_user(
                             request, request.user, "email", EMAIL_LIMIT, EMAIL_WINDOW,
@@ -750,9 +748,7 @@ def profile(request):
                             )
                         if not ok:
                             return render(request, 'core/pages/profile.html', {'form': form, 'form_errors': form_errors, 'days_left': days_left})
-                    # password change attempts (se o usuário está tentando setar senha, verificar tentativas)
                     if new_password:
-                        # você já tem bloqueio de 14 dias; isso evita flood de tentativas de senha
                         ok = check_rate_limit_user(
                             request, request.user, "password_attempt", PASSWORD_ATTEMPT_LIMIT, PASSWORD_WINDOW,
                             _("Muitas tentativas de alteração de senha. Tente novamente mais tarde")
@@ -822,7 +818,13 @@ def profile(request):
     })
 
 @login_required
+# @ratelimit(key=key_user_or_ip, rate='5/h', method='POST', block=False)
 def update_profile_picture(request):
+    # if getattr(request, "limited", False):
+    #     logger.warning("Rate limit excidido em profile", extra={"user": request.user.pk})
+    #     sentry_sdk.capture_message("Rate limit excedido: profile picture", level="warning")
+    #     messages.error(request, _("Você enviou imagens rápido demais. Tente novamente mais tarde"))
+    #     return redirect("core:profile")
     if request.method == 'POST':
         form = ProfilePhotoForm(request.POST, request.FILES, instance=request.user)
         if form.is_valid():
@@ -848,9 +850,15 @@ def update_profile_picture(request):
             return redirect("core:profile")
     else:
         form = ProfilePhotoForm(instance=request.user)
-    return render(request, "profile/update_photo.html", {"form":form})
+    return render(request, "core/pages/profile.html", {"form":form})
         
+# @ratelimit(key=key_ip_or_session, rate='20/h', method='POST', block=False)
 def update_feedback(request, feedback_id):
+    # if getattr(request, "limited", False):
+    #     logger.warning("Rate limit excedido no update de feedback", extra={"feedback_id": feedback_id, "key": key_feedback_editor(request)})
+    #     sentry_sdk.capture_message("Rate limit excedido no update de feeback", level="warning")
+    #     messages.error(request, _("Você está editando feedbacks rápido demais. Tente novamente mais tarde"))
+    #     return redirect("core:profile")
     feedback = get_object_or_404(Feedback, pk=feedback_id)
     feedback_form = FeedbackProjectForm()
     if request.method != "POST":
@@ -908,7 +916,13 @@ def delete_feedback(request, feedback_id):
         messages.success(request, _('Feedback removido com sucesso'))
     return redirect("core:profile")
 
+@ratelimit(key=key_ip_or_session, rate="20/h", method="POST", block=False)
 def update_comment(request, comment_id):
+    # if getattr(request, "limited", False):
+    #     logger.warning("Rate limit excedido no update de comentario", extra={"feedback_id": feedback_id, "key": key_feedback_editor(request)})
+    #     sentry_sdk.capture_message("Rate limit excedido no update de comentario", level="warning")
+    #     messages.error(request, _("Você está editando comentarios rápido demais. Tente novamente mais tarde"))
+    #     return redirect("core:profile")
     comment = get_object_or_404(Comment, pk=comment_id)
     if request.method != "POST":
         return redirect("core:profile")
@@ -970,7 +984,17 @@ def logout(request):
     django_logout(request)
     messages.info(request, _('%(username)s você foi deslogado com sucesso')
                       % {'username': user.username})
+    logger.info("Usuário %s deslogado", user.username)
     return redirect("core:login")
+
+def debug_ip(request):
+    data = {
+        "REMOTE_ADDR": request.META.get("REMOTE_ADDR"),
+        "X_FORWARDED_FOR": request.META.get("HTTP_X_FORWARDED_FOR"),
+        "X_REAL_IP": request.META.get("HTTP_X_REAL_IP"),
+        "CF_CONNECTING_IP": request.META.get("HTTP_CF_CONNECTING_IP"),
+    }
+    return JsonResponse(data)
 
 # Testes de paginas de erro
 # def trigger_404(request):

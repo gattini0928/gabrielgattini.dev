@@ -824,3 +824,12 @@ msgstr "Muitas tentativas de alteração de senha. Tente novamente mais tarde"
 
 msgid "You’ve tried this too many times. Please try again later"
 msgstr "Você tentou isso muitas vezes. Tente novamente mais tarde"
+
+msgid "You send images too fast. Try again later"
+msgstr "Você enviou imagens rápido demais. Tente novamente mais tarde"
+
+msgid "You're editing feedbacks too quickly. Please try again later"
+msgstr "Você está editando feedbacks rápido demais. Tente novamente mais tarde"
+
+msgid "You're editing comments too quickly. Please try again later"
+msgstr "Você está editando comentarios rápido demais. Tente novamente mais tarde"

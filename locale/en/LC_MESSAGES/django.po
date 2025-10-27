@@ -940,3 +940,11 @@ msgstr "Too many password change attempts. Please try again later"
 msgid "Você tentou isso muitas vezes. Tente novamente mais tarde"
 msgstr "You’ve tried this too many times. Please try again later"
 
+msgid "Você enviou imagens rápido demais. Tente novamente mais tarde"
+msgstr "You send images too fast. Try again later"
+
+msgid "Você está editando feedbacks rápido demais. Tente novamente mais tarde"
+msgstr "You're editing feedbacks too quickly. Please try again later"
+
+msgid  "Você está editando comentarios rápido demais. Tente novamente mais tarde"
+msgstr "You're editing comments too quickly. Please try again later"
