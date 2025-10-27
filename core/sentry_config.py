@@ -1,7 +1,14 @@
 # core/sentry_config.py
 import os
+import logging
 import sentry_sdk
 from sentry_sdk.integrations.django import DjangoIntegration
+from sentry_sdk.integrations.logging import LoggingIntegration
+
+sentry_logging = LoggingIntegration(
+    level=logging.INFO,        # breadcrumbs para INFO e acima
+    event_level=logging.WARNING  # WARNING e acima vira evento enviado ao Sentry
+)
 
 SENSITIVE_KEYS = {
     "token", "password", "password1", "password2",
@@ -58,7 +65,7 @@ def init_sentry(dsn: str | None = None, environment: str | None = None):
 
     sentry_sdk.init(
         dsn=dsn,
-        integrations=[DjangoIntegration()],
+        integrations=[DjangoIntegration(), sentry_logging],
         environment=environment or os.getenv("SENTRY_ENV", "development"),
         traces_sample_rate=float(os.getenv("SENTRY_TRACES_SAMPLE_RATE", "0.0")),
         send_default_pii=False,

@@ -40,6 +40,7 @@ from .validators import validate_image_file
 from django.views.decorators.http import require_GET
 from .decorators import anonymous_required
 import logging
+import sentry_sdk
 
 logger = logging.getLogger(__name__)
 load_dotenv()
@@ -82,14 +83,47 @@ def social_start(request, provider):
     if next_page:
         request.session['social_next'] = next_page
 
-    print("social_start:", origin, next_page, request.session.session_key)
-    #Tenta o nome específico do provider (esperado: google_login)
+    logger.info(
+        "social_start",
+        extra={"provider": provider.lower(), "origin": origin, "next_page": next_page}
+    )
+    sentry_sdk.add_breadcrumb(
+        category="auth",
+        message="social_start",
+        level="info",
+        data={"provider": provider.lower(), "origin": origin}
+    )
+    # Tenta o nome específico do provider (esperado: google_login)
     try:
+        logger.info("Redirecionando para o provider específico de login", extra={"provider":
+            provider.lower()})
+        
+        sentry_sdk.add_breadcrumb(
+            category="auth", 
+                message="redirect_provider_login",
+                level='info', 
+                data={"provider":provider.lower()})
+        
         return redirect(reverse(f"{provider.lower()}_login"))
-    except NoReverseMatch:
+    except NoReverseMatch as e:
+        logger.exception("NoReverseMatch para o provider especifico de login")
+        sentry_sdk.capture_message(e)
         try:
+            logger.info("Tentativa para socialaccount_login", extra={"provider":
+                provider.lower()})
+            sentry_sdk.add_breadcrumb(
+                category="auth",
+                message="redirect_socialaccount_login_fallback",
+                level="info",
+                data={"provider": provider.lower()}
+            )
             return redirect(reverse('socialaccount_login', args=[provider]))
-        except NoReverseMatch:
+        except NoReverseMatch as e2:
+            logger.exception("NoReverseMatch para o fallback socialaccount_login")
+            sentry_sdk.capture_message(e2)
+
+            logger.info("Último fallback para accounts URL", extra={"provider":
+                        provider.lower()})
             return redirect(f"/accounts/{provider.lower()}/login/")
 
 def social_redirect(request):
@@ -98,16 +132,47 @@ def social_redirect(request):
     Ela decide qual mensagem mostrar (signup vs login) e envia o usuário para
     a página correta com ?next_page=... para o JS do template redirecionar depois.
     """
-    import pprint
-    print("=== SOCIAL REDIRECT ENTRY ===")
-    print("REQUEST.COOKIES:", dict(request.COOKIES))
-    print("SESSION KEY:", request.session.session_key)
-    pprint.pprint(dict(request.session.items()))
+    session_key = request.session.session_key or ""
+    masked_sk = session_key[-6:] if session_key else ""
+
+    logger.info(
+        "social_redirect entry",
+        extra={
+            "session_key_suffix": masked_sk,
+            "cookies_count": len(request.COOKIES)
+        }
+    )
+
+    sentry_sdk.add_breadcrumb(
+        category="auth",
+        message="social_redirect_entry",
+        level="info",
+        data={
+            "cookies_count": len(request.COOKIES),
+            # só insere as chaves que interessam (não todo o dict da sessão)
+            "maybe_social_keys": [k for k in ("social_created", "social_origin", "social_next") if k in request.session]
+        }
+    )
     
     social_created = request.session.pop('social_created', False)
     origin = request.session.pop('social_origin', None)  # "login" ou "signup"
     next_page = request.session.pop('social_next', None) or reverse('core:homepage')
 
+    logger.info(
+        "social_redirect decision",
+        extra={
+            "social_created": bool(social_created),
+            "origin": origin,
+            "target_view": target_view,
+            "next_page": next_page
+        }
+    )
+    sentry_sdk.add_breadcrumb(
+        category="auth",
+        message="social_redirect_decision",
+        level="info",
+        data={"social_created": bool(social_created), "origin": origin}
+    )
     # Decide mensagem (se social_created True -> signup message; caso contrário login)
     target_view = 'core:signup' if social_created else 'core:login'
 
@@ -120,9 +185,9 @@ def login(request):
     activate(request.LANGUAGE_CODE)   
     login_form = LoginForm(request.POST or None)
     # if getattr(request, 'limited', False):
-    #     # Celery para email aqui
     #     ip = request.META.get("REMOTE_ADDR")
     #     logger.warning("Rate limit no login:", extra={"ip":ip, "path":request.path})
+    #     sentry_sdk.capture_message("Rate limit excedido: login", level="warning")
     #     messages.error(request, _('Você tentou fazer login muitas vezes, tente novamente após 30 minutos'))
     #     return render(request, 'core/pages/login.html', {'login_form': login_form, 'next_page':request.GET.get('next_page')})
     if request.method == "POST":
@@ -148,7 +213,6 @@ def signup(request):
     signup_errors = {}
     signup_form = SignUpForm(request.POST or None)
     # if getattr(request, 'limited', False):
-    #     # Celery para email aqui
     #     ip = request.META.get("REMOTE_ADDR")
     #     logger.warning("Rate limit no signup:", extra={"ip":ip, "path":request.path})
     #     messages.error(request, _('Você tentou criar muitas contas, tente novamente após 1 hora'))

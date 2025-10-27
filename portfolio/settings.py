@@ -4,9 +4,6 @@ import logging
 from dotenv import load_dotenv
 from django.utils.translation import gettext_lazy as _
 from django.contrib.messages import constants as messages
-import sentry_sdk
-from sentry_sdk.integrations.django import DjangoIntegration
-from sentry_sdk.integrations.logging import LoggingIntegration
 from core.sentry_config import init_sentry
 
 load_dotenv()
@@ -317,10 +314,5 @@ LOGGING = {
         },
     },
 }
-
-sentry_logging = LoggingIntegration(
-    level=logging.INFO,       # INFO e acima vira breadcrumb
-    event_level=logging.WARNING  # WARNING e acima vira evento enviado ao Sentry
-)
 
 init_sentry()
