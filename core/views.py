@@ -189,8 +189,13 @@ def login(request):
     login_form = LoginForm(request.POST or None)
     if getattr(request, 'limited', False):
         ip = request.META.get("REMOTE_ADDR")
-        logger.warning("Rate limit no login:", extra={"ip":ip, "path":request.path})
-        sentry_sdk.capture_message("Rate limit excedido: login", level="warning")
+        logger.info("Rate limit no login:", extra={"ip":ip, "path":request.path})
+        sentry_sdk.add_breadcrumb(category="ratelimit", 
+                    message="Rate limit excedido: login", 
+                    level="warning", 
+                    data={"path": getattr(request, "path", None), 
+                          "user": getattr(getattr(request, "user", None), 
+                        "pk", None), "ip": request.META.get("REMOTE_ADDR")})
         messages.error(request, _('Você tentou fazer login muitas vezes, tente novamente após 30 minutos'))
         return render(request, 'core/pages/login.html', {'login_form': login_form, 'next_page':request.GET.get('next_page')})
     if request.method == "POST":
@@ -223,8 +228,13 @@ def signup(request):
     signup_form = SignUpForm(request.POST or None)
     if getattr(request, 'limited', False):
         ip = request.META.get("REMOTE_ADDR")
-        logger.warning("Rate limit no signup:", extra={"ip":ip, "path":request.path})
-        sentry_sdk.capture_message("Rate limit excedido: signup", level="warning")
+        logger.info("Rate limit no signup:", extra={"ip":ip, "path":request.path})
+        sentry_sdk.add_breadcrumb(category="ratelimit", 
+                    message="Rate limit excedido: signup", 
+                    level="warning", 
+                    data={"path": getattr(request, "path", None), 
+                        "user": getattr(getattr(request, "user", None), 
+                        "pk", None), "ip": request.META.get("REMOTE_ADDR")})
         messages.error(request, _('Você tentou criar muitas contas, tente novamente após 1 hora'))
         return render(request, 'core/pages/signup.html', {'signup_form':signup_form,
         'signup_errors':signup_errors, 'next_page': request.GET.get('next_page')})
@@ -256,8 +266,8 @@ def forgot_password(request):
     activate(request.LANGUAGE_CODE)
     if getattr(request, 'limited', False):
         ip = request.META.get("REMOTE_ADDR")
-        logging.warning("Rate limit no esqueci minha senha", extra={"ip":ip, "path":request.path})
-        sentry_sdk.capture_message("Rate limit excedido: forgot_password", level="warning")
+        logging.info("Rate limit no esqueci minha senha", extra={"ip":ip, "path":request.path})
+        sentry_sdk.add_breadcrumb(category="ratelimit", message="Rate limit excedido: forgot_password", level="warning", data={"path": getattr(request, "path", None), "user": getattr(getattr(request, "user", None), "pk", None), "ip": request.META.get("REMOTE_ADDR")})
         messages.error(_("Você solicitou a troca de senha muitas vezes, tente novamente mais tarde"))
         return render(request, 'core/forms/forgot_password.html')
     if request.method == 'POST':
@@ -302,8 +312,8 @@ def reset_password(request, uidb64, token):
     activate(request.LANGUAGE_CODE)
     if getattr(request, 'limited', False):
         ip = request.META.get("REMOTE_ADDR")
-        logging.warning("Rate limit no reset de senha", extra={"ip":ip, "path":request.path})
-        sentry_sdk.capture_message("Rate limit excedido: reset_password", level="warning")
+        logging.info("Rate limit no reset de senha", extra={"ip":ip, "path":request.path})
+        sentry_sdk.add_breadcrumb(category="ratelimit", message="Rate limit excedido: reset_password", level="warning", data={"path": getattr(request, "path", None), "user": getattr(getattr(request, "user", None), "pk", None), "ip": request.META.get("REMOTE_ADDR")})
         messages.error(_("Você tentou a trocar sua senha muitas vezes, tente novamente mais tarde"))
         return render(request, 'core/forms/reset_password.html', {"form_errors":form_errors, "form":form})
     try:
@@ -345,8 +355,8 @@ def project(request, project_id, slug):
     activate(request.LANGUAGE_CODE)
     if getattr(request, 'limited', False):
         ip = request.META.get("REMOTE_ADDR")
-        logger.warning("Rate limit no projeto %s", project_id, extra={"ip": ip, "path": request.path})
-        sentry_sdk.capture_message("Rate limit excedido: project", level="warning")
+        logger.info("Rate limit no projeto %s", project_id, extra={"ip": ip, "path": request.path})
+        sentry_sdk.add_breadcrumb(category="ratelimit", message="Rate limit excedido: project", level="warning", data={"path": getattr(request, "path", None), "user": getattr(getattr(request, "user", None), "pk", None), "ip": request.META.get("REMOTE_ADDR")})
         messages.error(_("Você enviou muitos feedbacks de uma vez. Tente novamente mais tarde"))
         return redirect("core:project", project_id=project_id, slug=slug)
     project = Project.get_by_id_and_lang_slug(project_id, slug)
@@ -469,7 +479,6 @@ def project(request, project_id, slug):
                                     httponly=True, samesite='Lax')
             return response
         else:
-            logger.warning("Feedback form invalid: %s", feedback_form.errors.as_json())
             for errs in feedback_form.errors.values():
                 first_error = errs[0]
                 break
@@ -489,8 +498,8 @@ def bug(request):
     activate(request.LANGUAGE_CODE)
     if getattr(request, 'limited', False):
         ip = request.META.get("REMOTE_ADDR")
-        logging.warning("Rate limit para bug", extra={"ip":ip, "path":request.path})
-        sentry_sdk.capture_message("Rate limit excedido: bug", info="warning")
+        logging.info("Rate limit para bug", extra={"ip":ip, "path":request.path})
+        sentry_sdk.add_breadcrumb(category="ratelimit", message="Rate limit excedido: bug", level="warning", data={"path": getattr(request, "path", None), "user": getattr(getattr(request, "user", None), "pk", None), "ip": request.META.get("REMOTE_ADDR")})
         messages.error(_("Você tentou reportar um bug muitas vezes, tente novamente mais tarde"))
         return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
     if request.method == 'POST':
@@ -582,7 +591,6 @@ def bug(request):
             else:
                 messages.success(request, _("Obrigado pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!"))
         else:
-            logger.warning("Bug form invalid: %s", form.errors.as_json())
             post = {k: v.strip() if isinstance(v, str) else v for k, v in request.POST.items()}
             request.session["form_errors"] = {"form_name":"bug", "post":post}
             first_error = None
@@ -599,16 +607,15 @@ def comment(request):
     activate(request.LANGUAGE_CODE)
     if getattr(request, 'limited', False):
         ip = request.META.get("REMOTE_ADDR")
-        logging.warning("Rate limit para comentario", extra={"ip":ip, "path":request.path})
-        sentry_sdk.capture_message("Rate limit excedido: comment", info="warning")
+        logging.info("Rate limit para comentario", extra={"ip":ip, "path":request.path})
+        sentry_sdk.add_breadcrumb(category="ratelimit", message="Rate limit excedido: comment", level="warning", data={"path": getattr(request, "path", None), "user": getattr(getattr(request, "user", None), "pk", None), "ip": request.META.get("REMOTE_ADDR")})
         messages.error(_("Você tentou enviar muitos comentários, tente novamente mais tarde"))
-        return render(request, 'core/forms/forgot_password.html')
+        return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
     if request.method != 'POST':
         return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
 
     form = CommentForm(request.POST)
     if not form.is_valid():
-        logger.warning("Comment form invalid: %s", form.errors.as_json())
         post = {k: v.strip() if isinstance(v, str) else v for k, v in request.POST.items()}
         request.session["form_errors"] = {"form_name":"comment", "post":post}
         first_error = None
@@ -722,11 +729,9 @@ def profile(request):
         form = ProfileForm()
     if request.method == "POST":
         submitted = request.POST.get("form_type")
-        logger.info("Profile view POST received. submitted=%s authenticated=%s POST_keys=%s",
-                    submitted, request.user.is_authenticated, list(request.POST.keys()))
         if submitted == "profile":
             if not request.user.is_authenticated:
-                logger.info("Profile form submitted by anonymous user; ignoring.")
+                pass
             else:
                 form = ProfileForm(request.POST, instance=request.user)
                 if form.is_valid():
@@ -770,14 +775,12 @@ def profile(request):
                             hours = remaining.seconds // 3600
                             form.add_error("password", _("Você só poderá alterar a senha novamente em %(days)d dias e %(hours)d horas") % {"days":days, "hours":hours})
                             messages.error(request, _("Você só poderá alterar a senha novamente em %(days)d dias e %(hours)d horas") % {"days": days, "hours": hours})
-                            logger.info("Password change blocked")
                         else:
                             user_obj.set_password(password)
                             user_obj.last_password_change = timezone.now()
                             user_obj.save()
                             update_session_auth_hash(request,user_obj)
                             messages.success(request,_("Senha Atualizada com Sucesso"))
-                            logger.info("User %s updated password.", request.user.pk)
                             return redirect("core:profile")
                     else:
                         user_obj.save()
@@ -791,7 +794,6 @@ def profile(request):
                             })
                         return redirect("core:profile")
                 else:
-                    logger.warning("ProfileForm inválido para user %s: %s", request.user.pk, form.errors.as_json())
                     form_errors = form.errors    
     if request.user.is_authenticated:
         feedbacks = request.user.feedbacks.filter(deleted=False).order_by("-created_at")
@@ -821,8 +823,9 @@ def profile(request):
 @ratelimit(key=key_user_or_ip, rate='5/h', method='POST', block=False)
 def update_profile_picture(request):
     if getattr(request, "limited", False):
-        logger.warning("Rate limit excidido em profile", extra={"user": request.user.pk})
-        sentry_sdk.capture_message("Rate limit excedido: profile picture", level="warning")
+        ip = request.META.get("REMOTE_ADDR")
+        logger.info("Rate limit excidido em profile", extra={"user": request.user.pk, "ip":ip})
+        sentry_sdk.add_breadcrumb(category="ratelimit", message="Rate limit excedido: update_profile_picture", level="warning", data={"path": getattr(request, "path", None), "user": getattr(getattr(request, "user", None), "pk", None), "ip": request.META.get("REMOTE_ADDR")})
         messages.error(request, _("Você enviou imagens rápido demais. Tente novamente mais tarde"))
         return redirect("core:profile")
     if request.method == 'POST':
@@ -855,8 +858,9 @@ def update_profile_picture(request):
 @ratelimit(key=key_ip_or_session, rate='20/h', method='POST', block=False)
 def update_feedback(request, feedback_id):
     if getattr(request, "limited", False):
-        logger.warning("Rate limit excedido no update de feedback", extra={"feedback_id": feedback_id, "key": key_feedback_editor(request)})
-        sentry_sdk.capture_message("Rate limit excedido no update de feeback", level="warning")
+        ip = request.META.get("REMOTE_ADDR")
+        logger.info("Rate limit excedido no update de feedback", extra={"feedback_id": feedback_id, "ip":ip})
+        sentry_sdk.add_breadcrumb(category="ratelimit", message="Rate limit excedido: update_feedback", level="warning", data={"path": getattr(request, "path", None), "user": getattr(getattr(request, "user", None), "pk", None), "ip": request.META.get("REMOTE_ADDR")})
         messages.error(request, _("Você está editando feedbacks rápido demais. Tente novamente mais tarde"))
         return redirect("core:profile")
     feedback = get_object_or_404(Feedback, pk=feedback_id)
@@ -882,7 +886,6 @@ def update_feedback(request, feedback_id):
         feedback_form.save()
         messages.success(request, _("Feedback atualizado com sucesso"))
     else:
-        logger.warning("Feedback form invalid on update: %s", feedback_form.errors.as_json())
         first_error = None
         for errs in feedback_form.errors.values():
             first_error = errs[0]
@@ -919,8 +922,9 @@ def delete_feedback(request, feedback_id):
 @ratelimit(key=key_ip_or_session, rate="20/h", method="POST", block=False)
 def update_comment(request, comment_id):
     if getattr(request, "limited", False):
-        logger.warning("Rate limit excedido no update de comentario", extra={"feedback_id": feedback_id, "key": key_feedback_editor(request)})
-        sentry_sdk.capture_message("Rate limit excedido no update de comentario", level="warning")
+        ip = request.META.get("REMOTE_ADDR")
+        logger.info("Rate limit excedido no update de comentario", extra={"comment_id": comment_id, "ip":ip})
+        sentry_sdk.add_breadcrumb(category="ratelimit", message="Rate limit excedido: update_comment", level="warning", data={"path": getattr(request, "path", None), "user": getattr(getattr(request, "user", None), "pk", None), "ip": request.META.get("REMOTE_ADDR")})
         messages.error(request, _("Você está editando comentarios rápido demais. Tente novamente mais tarde"))
         return redirect("core:profile")
     comment = get_object_or_404(Comment, pk=comment_id)
@@ -945,7 +949,6 @@ def update_comment(request, comment_id):
         messages.success(request, _('Comentário atualizado com sucesso'))
         return redirect("core:profile")
     else:
-        logger.warning("Comment form invalid: %s", comment_form.errors.as_json())
         first_error = None
         for errs in comment_form.errors.values():
             first_error = errs[0]
