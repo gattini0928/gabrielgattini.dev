@@ -285,14 +285,60 @@ def forgot_password(request):
                 'link': link
             })
             if not all([token, uid, link]):
-                logger.error("Erro ao gerar token/link para recuperação de senha para email=%s user_id=%s",
-                user.email, user.pk)
-                sentry_sdk.add_breadcrumb(
-                    category="token_uid_link",
-                    message="token_uid_link_empty",
-                    level="error",
-                    data={"user":user.email, "token":token, "uid":uid, "link":link}
-                )
+                try:
+                    # Regenera token/uid/link novamente
+                    token = default_token_generator.make_token(user)
+                    uid = urlsafe_base64_encode(force_bytes(user.pk))
+                    link = request.build_absolute_uri(
+                        reverse('core:reset_password', kwargs={'uidb64': uid, 'token': token})
+                    )
+
+                    if all([token, uid, link]):
+                        # monta a mensagem com o mesmo template que você já usa
+                        message = render_to_string('core/emails/reset_email.html', {
+                            'user': user,
+                            'link': link
+                        })
+                        text_content = strip_tags(message)
+                        email_content = EmailMultiAlternatives(
+                            'Redefinição de Senha', text_content, settings.DEFAULT_FROM_EMAIL, [user.email]
+                        )
+                        email_content.attach_alternative(message, 'text/html')
+                        t = Thread(target=send_email_async, args=(email_content,))
+                        t.start()
+
+                        logger.info("Reenvio de e-mail de redefinição de senha realizado com sucesso user_id=%s", user.pk)
+                        sentry_sdk.capture_message(
+                            "Reenvio de e-mail de redefinição de senha realizado com sucesso",
+                            level="info",
+                            extra={
+                                "user_id": user.pk,
+                                "email_masked": mask_email(user.email) if user.email else None,
+                                "path": getattr(request, "path", None),
+                            }
+                        )
+
+                        messages.success(
+                            request,
+                            _("Link para redefinição de senha reenviado para %(email)s") % {"email": user.email}
+                        )
+                        return redirect("core:forgot_password")
+                    else:
+                        # Se ainda não conseguiu gerar, registra erro e mostra mensagem ao usuário
+                        logger.error("Erro ao gerar token/link (segunda tentativa) para email=%s user_id=%s", user.email, user.pk)
+                        sentry_sdk.capture_message(
+                            "Erro persistente ao gerar token/link para recuperação de senha",
+                            level="error",
+                            extra={"user_id": user.pk, "email_masked": mask_email(user.email) if user.email else None,
+                                   "path":getattr(request, "path", None)}
+                        )
+                        messages.error(request, _("Não foi possível gerar o link de recuperação. Tente novamente mais tarde."))
+                        return redirect("core:forgot_password")
+                except Exception as exc:
+                    logger.exception("Exceção ao regenerar/enviar reset para user_id=%s", user.pk)
+                    sentry_sdk.capture_exception(exc)
+                    messages.error(request, _("Erro interno ao processar sua solicitação. Tente novamente mais tarde."))
+                    return redirect("core:forgot_password")
 
             text_content = strip_tags(message)
             email_content = EmailMultiAlternatives(

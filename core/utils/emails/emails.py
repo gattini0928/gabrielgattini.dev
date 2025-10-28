@@ -2,6 +2,7 @@ import os
 import logging
 import logging.handlers
 from pathlib import Path
+import sentry_sdk
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEBUG = os.environ.get('DEBUG', 'true').lower() in ('1', 'true', 'yes')
@@ -33,5 +34,6 @@ if not logger.handlers:
 def send_email_async(email_message):
     try:
         email_message.send()
-    except Exception:
+    except Exception as exc:
         logger.exception("Erro ao enviar e-mail")
+        sentry_sdk.capture_exception(exc)
