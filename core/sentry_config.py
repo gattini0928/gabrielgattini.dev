@@ -4,7 +4,10 @@ import logging
 import sentry_sdk
 from sentry_sdk.integrations.django import DjangoIntegration
 from sentry_sdk.integrations.logging import LoggingIntegration
+from dotenv import load_dotenv
 
+load_dotenv()
+ 
 sentry_logging = LoggingIntegration(
     level=logging.INFO,        # breadcrumbs para INFO e acima
     event_level=logging.WARNING  # WARNING e acima vira evento enviado ao Sentry
