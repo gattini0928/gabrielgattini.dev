@@ -166,13 +166,17 @@ class ProfilePhotoForm(forms.ModelForm):
     class Meta:
         model = User
         fields = ['profile_picture']
+    
+    def __init__(self, *args, request=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.request=  request
 
     def clean_profile_picture(self):
         file = self.cleaned_data.get('profile_picture')
         if file:
             validate_image_file(file)
         return file
-
+    
 class ProfileForm(forms.ModelForm):
     username = forms.CharField(
         max_length=25,
@@ -182,6 +186,10 @@ class ProfileForm(forms.ModelForm):
     class Meta:
         model = User
         fields = ['username', 'email']
+
+    def __init__(self, *args, request=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.request=  request
 
     def clean_username(self):
         username = self.cleaned_data.get('username')
@@ -211,6 +219,47 @@ class ProfileForm(forms.ModelForm):
                 self.add_error('password', e)
         return cleaned_data
     
+    def save(self, commit=True):
+        try:
+            user = super().save(commit=commit)
+        except Exception:
+            logger.exception("Erro ao alterar informações do usuário (profile)")
+            try:
+                sentry_sdk.add_breadcrumb(
+                    category="profile",
+                    message="Erro ao alterar informações do usuário",
+                    level="error",
+                    data={"path": getattr(self.request, "path", None)}
+                )
+            except Exception:
+                pass
+            raise
+        if commit and getattr(user, "pk", None) is not None:
+            try:
+                ip = _get_ip_for_log(self.request)
+                logger.info(
+                    "Informações do usuário alteradas",
+                    extra={
+                        "user_id": getattr(user, "id", None),
+                        "username_masked": mask_username(getattr(user, "username", "")),
+                        "email_masked": mask_username(getattr(user, "email", "")),
+                        "ip": ip,
+                        "path": getattr(self.request, "path", None),
+                    },
+                )
+                try:
+                    sentry_sdk.add_breadcrumb(
+                        category="profile",
+                        message="Usuário alterado",
+                        level="info",
+                        data={"user_id": getattr(user, "id", None), "ip": ip}
+                    )
+                except Exception:
+                    pass
+            except Exception:
+                logger.exception("Erro ao registrar log de perfil (não crítico)")
+        return user
+
 class ResetPasswordForm(forms.Form):
     captcha = ReCaptchaField(        
         widget=ReCaptchaV2Checkbox(attrs={

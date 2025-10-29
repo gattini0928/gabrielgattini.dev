@@ -45,6 +45,7 @@ import logging
 import sentry_sdk
 from ipware import get_client_ip
 from .utils.logs_sentry.log_sentry import log_sentry
+from .utils.client_ip.get_client_ip import _get_ip_for_log
 
 logger = logging.getLogger(__name__)
 load_dotenv()

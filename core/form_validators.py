@@ -3,6 +3,8 @@ from django.core.validators import validate_email as django_validate_email
 from django.contrib.auth import get_user_model
 from django.utils.translation import gettext_lazy as _
 import re
+import logging
+logger = logging.getLogger(__name__)
 User = get_user_model()
 
 def validate_username(username, exclude_pk=None):
@@ -63,6 +65,8 @@ def validate_email(email, exclude_pk=None):
         django_validate_email(email_clean)
     except ValidationError:
         raise ValidationError('O e-mail fornecido não é válido.')
+    except Exception:
+        logger.exeception("Erro inesperado ao validar email")
 
     # Verifica se o domínio está na lista permitida
     allowed_domains = ['gmail.com', 'icloud.com',

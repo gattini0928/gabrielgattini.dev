@@ -31,6 +31,7 @@ def validate_image_file(upload_file, max_size= 5 * 1024 * 1024, allowed_types=('
     except Exception:
         logger.exeception("Erro inesperado ao validar imagem")
         raise ValidationError(_("Arquivo inválido"))
+    
     finally:
         try:
             upload_file.seek(0)
