@@ -43,6 +43,7 @@ from django.views.decorators.http import require_GET
 from .decorators import anonymous_required
 import logging
 import sentry_sdk
+from ipware import get_client_ip
 
 logger = logging.getLogger(__name__)
 load_dotenv()
@@ -188,14 +189,21 @@ def login(request):
     activate(request.LANGUAGE_CODE)   
     login_form = LoginForm(request.POST or None, request=request)
     if getattr(request, 'limited', False):
-        ip = request.META.get("REMOTE_ADDR")
-        logger.info("Rate limit no login:", extra={"ip":ip, "path":request.path})
-        sentry_sdk.add_breadcrumb(category="ratelimit", 
-                    message="Rate limit excedido: login", 
-                    level="warning", 
-                    data={"path": getattr(request, "path", None), 
-                          "user": getattr(getattr(request, "user", None), 
-                        "pk", None), "ip": request.META.get("REMOTE_ADDR")})
+        try:
+            ip, is_routable = get_client_ip(request)
+        except Exception:
+            ip, is_routable = (None, False)
+        client_key = key_ip_or_session(request)
+        logger.info(
+        "Rate limit no login",
+        extra={"client": client_key, "ip": ip, "is_routable": is_routable, "path": request.path},
+        )
+        sentry_sdk.add_breadcrumb(
+            category="ratelimit",
+            message="Rate limit excedido: login",
+            level="warning",
+            data={"client": client_key, "ip": ip, "path": request.path, "user_id": getattr(getattr(request, "user", None), "pk", None)},
+        )
         messages.error(request, _('Você tentou fazer login muitas vezes, tente novamente após 30 minutos'))
         return render(request, 'core/pages/login.html', {'login_form': login_form, 'next_page':request.GET.get('next_page')})
     if request.method == "POST":
