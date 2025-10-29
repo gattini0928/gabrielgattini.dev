@@ -220,7 +220,7 @@ def login(request):
 @ratelimit(key=key_ip_or_session, rate='3/h', method='POST', block=False)
 def signup(request):
     signup_errors = {}
-    signup_form = SignUpForm(request.POST or None)
+    signup_form = SignUpForm(request.POST or None, request)
     if getattr(request, 'limited', False):
         log_sentry(request, key_ip_or_session, "signup")
         messages.error(request, _('Você tentou criar muitas contas, tente novamente após 1 hora'))

@@ -14,7 +14,8 @@ from django_recaptcha.widgets import ReCaptchaV2Checkbox
 import logging
 from utils.emails.email_mask import mask_username
 from .utils.ratelimit_ip import *
-from ipware import get_client_ip
+from .utils.client_ip.get_client_ip import _get_ip_for_log
+import sentry_sdk
 
 logger = logging.getLogger(__name__)
 
@@ -23,18 +24,6 @@ username_validator = RegexValidator(
     message=_("Nome de usuário inválido — use apenas letras, números, _, ., + ou -"),
     code='invalid_username'
 )
-
-def _get_ip_for_log(request):
-    """Retorna um IP plausível para logs (usa ipware e REMOTE_ADDR como fallback)."""
-    if not request:
-        return None
-    try:
-        ip, is_routable = get_client_ip(request)
-        if ip:
-            return ip
-    except Exception:
-        pass
-    return request.META.get("REMOTE_ADDR")
 
 class LoginForm(forms.Form):
     username = forms.CharField()
@@ -52,7 +41,7 @@ class LoginForm(forms.Form):
         password = cleaned_data.get('password')
 
         if username and password:
-            user = authenticate(username=username, password=password)
+            user = authenticate(request=self.request, username=username, password=password)
             masked = mask_username(username)
             ip = _get_ip_for_log(self.request)
             if user is None:
@@ -86,6 +75,10 @@ class SignUpForm(forms.ModelForm):
         model = User
         fields = ['username', 'email', 'password', 'captcha']
 
+    def __init__(self, *args, request=None, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.request=  request
+
     def clean_username(self):
         username = self.cleaned_data.get('username')
         cleaned = validate_username(username)
@@ -118,6 +111,56 @@ class SignUpForm(forms.ModelForm):
             except ValidationError as e:
                 self.add_error('password', e)
         return cleaned_data
+
+    def save(self, commit=True):
+        """
+        Salva o usuário e loga o evento de signup (INFO). 
+        Usa mask_username pra não expor PII completo.
+        """
+        try:
+            user = super().save(commit=commit)
+        except Exception:
+            # Algo inesperado ao salvar (DB, signal, etc.) -> logar stacktrace e reenviar
+            logger.exception("Erro ao salvar novo usuário (signup)")
+            # Opcional: breadcrumb no Sentry
+            try:
+                sentry_sdk.add_breadcrumb(
+                    category="signup",
+                    message="Erro ao salvar novo usuário",
+                    level="error",
+                    data={"path": getattr(self.request, "path", None)}
+                )
+            except Exception:
+                pass
+            raise
+
+        # Se salvou ok, log de INFO com dados mascarados
+        try:
+            ip = _get_ip_for_log(self.request)
+            logger.info(
+                "Usuário criado",
+                extra={
+                    "user_id": getattr(user, "id", None),
+                    "username_masked": mask_username(getattr(user, "username", "")),
+                    "email_masked": mask_username(getattr(user, "email", "")),
+                    "ip": ip,
+                    "path": getattr(self.request, "path", None),
+                },
+            )
+            # breadcrumb leve pro Sentry (não gera alerta)
+            try:
+                sentry_sdk.add_breadcrumb(
+                    category="signup",
+                    message="Usuário criado",
+                    level="info",
+                    data={"user_id": getattr(user, "id", None), "ip": ip}
+                )
+            except Exception:
+                pass
+        except Exception:
+            # Não deixe um erro de logging quebrar o fluxo
+            logger.exception("Erro ao registrar log de signup (não crítico)")
+        return user
 
 class ProfilePhotoForm(forms.ModelForm):
     class Meta:

@@ -1,6 +1,8 @@
 from django.core.exceptions import ValidationError
 from django.utils.translation import gettext_lazy as _
 from PIL import Image, UnidentifiedImageError
+import logging
+logger = logging.getLogger(__name__)
 
 def validate_image_file(upload_file, max_size= 5 * 1024 * 1024, allowed_types=('image/jpeg', 'image/png', 'image/webp')):
     size = getattr(upload_file, 'size', None)
@@ -26,6 +28,9 @@ def validate_image_file(upload_file, max_size= 5 * 1024 * 1024, allowed_types=('
     except (UnidentifiedImageError, Exception):
         raise ValidationError(_("Arquivo enviado não é uma imagem válida"))
     
+    except Exception:
+        logger.exeception("Erro inesperado ao validar imagem")
+        raise ValidationError(_("Arquivo inválido"))
     finally:
         try:
             upload_file.seek(0)
