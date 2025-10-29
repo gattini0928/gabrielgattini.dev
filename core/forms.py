@@ -13,6 +13,8 @@ from django_recaptcha.fields import ReCaptchaField
 from django_recaptcha.widgets import ReCaptchaV2Checkbox
 import logging
 from utils.emails.email_mask import mask_username
+from .utils.ratelimit_ip import *
+from ipware import get_client_ip
 
 logger = logging.getLogger(__name__)
 
@@ -32,6 +34,19 @@ class LoginForm(forms.Form):
         self.user_cache = None
         self.request = request
 
+    def _get_ip_for_log(self):
+        """Retorna um IP plausível para logs (usa ipware e REMOTE_ADDR como fallback)."""
+        if not self.request:
+            return None
+        try:
+            ip, is_routable = get_client_ip(self.request)
+            if ip:
+                return ip
+        except Exception:
+            # se ipware falhar por algum motivo, segue pro fallback
+            pass
+        return self.request.META.get("REMOTE_ADDR")
+
     def clean(self):
         cleaned_data = super().clean()
         username = cleaned_data.get('username')
@@ -39,14 +54,11 @@ class LoginForm(forms.Form):
 
         if username and password:
             user = authenticate(username=username, password=password)
+            masked = mask_username(username)
+            ip = self._get_ip_for_log()
             if user is None:
-                masked = mask_username(username)
-                remote = None
-
-                if self.request is None:
-                    remote = self.request.META.get('REMOTE_ADDR')
                 logger.warning("Falha de login para username=%s ip=%s", 
-                               masked, remote,)
+                               masked, ip,)
                 self.add_error(None, _('Usuário ou senha inválidos'))
             else:
                 masked = mask_username(user.username)
