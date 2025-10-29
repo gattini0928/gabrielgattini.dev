@@ -186,7 +186,7 @@ def social_redirect(request):
 @ratelimit(key=key_ip_or_session, rate='5/30m', method='POST', block=False)
 def login(request):
     activate(request.LANGUAGE_CODE)   
-    login_form = LoginForm(request.POST or None)
+    login_form = LoginForm(request.POST or None, request=request)
     if getattr(request, 'limited', False):
         ip = request.META.get("REMOTE_ADDR")
         logger.info("Rate limit no login:", extra={"ip":ip, "path":request.path})

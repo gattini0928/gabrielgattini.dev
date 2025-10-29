@@ -11,6 +11,10 @@ from django.core.validators import RegexValidator
 from .validators import validate_image_file
 from django_recaptcha.fields import ReCaptchaField
 from django_recaptcha.widgets import ReCaptchaV2Checkbox
+import logging
+from utils.emails.email_mask import mask_username
+
+logger = logging.getLogger(__name__)
 
 username_validator = RegexValidator(
     regex=r'^[A-Za-z0-9._+\-]+$',
@@ -23,9 +27,10 @@ class LoginForm(forms.Form):
     password = forms.CharField()
     remember_me = forms.BooleanField(required=False)
 
-    def __init__(self, *args, **kwargs):
+    def __init__(self, *args, request=None, **kwargs):
         super().__init__(*args, **kwargs)
         self.user_cache = None
+        self.request = request
 
     def clean(self):
         cleaned_data = super().clean()
@@ -35,8 +40,18 @@ class LoginForm(forms.Form):
         if username and password:
             user = authenticate(username=username, password=password)
             if user is None:
+                masked = mask_username(username)
+                remote = None
+
+                if self.request is None:
+                    remote = self.request.META.get('REMOTE_ADDR')
+                logger.warning("Falha de login para username=%s ip=%s", 
+                               masked, remote,)
                 self.add_error(None, _('Usuário ou senha inválidos'))
             else:
+                masked = mask_username(user.username)
+                logger.info("Login bem-sucedido user_id=%s username=%s", 
+                            getattr(user, "id", "-" ), masked)
                 self.user_cache = user
         return cleaned_data
     
