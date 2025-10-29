@@ -24,6 +24,18 @@ username_validator = RegexValidator(
     code='invalid_username'
 )
 
+def _get_ip_for_log(request):
+    """Retorna um IP plausível para logs (usa ipware e REMOTE_ADDR como fallback)."""
+    if not request:
+        return None
+    try:
+        ip, is_routable = get_client_ip(request)
+        if ip:
+            return ip
+    except Exception:
+        pass
+    return request.META.get("REMOTE_ADDR")
+
 class LoginForm(forms.Form):
     username = forms.CharField()
     password = forms.CharField()
@@ -34,19 +46,6 @@ class LoginForm(forms.Form):
         self.user_cache = None
         self.request = request
 
-    def _get_ip_for_log(self):
-        """Retorna um IP plausível para logs (usa ipware e REMOTE_ADDR como fallback)."""
-        if not self.request:
-            return None
-        try:
-            ip, is_routable = get_client_ip(self.request)
-            if ip:
-                return ip
-        except Exception:
-            # se ipware falhar por algum motivo, segue pro fallback
-            pass
-        return self.request.META.get("REMOTE_ADDR")
-
     def clean(self):
         cleaned_data = super().clean()
         username = cleaned_data.get('username')
@@ -55,7 +54,7 @@ class LoginForm(forms.Form):
         if username and password:
             user = authenticate(username=username, password=password)
             masked = mask_username(username)
-            ip = self._get_ip_for_log()
+            ip = _get_ip_for_log(self.request)
             if user is None:
                 logger.warning("Falha de login para username=%s ip=%s", 
                                masked, ip,)

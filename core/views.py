@@ -44,6 +44,7 @@ from .decorators import anonymous_required
 import logging
 import sentry_sdk
 from ipware import get_client_ip
+from utils.logs_sentry.log_sentry import log_sentry
 
 logger = logging.getLogger(__name__)
 load_dotenv()
@@ -189,21 +190,7 @@ def login(request):
     activate(request.LANGUAGE_CODE)   
     login_form = LoginForm(request.POST or None, request=request)
     if getattr(request, 'limited', False):
-        try:
-            ip, is_routable = get_client_ip(request)
-        except Exception:
-            ip, is_routable = (None, False)
-        client_key = key_ip_or_session(request)
-        logger.info(
-        "Rate limit no login",
-        extra={"client": client_key, "ip": ip, "is_routable": is_routable, "path": request.path},
-        )
-        sentry_sdk.add_breadcrumb(
-            category="ratelimit",
-            message="Rate limit excedido: login",
-            level="warning",
-            data={"client": client_key, "ip": ip, "path": request.path, "user_id": getattr(getattr(request, "user", None), "pk", None)},
-        )
+        log_sentry(request, key_ip_or_session, "login")
         messages.error(request, _('Você tentou fazer login muitas vezes, tente novamente após 30 minutos'))
         return render(request, 'core/pages/login.html', {'login_form': login_form, 'next_page':request.GET.get('next_page')})
     if request.method == "POST":
@@ -235,14 +222,7 @@ def signup(request):
     signup_errors = {}
     signup_form = SignUpForm(request.POST or None)
     if getattr(request, 'limited', False):
-        ip = request.META.get("REMOTE_ADDR")
-        logger.info("Rate limit no signup:", extra={"ip":ip, "path":request.path})
-        sentry_sdk.add_breadcrumb(category="ratelimit", 
-                    message="Rate limit excedido: signup", 
-                    level="warning", 
-                    data={"path": getattr(request, "path", None), 
-                        "user": getattr(getattr(request, "user", None), 
-                        "pk", None), "ip": request.META.get("REMOTE_ADDR")})
+        log_sentry(request, key_ip_or_session, "signup")
         messages.error(request, _('Você tentou criar muitas contas, tente novamente após 1 hora'))
         return render(request, 'core/pages/signup.html', {'signup_form':signup_form,
         'signup_errors':signup_errors, 'next_page': request.GET.get('next_page')})
@@ -273,9 +253,7 @@ def signup(request):
 def forgot_password(request):
     activate(request.LANGUAGE_CODE)
     if getattr(request, 'limited', False):
-        ip = request.META.get("REMOTE_ADDR")
-        logging.info("Rate limit no esqueci minha senha", extra={"ip":ip, "path":request.path})
-        sentry_sdk.add_breadcrumb(category="ratelimit", message="Rate limit excedido: forgot_password", level="warning", data={"path": getattr(request, "path", None), "user": getattr(getattr(request, "user", None), "pk", None), "ip": request.META.get("REMOTE_ADDR")})
+        log_sentry(request, key_ip_or_session, "forgot_password")
         messages.error(_("Você solicitou a troca de senha muitas vezes, tente novamente mais tarde"))
         return render(request, 'core/forms/forgot_password.html')
     if request.method == 'POST':
@@ -365,9 +343,7 @@ def forgot_password(request):
 def reset_password(request, uidb64, token):
     activate(request.LANGUAGE_CODE)
     if getattr(request, 'limited', False):
-        ip = request.META.get("REMOTE_ADDR")
-        logging.info("Rate limit no reset de senha", extra={"ip":ip, "path":request.path})
-        sentry_sdk.add_breadcrumb(category="ratelimit", message="Rate limit excedido: reset_password", level="warning", data={"path": getattr(request, "path", None), "user": getattr(getattr(request, "user", None), "pk", None), "ip": request.META.get("REMOTE_ADDR")})
+        log_sentry(request, key_ip_or_session, "reset_password")
         messages.error(_("Você tentou a trocar sua senha muitas vezes, tente novamente mais tarde"))
         return render(request, 'core/forms/reset_password.html', {"form_errors":form_errors, "form":form})
     try:
@@ -408,9 +384,7 @@ def password_reseted(request):
 def project(request, project_id, slug):
     activate(request.LANGUAGE_CODE)
     if getattr(request, 'limited', False):
-        ip = request.META.get("REMOTE_ADDR")
-        logger.info("Rate limit no projeto %s", project_id, extra={"ip": ip, "path": request.path})
-        sentry_sdk.add_breadcrumb(category="ratelimit", message="Rate limit excedido: project", level="warning", data={"path": getattr(request, "path", None), "user": getattr(getattr(request, "user", None), "pk", None), "ip": request.META.get("REMOTE_ADDR")})
+        log_sentry(request, key_ip_or_session, "project", is_project_view=True, project_id=project_id)
         messages.error(_("Você enviou muitos feedbacks de uma vez. Tente novamente mais tarde"))
         return redirect("core:project", project_id=project_id, slug=slug)
     project = Project.get_by_id_and_lang_slug(project_id, slug)
@@ -551,9 +525,7 @@ def project(request, project_id, slug):
 def bug(request):
     activate(request.LANGUAGE_CODE)
     if getattr(request, 'limited', False):
-        ip = request.META.get("REMOTE_ADDR")
-        logging.info("Rate limit para bug", extra={"ip":ip, "path":request.path})
-        sentry_sdk.add_breadcrumb(category="ratelimit", message="Rate limit excedido: bug", level="warning", data={"path": getattr(request, "path", None), "user": getattr(getattr(request, "user", None), "pk", None), "ip": request.META.get("REMOTE_ADDR")})
+        log_sentry(request, key_ip_or_session,"bug")
         messages.error(_("Você tentou reportar um bug muitas vezes, tente novamente mais tarde"))
         return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
     if request.method == 'POST':
@@ -660,9 +632,7 @@ def bug(request):
 def comment(request):
     activate(request.LANGUAGE_CODE)
     if getattr(request, 'limited', False):
-        ip = request.META.get("REMOTE_ADDR")
-        logging.info("Rate limit para comentario", extra={"ip":ip, "path":request.path})
-        sentry_sdk.add_breadcrumb(category="ratelimit", message="Rate limit excedido: comment", level="warning", data={"path": getattr(request, "path", None), "user": getattr(getattr(request, "user", None), "pk", None), "ip": request.META.get("REMOTE_ADDR")})
+        log_sentry(request, key_ip_or_session,"comment")
         messages.error(_("Você tentou enviar muitos comentários, tente novamente mais tarde"))
         return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
     if request.method != 'POST':
@@ -877,9 +847,7 @@ def profile(request):
 @ratelimit(key=key_user_or_ip, rate='5/h', method='POST', block=False)
 def update_profile_picture(request):
     if getattr(request, "limited", False):
-        ip = request.META.get("REMOTE_ADDR")
-        logger.info("Rate limit excidido em profile", extra={"user": request.user.pk, "ip":ip})
-        sentry_sdk.add_breadcrumb(category="ratelimit", message="Rate limit excedido: update_profile_picture", level="warning", data={"path": getattr(request, "path", None), "user": getattr(getattr(request, "user", None), "pk", None), "ip": request.META.get("REMOTE_ADDR")})
+        log_sentry(request, key_user_or_ip,"update_profile_picture")
         messages.error(request, _("Você enviou imagens rápido demais. Tente novamente mais tarde"))
         return redirect("core:profile")
     if request.method == 'POST':
@@ -912,9 +880,7 @@ def update_profile_picture(request):
 @ratelimit(key=key_ip_or_session, rate='20/h', method='POST', block=False)
 def update_feedback(request, feedback_id):
     if getattr(request, "limited", False):
-        ip = request.META.get("REMOTE_ADDR")
-        logger.info("Rate limit excedido no update de feedback", extra={"feedback_id": feedback_id, "ip":ip})
-        sentry_sdk.add_breadcrumb(category="ratelimit", message="Rate limit excedido: update_feedback", level="warning", data={"path": getattr(request, "path", None), "user": getattr(getattr(request, "user", None), "pk", None), "ip": request.META.get("REMOTE_ADDR")})
+        log_sentry(request, key_ip_or_session,"update_feedback")
         messages.error(request, _("Você está editando feedbacks rápido demais. Tente novamente mais tarde"))
         return redirect("core:profile")
     feedback = get_object_or_404(Feedback, pk=feedback_id)
@@ -976,9 +942,7 @@ def delete_feedback(request, feedback_id):
 @ratelimit(key=key_ip_or_session, rate="20/h", method="POST", block=False)
 def update_comment(request, comment_id):
     if getattr(request, "limited", False):
-        ip = request.META.get("REMOTE_ADDR")
-        logger.info("Rate limit excedido no update de comentario", extra={"comment_id": comment_id, "ip":ip})
-        sentry_sdk.add_breadcrumb(category="ratelimit", message="Rate limit excedido: update_comment", level="warning", data={"path": getattr(request, "path", None), "user": getattr(getattr(request, "user", None), "pk", None), "ip": request.META.get("REMOTE_ADDR")})
+        log_sentry(request, key_ip_or_session,"update_comment")
         messages.error(request, _("Você está editando comentarios rápido demais. Tente novamente mais tarde"))
         return redirect("core:profile")
     comment = get_object_or_404(Comment, pk=comment_id)
@@ -1041,7 +1005,7 @@ def logout(request):
     django_logout(request)
     messages.info(request, _('%(username)s você foi deslogado com sucesso')
                       % {'username': user.username})
-    logger.info("Usuário %s deslogado", user.username)
+    logger.info(f"Usuário user={user.username} deslogado")
     return redirect("core:login")
 
 def debug_ip(request):
