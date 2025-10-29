@@ -1,4 +1,3 @@
-# core/sentry_config.py
 import os
 import logging
 import sentry_sdk
@@ -9,8 +8,8 @@ from dotenv import load_dotenv
 load_dotenv()
  
 sentry_logging = LoggingIntegration(
-    level=logging.INFO,        # breadcrumbs para INFO e acima
-    event_level=logging.WARNING  # WARNING e acima vira evento enviado ao Sentry
+    level=logging.INFO,       
+    event_level=logging.WARNING
 )
 
 SENSITIVE_KEYS = {
@@ -63,7 +62,6 @@ def init_sentry(dsn: str | None = None, environment: str | None = None):
     """
     dsn = dsn or os.getenv("SENTRY_DSN")
     if not dsn:
-        # Sem DSN, não inicializa (útil para dev local sem configurar)
         return
 
     sentry_sdk.init(

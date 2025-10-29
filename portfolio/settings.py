@@ -83,6 +83,7 @@ MIDDLEWARE = [
     "django_ratelimit.middleware.RatelimitMiddleware",
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'allauth.account.middleware.AccountMiddleware',
+    'core.middleware.request_middleware.RequestIDMiddleware',
     'core.middleware.error_log.CustomErrorMiddleware',
     'core.middleware.maintenance_page.MaintenanceModeMiddleware',
     'django_auto_logout.middleware.auto_logout',
@@ -272,6 +273,11 @@ os.makedirs(LOG_DIR, exist_ok=True)  # garante que exista
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,
+    'filters': {
+        "request_id": {
+            "()": "core.middleware.request_middleware.RequestIDFilter"
+        },
+    },
     'formatters': {
         'verbose': {
             'format': '[{asctime}]:{levelname} - {name} - {module}.py (line {lineno:d}). {message}',
@@ -283,6 +289,7 @@ LOGGING = {
             'level': 'INFO',
             'class': 'logging.StreamHandler',
             'formatter': 'verbose',
+            "filters": ["request_id"],
             'stream': 'ext://sys.stdout',
         },
         'file': {
@@ -290,11 +297,13 @@ LOGGING = {
             'class': 'logging.FileHandler',
             'filename': os.path.join(LOG_DIR, 'errors.log'),
             'formatter': 'verbose',
+            "filters": ["request_id"],
         },
         'mail_admins': {
             'level': 'ERROR',
             'class': 'django.utils.log.AdminEmailHandler',
             'include_html': True,
+            "filters": ["request_id"],
         },
     },
     'loggers': {
