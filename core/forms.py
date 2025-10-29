@@ -12,7 +12,7 @@ from .validators import validate_image_file
 from django_recaptcha.fields import ReCaptchaField
 from django_recaptcha.widgets import ReCaptchaV2Checkbox
 import logging
-from utils.emails.email_mask import mask_username
+from .utils.emails.email_mask import mask_username
 from .utils.ratelimit_ip import *
 from .utils.client_ip.get_client_ip import _get_ip_for_log
 import sentry_sdk

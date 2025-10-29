@@ -44,7 +44,7 @@ from .decorators import anonymous_required
 import logging
 import sentry_sdk
 from ipware import get_client_ip
-from utils.logs_sentry.log_sentry import log_sentry
+from .utils.logs_sentry.log_sentry import log_sentry
 
 logger = logging.getLogger(__name__)
 load_dotenv()
