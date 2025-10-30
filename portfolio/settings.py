@@ -85,6 +85,7 @@ MIDDLEWARE = [
     'allauth.account.middleware.AccountMiddleware',
     'core.middleware.request_middleware.RequestIDMiddleware',
     'core.middleware.error_log.CustomErrorMiddleware',
+    'core.middleware.log_sentry_middleware.ExceptionLoggingMiddleware'
     'core.middleware.maintenance_page.MaintenanceModeMiddleware',
     'django_auto_logout.middleware.auto_logout',
 ]

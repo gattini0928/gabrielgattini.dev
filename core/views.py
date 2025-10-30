@@ -46,6 +46,7 @@ import sentry_sdk
 from ipware import get_client_ip
 from .utils.logs_sentry.log_sentry import log_sentry
 from .utils.client_ip.get_client_ip import _get_ip_for_log
+from .utils.logging_utils import sanitize_for_log
 
 logger = logging.getLogger(__name__)
 load_dotenv()
@@ -204,13 +205,6 @@ def login(request):
                 request.session.set_expiry(0)
             user.backend = 'core.backends.EmailOrUsernameModelBackend'
             auth_login(request,user)
-            logger.info("Usuário logado: %s", user.username)
-            sentry_sdk.add_breadcrumb(
-            category="login",
-                message="user_authenticated",
-                level="info",
-                data={"user": user.username}
-            )
             messages.success(request, _(
                     '@%(username)s logado com sucesso, bem vindo ao site!') % {'username': user.username})
             request.session['from_auth'] = True
@@ -234,13 +228,6 @@ def signup(request):
             user.save()
             user.backend = 'core.backends.EmailOrUsernameModelBackend'  
             auth_login(request, user)
-            logger.info("Usuário registrado: %s", user.username)
-            sentry_sdk.add_breadcrumb(
-                category="signup",
-                message="user_created",
-                level="info",
-                data={"user": user.username}
-            )
             messages.success(request, _(
                 '@%(username)s cadastrado com sucesso, bem vindo ao site!') % {'username': user.username})
             request.session['from_auth'] = True
@@ -295,10 +282,11 @@ def forgot_password(request):
                         t.start()
 
                         logger.info("Reenvio de e-mail de redefinição de senha realizado com sucesso user_id=%s", user.pk)
-                        sentry_sdk.capture_message(
-                            "Reenvio de e-mail de redefinição de senha realizado com sucesso",
+                        sentry_sdk.add_breadcrumb(
+                            category="token",
+                            message="success_token",
                             level="info",
-                            extra={
+                            data={
                                 "user_id": user.pk,
                                 "email_masked": mask_email(user.email) if user.email else None,
                                 "path": getattr(request, "path", None),
@@ -312,7 +300,7 @@ def forgot_password(request):
                         return redirect("core:forgot_password")
                     else:
                         # Se ainda não conseguiu gerar, registra erro e mostra mensagem ao usuário
-                        logger.error("Erro ao gerar token/link (segunda tentativa) para email=%s user_id=%s", user.email, user.pk)
+                        logger.error("Erro ao gerar token/link (segunda tentativa) para email=%s user_id=%s", mask_email(user.email), user.pk)
                         sentry_sdk.capture_message(
                             "Erro persistente ao gerar token/link para recuperação de senha",
                             level="error",
@@ -361,12 +349,12 @@ def reset_password(request, uidb64, token):
                 user.set_password(form.cleaned_data["password"])
                 user.last_password_change = timezone.now()
                 user.save()
-                logger.info("Usuário %s atualizou a senha com sucesso!", user.username)
+                logger.info("Usuário %s atualizou a senha com sucesso!", mask_username(user.username))
                 sentry_sdk.add_breadcrumb(
                     category="reset_password",
                     message="user_reset_password",
                     level="info",
-                    data={"user", user.username}
+                    data={"user": mask_username(user.username)}
                 )
                 messages.success(request, _("Senha atualizada com sucesso"))
                 return redirect('core:password_reseted')
@@ -445,13 +433,13 @@ def project(request, project_id, slug):
                     logger.info(
                         "Feedback para o projeto: projeto=%s user=%s",
                         project.name_pt,
-                        request.user.username if request.user.is_authenticated else "Anônimo"
+                        mask_username(request.user.username) if request.user.is_authenticated else "Anônimo"
                     )
                     sentry_sdk.add_breadcrumb(
                         category="project_feedback",
                         message="feedback_project",
                         level="info",
-                        data={"user": request.user.username, "project": project.name_pt}
+                        data={"user": mask_username(request.user.username), "project": project.name_pt}
                     )
                     message = render_to_string('core/emails/thanks_feedback.html', {
                         'user': request.user,
@@ -573,13 +561,15 @@ def bug(request):
                 recent_bug_ids.append(bug.id)
                 request.session["anon_bug_ids"] = recent_bug_ids
 
-            logger.info("Reporte de bug %s", bug.content)
+            preview = sanitize_for_log(bug.content, max_len=200)
+            logger.info("Reporte de bug", extra={"bug_preview": preview, "bug_id": getattr(bug, "id", None)})
             sentry_sdk.add_breadcrumb(
-                category="bug_report",
-                message="bug_report",
-                level="warning",
-                data={"bug":bug.content}
+                    category="bug_report",
+                    message="bug_report",
+                    level="warning",
+                    data={"bug_id": getattr(bug, "id", None), "preview": preview}
                 )
+
 
             subject = f"🐞 Novo Bug Reportado por {request.user.username if request.user.is_authenticated else 'Anônimo'}"
             content = (bug.content or '').strip()
@@ -695,13 +685,14 @@ def comment(request):
             comment_ids.append(comment.id)
             request.session['anon_comment_ids'] = comment_ids
 
-    logger.info("Comentário %s", comment.content)
+    preview = sanitize_for_log(comment.content, max_len=200)
+    logger.info("Comentario", extra={"comment_preview": preview, "comment_id": getattr(comment, "id", None)})
     sentry_sdk.add_breadcrumb(
-        category="comment",
-        message="comment",
-        level="info",
-        data={"comment":comment.content}
-    )
+            category="comment",
+            message="bug_report",
+            level="warning",
+            data={"comment_id": getattr(comment, "id", None), "preview": preview}
+        )
     # notificar por e-mail (mantive tuas linhas)
     subject = f"📰 Novo Comentário feito por {request.user.username if request.user.is_authenticated else 'Anônimo'}"
     message = f"Comentário:\n\n{comment.content}"
@@ -811,7 +802,11 @@ def profile(request):
                         user_obj.save()
                         messages.success(request,_("Alterações feitas com sucesso"))
                         logger.info("User %s updated profile (username/email).", request.user.pk)
-                        sentry_sdk.capture_message(f"Profile updated for user {request.user.pk}", level="info")
+                        sentry_sdk.add_breadcrumb(
+                                    category="auth",
+                                    message="profile",
+                                    level="info",
+                                    data={"user_id":mask_username(user.username)})
                         logger.info("Profile change details", extra={
                             "user": request.user.pk,
                             "email_old_masked": mask_email(user.email),

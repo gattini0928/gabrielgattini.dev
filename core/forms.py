@@ -44,19 +44,61 @@ class LoginForm(forms.Form):
             user = authenticate(request=self.request, username=username, password=password)
             masked = mask_username(username)
             ip = _get_ip_for_log(self.request)
+
             if user is None:
-                logger.warning("Falha de login para username=%s ip=%s", 
-                               masked, ip,)
+                # Falha de autenticação -> WARNING com contexto
+                logger.warning(
+                    "Falha de login",
+                    extra={
+                        "username_masked": masked,
+                        "ip": ip,
+                        "path": getattr(self.request, "path", None),
+                    },
+                )
+                try:
+                    sentry_sdk.add_breadcrumb(
+                        category="auth",
+                        message="login_failed",
+                        level="warning",
+                        data={
+                            "username_masked": masked,
+                            "ip": ip,
+                            "path": getattr(self.request, "path", None),
+                        },
+                    )
+                except Exception:
+                    pass
+
                 self.add_error(None, _('Usuário ou senha inválidos'))
             else:
-                masked = mask_username(user.username)
-                logger.info("Login bem-sucedido user_id=%s username=%s", 
-                            getattr(user, "id", "-" ), masked)
+                # Login bem-sucedido -> INFO com contexto
+                logger.info(
+                    "Login bem-sucedido",
+                    extra={
+                        "user_id": getattr(user, "id", None),
+                        "username_masked": mask_username(getattr(user, "username", "")),
+                        "ip": ip,
+                        "path": getattr(self.request, "path", None),
+                    },
+                )
+                try:
+                    sentry_sdk.add_breadcrumb(
+                        category="auth",
+                        message="user_authenticated",
+                        level="info",
+                        data={
+                            "user_id": getattr(user, "id", None),
+                            # não incluir username cru; se quiser, use masked
+                            "username_masked": mask_username(getattr(user, "username", "")),
+                            "ip": ip,
+                        },
+                    )
+                except Exception:
+                    pass
+
                 self.user_cache = user
+
         return cleaned_data
-    
-    def get_user(self):
-        return self.user_cache
 
 class SignUpForm(forms.ModelForm):
     captcha = ReCaptchaField(        
