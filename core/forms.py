@@ -95,9 +95,7 @@ class LoginForm(forms.Form):
                     )
                 except Exception:
                     pass
-
                 self.user_cache = user
-
         return cleaned_data
     def get_user(self):
         return self.user_cache
