@@ -47,6 +47,8 @@ from ipware import get_client_ip
 from .utils.logs_sentry.log_sentry import log_sentry
 from .utils.client_ip.get_client_ip import _get_ip_for_log
 from .utils.logging_utils import sanitize_for_log
+from core.utils.redis_decorator.cache_decorators import cache_project_page_safe
+from types import SimpleNamespace
 
 logger = logging.getLogger(__name__)
 load_dotenv()
@@ -392,7 +394,7 @@ def reset_password(request, uidb64, token):
 def password_reseted(request):
     return render(request, "core/forms/password_reseted.html")
 
-#Implementar Cache
+# @cache_project_page_safe(timeout=60*60)
 @ratelimit(key=key_ip_or_session, rate='5/h', method='POST', block=False)
 def project(request, project_id, slug):
     activate(request.LANGUAGE_CODE)
@@ -442,7 +444,11 @@ def project(request, project_id, slug):
                     feedback = feedback_form.save(commit=False)
                     if request.user.is_authenticated:
                         feedback.user = request.user
+                        username_for_display = request.user.username
+                        context_user = request.user
                     else:
+                        username_for_display = _("Anônimo")
+                        context_user = SimpleNamespace(username=username_for_display, email='')
                         # se não tiver visitor_id, geramos um agora e vinculamos ao feedback
                         if not visitor_id:
                             visitor_id = str(uuid.uuid4())
@@ -453,7 +459,8 @@ def project(request, project_id, slug):
                     # Incremetando contagem de ip apenas após success
                     cache.set(key, count + 1, timeout=window)
                     #Mensagem de e-mail ao usuário
-                    messages.success(request, _("Obrigado pelo seu feedback @%(username)s") % {"username": request.user.username})
+                    if request.user.is_authenticated:
+                        messages.success(request, _("Obrigado pelo seu feedback @%(username)s") % {"username": username_for_display})
                     logger.info(
                         "Feedback para o projeto: projeto=%s user=%s",
                         project.name_pt,
@@ -463,25 +470,34 @@ def project(request, project_id, slug):
                         category="project_feedback",
                         message="feedback_project",
                         level="info",
-                        data={"user": mask_username(request.user.username), "project": project.name_pt}
+                        data={"user": mask_username(username_for_display) if request.user.is_authenticated else "Anônimo", "project": project.name_pt}
                     )
                     message = render_to_string('core/emails/thanks_feedback.html', {
-                        'user': request.user,
+                        'user': context_user,
                         'site_link' : request.build_absolute_uri(
                         reverse('core:homepage'))
                         })
                     text_content = strip_tags(message)
-                    email_content = EmailMultiAlternatives(
-                        'Agradecimento pelo Feedback', text_content, settings.DEFAULT_FROM_EMAIL, [request.user.email])
-                    email_content.attach_alternative(message, 'text/html')
-                    t2 = Thread(target=send_email_async, args=(email_content,))
-                    t2.start()
+                    recipient = None
+                    if request.user.is_authenticated:
+                        user_email = getattr(request.user, "email", None)
+                        if user_email:
+                            recipient = [user_email]
+                    if recipient:
+                        email_content = EmailMultiAlternatives(
+                            'Agradecimento pelo Feedback', text_content, settings.DEFAULT_FROM_EMAIL, recipient)
+                        email_content.attach_alternative(message, 'text/html')
+                        t2 = Thread(target=send_email_async, args=(email_content,))
+                        t2.start()
+                    else:
+                        logger.info("Skipping thank-you email for feedback id=%s (no recipient)", feedback.pk)
                 if not request.user.is_authenticated:
                     feedback_ids = request.session.get('anon_feedback_ids', [])
                     # evita duplicatas
                     if feedback.id not in feedback_ids:
                         feedback_ids.append(feedback.id)
                         request.session['anon_feedback_ids'] = feedback_ids
+                        messages.success(request, _("Obrigado pelo seu feedback!"))
                     # mensagens
                     else:
                         logger.info("Feedback de usuário anônimo para o projeto %s", project.name_pt)
@@ -491,8 +507,6 @@ def project(request, project_id, slug):
                             level="info",
                             data={"project":project.name_pt}
                         )
-                        messages.success(request, _("Obrigado pelo seu feedback!"))
-
                     # envio de e-mail para mim
                     subject = f"⭐ {request.user.username if request.user.is_authenticated else 'Anônimo'}"
                     message = (
@@ -1025,7 +1039,7 @@ def logout(request):
     django_logout(request)
     messages.info(request, _('%(username)s você foi deslogado com sucesso')
                       % {'username': user.username})
-    logger.info(f"Usuário user={user.username} deslogado")
+    logger.info(f"Usuário user={mask_username(user.username)} deslogado")
     return redirect("core:login")
 
 def debug_ip(request):

@@ -948,3 +948,6 @@ msgstr "You're editing feedbacks too quickly. Please try again later"
 
 msgid  "Você está editando comentarios rápido demais. Tente novamente mais tarde"
 msgstr "You're editing comments too quickly. Please try again later"
+
+msgid "Anônimo"
+msgstr "Anonymous"

@@ -1,5 +1,6 @@
 {% extends 'core/partials/base.html' %}
 {% load static %}
+{% load cache %}
 {% load i18n %}
 {% get_current_language as LANGUAGE_CODE %}
 {% block meta %}
@@ -24,6 +25,7 @@
 {% include 'core/navbars/navprojects.html' %}
 <main>
     <h1 class="gradient-text">{{project.name_translated}}</h1>
+    {% cache 3600 project_videos project.id LANGUAGE_CODE %}
     <div class="container-project">
         <div class="video-card">
             <h2>{% trans 'Vídeo de Apresentação' %}</h2>
@@ -53,6 +55,7 @@
             </div>
         </div>
     </div>
+    {% endcache %}
     <div class="project-description">
         <div class="title-icon">
             <h2>{% trans "Descrição do Projeto" %}</h2>

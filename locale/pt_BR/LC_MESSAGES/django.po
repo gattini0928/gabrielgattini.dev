@@ -833,3 +833,6 @@ msgstr "Você está editando feedbacks rápido demais. Tente novamente mais tard
 
 msgid "You're editing comments too quickly. Please try again later"
 msgstr "Você está editando comentarios rápido demais. Tente novamente mais tarde"
+
+msgid "Anonymous"
+msgstr "Anônimo"

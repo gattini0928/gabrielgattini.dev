@@ -255,6 +255,8 @@ CACHES = {
         "KEY_PREFIX": "portfolio",
     }
 }
+PROJECT_PAGE_CACHE_TIMEOUT = 60 * 60
+
 # Verificar em Produção
 # SESSION_COOKIE_SECURE = True # só em HTTPS True em production
 # SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
