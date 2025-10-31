@@ -99,6 +99,8 @@ class LoginForm(forms.Form):
                 self.user_cache = user
 
         return cleaned_data
+    def get_user(self):
+        return self.user_cache
 
 class SignUpForm(forms.ModelForm):
     captcha = ReCaptchaField(        
