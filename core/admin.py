@@ -1,5 +1,10 @@
 from django.contrib import admin
 from .models import *
+from django.contrib.auth import get_user_model
+import logging
+
+logger = logging.getLogger(__name__)
+User = get_user_model()
 
 admin.site.register(User)
 admin.site.register(Feedback)
@@ -41,5 +46,14 @@ class NotificationsAdmin(admin.ModelAdmin):
     def save_model(self, request, obj, form, change):
         is_new = obj.pk is None 
         super().save_model(request, obj, form, change)
+        notif = obj
+        recipients_qs = User.objects.filter(is_active=True)
+        recipients_count = recipients_qs.count()
+
+        logger.info(
+            "Enfileirado envio de notification",
+            extra={"notification_id": notif.pk, 
+                   "recipients_count": recipients_count}
+                    )
         if is_new:
             notify_all_users(obj.title_translated, obj.description_translated, obj.link)

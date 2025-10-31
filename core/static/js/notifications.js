@@ -1,25 +1,3 @@
-// document.getElementById('bell-icon').addEventListener('click', () => {
-//     const csrftoken = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
-
-//     fetch('/notifications/mark_seen/', {
-//         method: 'POST',
-//         headers: {
-//             'X-CSRFToken': csrftoken,
-//             'Content-Type': 'application/json',
-//         }
-//     })
-//     .then(response => response.json())
-//     .then(data => {
-//         if (data.success) {
-//             const counter = document.querySelector('.notification-count');
-//             if (counter) {
-//                 counter.style.display = "none";
-//             }
-//         }
-//     });
-// });
-
-// pega csrftoken do <meta> ou do cookie como fallback
 function getCSRFToken() {
     const meta = document.querySelector('meta[name="csrf-token"]');
     if (meta) return meta.getAttribute('content');
@@ -35,7 +13,6 @@ function getCSRFToken() {
 
 const csrftoken = getCSRFToken();
 
-// seleciona todos os ícones de sino por id(s) ou classe
 const bellElements = [
     document.getElementById('bell-icon'),
     document.getElementById('bell-icon-desktop'),].filter(Boolean);
@@ -48,7 +25,7 @@ bellElements.forEach(el => {
                 'X-CSRFToken': csrftoken,
                 'Content-Type': 'application/json',
             },
-            body: JSON.stringify({}) // vazio ok
+            body: JSON.stringify({})
         })
         .then(response => {
             if (!response.ok) throw new Error(`HTTP ${response.status}`);

@@ -64,7 +64,31 @@ def homepage(request):
 @login_required
 def mark_notifications_as_seen(request):
     activate(request.LANGUAGE_CODE)
-    UserNotification.objects.filter(user=request.user, seen=False).update(seen=True)
+    qs = UserNotification.objects.filter(user=request.user, seen=False)
+    updated_count = qs.update(seen=True)
+    logger.info(
+    "Notificações marcadas como vistas",
+    extra={
+        "user": request.user.pk,
+        "username_masked": mask_username(request.user.username),
+        "marked_count": updated_count,
+        "ip": _get_ip_for_log(request),
+        "path": getattr(request, "path", None),
+    }
+    )
+    try:
+        sentry_sdk.add_breadcrumb(
+            category="notification",
+            message="mark_notifications_as_seen",
+            level="info",
+            data={
+                "user_id": request.user.pk,
+                "marked_count": updated_count,
+                "path": getattr(request, "path", None),
+            },
+        )
+    except Exception:
+        logger.debug("Falha ao adicionar breadcrumb (não crítico)")
     return JsonResponse({'success': True})
 
 @require_GET
