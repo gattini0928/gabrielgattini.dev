@@ -26,6 +26,7 @@
 <main>
     <h1 class="gradient-text">{{project.name_translated}}</h1>
     {% cache 3600 project_videos project.id LANGUAGE_CODE %}
+    <!-- CACHE_DEBUG: {% now "U" %} -->
     <div class="container-project">
         <div class="video-card">
             <h2>{% trans 'Vídeo de Apresentação' %}</h2>
