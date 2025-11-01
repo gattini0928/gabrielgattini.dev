@@ -542,19 +542,12 @@ def project(request, project_id, slug):
     else:
         feedback_form = FeedbackProjectForm()
 
-    lang = getattr(request, "LANGUAGE_CODE", "default")
-    videos_cache_key = f"project_videos:{project.id}:{lang}"
-    videos_html = cache.get(videos_cache_key)
-    if videos_html is None:
-        videos_html = render_to_string("core/partials/project_videos.html", {"project": project})
-        cache.set(videos_cache_key, videos_html, timeout=60 * 60)
-        
     return render(request, 'core/pages/project.html', {
         'project': project,
         'feedback_form': feedback_form,
         'LANGUAGE_CODE': request.LANGUAGE_CODE,
         'form_errors': form_errors,
-        'videos_html':videos_html,
+        'PROJECT_PAGE_CACHE_TIMEOUT': settings.PROJECT_PAGE_CACHE_TIMEOUT,
     })
 
 @ratelimit(key=key_ip_or_session, rate='5/h', method='POST', block=False)
