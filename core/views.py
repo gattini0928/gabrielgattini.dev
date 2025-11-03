@@ -25,7 +25,6 @@ from datetime import timedelta
 from django.http import JsonResponse
 from django.views.decorators.http import require_POST
 from django.db import IntegrityError, transaction
-from django.http import HttpResponse
 from threading import Thread
 from .utils.emails.emails import send_email_async
 from .utils.client_ip.get_client_ip import get_client_ip
