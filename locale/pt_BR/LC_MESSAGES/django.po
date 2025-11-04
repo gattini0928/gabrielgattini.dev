@@ -854,3 +854,6 @@ msgstr "Agradecimento pelo Comentário"
 
 msgid "Thank you for reporting the bug"
 msgstr "Agradecimento pelo Bug reportado"
+
+msgid "Welcome to my website, %(username)! Here you can get to know me and take a look at my projects. You can create feedback and help me a lot. The site is in Beta version, and in the future, authenticated users like you will have special privileges. Thank you!"
+msgstr "Bem-vindo ao meu site %(username)! Aqui você poderá me conhecer e dar uma olhada nos meu projetos, você pode criar um feedback e me ajudar muito, o site está em versão Beta e futuramente usuários autenticados como você terão privilégios, obrigado!"

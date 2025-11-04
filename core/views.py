@@ -258,6 +258,16 @@ def signup(request):
             messages.success(request, _(
                 '@%(username)s cadastrado com sucesso, bem vindo ao site!') % {'username': user.username})
             request.session['from_auth'] = True
+            try:
+                message = render_to_string('core/emails/welcome.html', {
+                'user': user,
+                'site_link' : request.build_absolute_uri(reverse('core:homepage'))})
+                subject = _("Bem-Vindo")
+                email = user.email
+                send_email_task.delay(subject, message, email)
+            except Exception as e:
+                logger.exception("Falha ao enfileirar no Celery. Usando Thread. Erro: %s", e)
+                send_email_async_thread(subject, message, email)
             return redirect(f"{reverse('core:signup')}?next_page={reverse('core:homepage')}") # &from_auth=1
         else:
             signup_errors = signup_form.errors
