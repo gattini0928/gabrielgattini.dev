@@ -488,18 +488,26 @@ def project(request, project_id, slug):
                         'site_link' : request.build_absolute_uri(
                         reverse('core:homepage'))
                         })
-                    text_content = strip_tags(message)
+                    subject = _("Agradecimento pelo Feedback")
                     recipient = None
                     if request.user.is_authenticated:
                         user_email = getattr(request.user, "email", None)
                         if user_email:
-                            recipient = [user_email]
+                            recipient = user_email
                     if recipient:
-                        email_content = EmailMultiAlternatives(
-                            'Agradecimento pelo Feedback', text_content, settings.DEFAULT_FROM_EMAIL, recipient)
-                        email_content.attach_alternative(message, 'text/html')
-                        t2 = Thread(target=send_email_async, args=(email_content,))
-                        t2.start()
+                        try:
+                            send_email_task.delay(subject, message, recipient)
+                        except Exception as e:
+                            logger.exception("Falha ao enfileirar no Celery. Usando Thread. Erro: %s", e)
+                            sentry_sdk.add_breadcrumb(
+                                category="celery",
+                                message="celery_not_send",
+                                level="info",
+                                data={
+                                    "path": getattr(request, "path", None),
+                                    }
+                                )
+                            send_email_async_thread(subject, message, recipient)
                     else:
                         logger.info("Skipping thank-you email for feedback id=%s (no recipient)", feedback.pk)
                 if not request.user.is_authenticated:
@@ -644,18 +652,26 @@ def bug(request):
             
             if request.user.is_authenticated:
                 messages.success(request, _("Obrigado @%(username)s pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!") % {"username":request.user.username})
-                
-                message = render_to_string('core/emails/thanks_bug.html', {
-                'user': request.user,
-                'site_link' : request.build_absolute_uri(
-                reverse('core:homepage'))
-                })
-                text_content = strip_tags(message)
-                email_content = EmailMultiAlternatives(
-                'Agradecimento pelo Bug Reportado', text_content, settings.DEFAULT_FROM_EMAIL, [request.user.email])
-                email_content.attach_alternative(message, 'text/html')
-                t2 = Thread(target=send_email_async, args=(email_content,))
-                t2.start()
+                try:
+                    message = render_to_string('core/emails/thanks_bug.html', {
+                    'user': request.user,
+                    'site_link' : request.build_absolute_uri(
+                    reverse('core:homepage'))
+                    })
+                    subject = _('Agradecimento pelo Bug Reportado')
+                    to_email = request.user.email
+                    send_email_task.delay(subject, message, to_email)
+                except Exception as e:
+                    logger.exception("Falha ao enfileirar no Celery. Usando Thread. Erro: %s", e)
+                    sentry_sdk.add_breadcrumb(
+                        category="celery",
+                        message="celery_not_send",
+                        level="info",
+                        data={
+                            "path": getattr(request, "path", None),
+                            }
+                        )
+                    send_email_async_thread(subject, message, request.user.email)
             else:
                 messages.success(request, _("Obrigado pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!"))
         else:
@@ -762,19 +778,26 @@ def comment(request):
                             httponly=True, samesite="Lax", secure=not settings.DEBUG)
         messages.success(request, _("Obrigado pelo comentário!"))
     else:
-        messages.success(request, _("Obrigado pelo comentário @%(username)s!") % {"username": request.user.username})
-        message = render_to_string('core/emails/thanks_comment.html', {
-            'user': request.user,
-            'site_link' : request.build_absolute_uri(
-            reverse('core:homepage'))
-        })
-        text_content = strip_tags(message)
-        email_content = EmailMultiAlternatives(
-        'Agradecimento pelo Comentário', text_content, settings.DEFAULT_FROM_EMAIL, [request.user.email])
-        email_content.attach_alternative(message, 'text/html')
-        t2 = Thread(target=send_email_async, args=(email_content,))
-        t2.start()
-
+        try:
+            messages.success(request, _("Obrigado pelo comentário @%(username)s!") % {"username": request.user.username})
+            message = render_to_string('core/emails/thanks_comment.html', {
+                'user': request.user,
+                'site_link' : request.build_absolute_uri(
+                reverse('core:homepage'))
+            })
+            subject = _('Agradecimento pelo Comentário')
+            send_email_task.delay(subject, message, request.user.email)
+        except Exception as e:
+            logger.exception("Falha ao enfileirar no Celery. Usando Thread. Erro: %s", e)
+            sentry_sdk.add_breadcrumb(
+                category="celery",
+                message="celery_not_send",
+                level="info",
+                data={
+                    "path": getattr(request, "path", None),
+                    }
+                )
+            send_email_async_thread(subject, message, request.user.email)
     return response
 
 def profile(request):

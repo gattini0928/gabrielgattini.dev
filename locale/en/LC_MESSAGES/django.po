@@ -961,3 +961,12 @@ msgstr "It was not possible to generate the recovery link. Please try again late
 
 msgid "Erro interno ao processar sua solicitação. Tente novamente mais tarde"
 msgstr "Internal error while processing your request. Please try again later"
+
+msgid "Agradecimento pelo Feedback"
+msgstr "Thanks for your feedback"
+
+msgid "Agradecimento pelo Comentário"
+msgstr "Thanks for your comment"
+
+msgid "Agradecimento pelo Bug reportado"
+msgstr "Thank you for reporting the bug"
