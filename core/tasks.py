@@ -1,4 +1,3 @@
-# app/tasks.py
 from celery import shared_task
 from django.core.mail import EmailMultiAlternatives
 from django.conf import settings
@@ -16,5 +15,6 @@ def send_email_task(subject, html_message, to_email):
     email_content.attach_alternative(html_message, "text/html")
     email_content.send()
     return "ok"
+
 
 

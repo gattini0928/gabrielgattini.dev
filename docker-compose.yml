@@ -14,7 +14,7 @@ services:
     command: bash -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
   worker:
     build: .
-    command: celery -A project worker -l info --concurrency=2
+    command: celery -A portfolio worker -l info --concurrency=2
     env_file:
       - .env
     volumes:
@@ -39,7 +39,9 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-
+  mailpit:
+    image: axllent/mailpit
+    ports: ["8025:8025", "1025:1025"]    
   redis:
     image: redis:7-alpine
     ports:
