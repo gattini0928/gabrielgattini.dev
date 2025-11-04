@@ -836,3 +836,12 @@ msgstr "Você está editando comentarios rápido demais. Tente novamente mais ta
 
 msgid "Anonymous"
 msgstr "Anônimo"
+
+msgid "Password Reset"
+msgstr "Redefinição de Senha"
+
+msgid "It was not possible to generate the recovery link. Please try again later"
+msgstr "Não foi possível gerar o link de recuperação. Tente novamente mais tarde" 
+
+msgid "Internal error while processing your request. Please try again later"
+msgstr "Erro interno ao processar sua solicitação. Tente novamente mais tarde"

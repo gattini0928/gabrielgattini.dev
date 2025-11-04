@@ -951,3 +951,13 @@ msgstr "You're editing comments too quickly. Please try again later"
 
 msgid "Anônimo"
 msgstr "Anonymous"
+
+
+msgid "Redefinição de Senha"
+msgstr "Password Reset"
+
+msgid "Não foi possível gerar o link de recuperação. Tente novamente mais tarde" 
+msgstr "It was not possible to generate the recovery link. Please try again later"
+
+msgid "Erro interno ao processar sua solicitação. Tente novamente mais tarde"
+msgstr "Internal error while processing your request. Please try again later"

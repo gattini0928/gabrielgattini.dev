@@ -48,6 +48,8 @@ from .utils.client_ip.get_client_ip import _get_ip_for_log
 from .utils.logging_utils import sanitize_for_log
 from core.utils.redis_decorator.cache_decorators import cache_project_page_safe
 from types import SimpleNamespace
+from .tasks import send_email_task
+from .utils.emails.emails import send_email_async_thread
 
 logger = logging.getLogger(__name__)
 load_dotenv()
@@ -294,17 +296,17 @@ def forgot_password(request):
 
                     if all([token, uid, link]):
                         # monta a mensagem com o mesmo template que você já usa
-                        message = render_to_string('core/emails/reset_email.html', {
-                            'user': user,
-                            'link': link
-                        })
-                        text_content = strip_tags(message)
-                        email_content = EmailMultiAlternatives(
-                            'Redefinição de Senha', text_content, settings.DEFAULT_FROM_EMAIL, [user.email]
-                        )
-                        email_content.attach_alternative(message, 'text/html')
-                        t = Thread(target=send_email_async, args=(email_content,))
-                        t.start()
+                        try:
+                            message = render_to_string('core/emails/reset_email.html', {
+                                'user': user,
+                                'link': link
+                            })
+                            subject = _('Redefinição de Senha')
+                            # Envio com Celery
+                            send_email_task.delay(subject,message, [user.email])
+                        except Exception as e:
+                            logger.exception("Falha ao enfileirar no Celery. Usando Thread. Erro: %s", e)
+                            send_email_async_thread(subject, message, user.email)
 
                         logger.info("Reenvio de e-mail de redefinição de senha realizado com sucesso user_id=%s", user.pk)
                         sentry_sdk.add_breadcrumb(
@@ -332,20 +334,30 @@ def forgot_password(request):
                             extra={"user_id": user.pk, "email_masked": mask_email(user.email) if user.email else None,
                                    "path":getattr(request, "path", None)}
                         )
-                        messages.error(request, _("Não foi possível gerar o link de recuperação. Tente novamente mais tarde."))
+                        messages.error(request, _("Não foi possível gerar o link de recuperação. Tente novamente mais tarde"))
                         return redirect("core:forgot_password")
                 except Exception as exc:
                     logger.exception("Exceção ao regenerar/enviar reset para user_id=%s", user.pk)
                     sentry_sdk.capture_exception(exc)
-                    messages.error(request, _("Erro interno ao processar sua solicitação. Tente novamente mais tarde."))
+                    messages.error(request, _("Erro interno ao processar sua solicitação. Tente novamente mais tarde"))
                     return redirect("core:forgot_password")
 
-            text_content = strip_tags(message)
-            email_content = EmailMultiAlternatives(
-                'Redefinição de Senha', text_content, settings.DEFAULT_FROM_EMAIL, [user.email])
-            email_content.attach_alternative(message, 'text/html')
-            t = Thread(target=send_email_async, args=(email_content,))
-            t.start()
+            try:
+                send_email_task.delay(subject, message, user.email)
+            except Exception as e:
+                logger.exception("Falha ao enfileirar no Celery. Usando Thread. Erro: %s", e)
+                send_email_async_thread(subject, message, user.email)
+            logger.info("Envio de redefinição de senha realizado com sucesso user_id=%s", user.pk)
+            sentry_sdk.add_breadcrumb(
+                category="token",
+                message="success_token",
+                level="info",
+                data={
+                    "user_id": user.pk,
+                    "email_masked": mask_email(user.email) if user.email else None,
+                    "path": getattr(request, "path", None),
+                    }
+                )
             messages.success(request,_("Link para redefinição de senha enviado para %(email)s") % {"email": email})
             return redirect("core:forgot_password")
         else:

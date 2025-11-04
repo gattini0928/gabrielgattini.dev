@@ -10,8 +10,19 @@ services:
       - "8000:8000"
     depends_on:
       - db
+      - redis
     command: bash -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
-
+  worker:
+    build: .
+    command: celery -A project worker -l info --concurrency=2
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - ./logs:/app/logs
+    depends_on:
+      - db
+      - redis
   db:
     image: postgres:15
     restart: unless-stopped
