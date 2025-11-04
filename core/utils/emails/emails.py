@@ -3,6 +3,10 @@ import logging
 import logging.handlers
 from pathlib import Path
 import sentry_sdk
+from django.conf import settings
+from django.utils.html import strip_tags
+from django.core.mail import EmailMultiAlternatives
+from threading import Thread
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DEBUG = os.environ.get('DEBUG', 'true').lower() in ('1', 'true', 'yes')
@@ -37,3 +41,14 @@ def send_email_async(email_message):
     except Exception as exc:
         logger.exception("Erro ao enviar e-mail")
         sentry_sdk.capture_exception(exc)
+
+def send_email_sync(subject, html_message, to_email):
+    text_content = strip_tags(html_message)
+    email_content = EmailMultiAlternatives(subject, text_content, settings.DEFAULT_FROM_EMAIL, [to_email])
+    email_content.attach_alternative(html_message, 'text/html')
+    email_content.send()
+
+def send_email_async_thread(subject, html_message, to_email):
+    t = Thread(target=send_email_sync, args=(subject, html_message, to_email))
+    t.daemon = True
+    t.start()

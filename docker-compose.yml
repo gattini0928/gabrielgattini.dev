@@ -10,8 +10,19 @@ services:
       - "8000:8000"
     depends_on:
       - db
+      - redis
     command: bash -c "python manage.py migrate --noinput && python manage.py runserver 0.0.0.0:8000"
-
+  worker:
+    build: .
+    command: celery -A portfolio worker -l info --concurrency=2
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - ./logs:/app/logs
+    depends_on:
+      - db
+      - redis
   db:
     image: postgres:15
     restart: unless-stopped
@@ -28,7 +39,9 @@ services:
       interval: 5s
       timeout: 5s
       retries: 5
-
+  mailpit:
+    image: axllent/mailpit
+    ports: ["8025:8025", "1025:1025"]    
   redis:
     image: redis:7-alpine
     ports:

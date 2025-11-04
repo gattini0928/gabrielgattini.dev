@@ -1,0 +1,43 @@
+{% load i18n %}
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family: system-ui, sans-serif; text-align: center;">
+  <tr>
+    <td>
+      <h2 style="color: rgba(54, 131, 204, 1); font-size: 22px; font-weight: bold; margin-bottom: 16px;">
+        {% blocktrans trimmed with username=request.user.username %}
+          Bem-vindo ao meu site {{ username }}! Aqui você poderá me conhecer e dar uma olhada nos meu projetos,
+          você pode criar um feedback e me ajudar muito, o site está em versão Beta e futuramente usuários autenticados como você
+          terão privilégios, obrigado! 🫴🍪
+        {% endblocktrans %}
+      </h2>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <a href="{{ site_link }}"
+         style="
+            display: inline-block;
+            background-color: #1a73e8;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+         "
+         onmouseover="this.style.backgroundColor='#1a73c9';"
+         onmouseout="this.style.backgroundColor='#1a73e8';"
+      >
+        🌐 {% trans "Voltar ao site" %}
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <p style="font-size:12px; color:#6b7280; margin-top:16px;">
+        {% trans "Se você recebeu este e-mail por engano, apenas ignore." %}
+      </p>
+    </td>
+  </tr>
+</table>
+
+
