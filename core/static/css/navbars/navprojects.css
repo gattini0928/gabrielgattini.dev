@@ -15,6 +15,11 @@
   --btn-bg-hover: rgba(3, 15, 66, 0.06);
   --transition-time: 360ms;
   --transition-ease: cubic-bezier(.2,.9,.2,1); 
+  --fa-house-color: rgb(51, 129, 225);
+}
+
+:root[data-theme="noir"] {
+  --fa-house-color: var(--python-yellow);
 }
 
 .gradient-text {
@@ -23,7 +28,6 @@
   background-clip: text; /* para navegadores que suportam sem prefixo */
   -webkit-text-fill-color: transparent;
   color: transparent; /* fallback */
-  /* font-weight: 600; */
 }
 
 #header {
@@ -138,26 +142,12 @@
   .fa-house {
     text-decoration: none;
     padding: 0.8rem;
-    color: rgb(51, 129, 225);
+    color: var(--fa-house-color);
     font-size: 1.8rem;
     cursor: pointer;
     transition: all 0.3s ease-in-out;
     border-radius: 0.5rem;
     margin-bottom: 0.5rem;
-}
-
-.fa-house:hover {
-  border: solid 1px var(--python-yellow);
-}
-
-.fa-house {
-    text-decoration: none;
-    padding: 0.8rem;
-    color: rgb(51, 129, 225);
-    font-size: 1.8rem;
-    cursor: pointer;
-    transition: all 0.3s ease-in-out;
-    border-radius: 0.5rem;
 }
 
 .fa-house:hover {

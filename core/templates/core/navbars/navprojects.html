@@ -13,7 +13,6 @@
                     <i id="logout-icon" class="fa-solid fa-power-off" aria-hidden="true" role="img"></i>
                 </div>
             <a href="{% url 'core:homepage' %}"><i class="fa-solid fa-house" aria-hidden="true" role="img"></i></a>
-            <a class="a-nav gradient-text" href="#project-feedback-form">Feedback</a>
             {% else %}
             <div class="a-user">
                 <a class="gradient-text" href="{% url 'core:login' %}">{% trans "Entrar" %}</a>

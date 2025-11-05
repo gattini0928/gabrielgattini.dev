@@ -1,3 +1,35 @@
+:root {
+  --python-blue: #0099ff;
+  --python-yellow: #fdbb3e;
+  --text-color: #f0f0cad9;
+  --btn-border: rgba(105, 104, 104, 0.5);
+  --btn-hover:rgb(16, 29, 38);
+  --container-bug-comment-border:rgba(255, 255, 255, 0.20);
+  --box-shadow-form:rgba(7, 121, 183, 0.5);
+  --bug-comment-icons: var(--python-yellow);
+}
+
+:root[data-theme="noir"] {
+  --btn-hover: #121212;
+  --box-shadow-form:rgba(220, 220, 220, 0.45);
+  --bug-comment-icons: #ff9e28 !important;
+}
+
+:root[data-theme="noir"] .textarea {
+  color: var(--python-yellow);
+  caret-color: var(--python-yellow);
+}
+
+:root[data-theme="noir"] .textarea::placeholder {
+  color: var(--python-yellow) !important;
+}
+
+:root[data-theme="noir"] .textarea:hover,
+:root[data-theme="noir"] .textarea:focus {
+  border-color: var(--python-yellow);
+}
+
+
 .container-bug-comment {
   margin: 0 auto;
   padding: 2rem;
@@ -9,7 +41,7 @@
   gap: 1rem;
   border-radius: 0.5rem;
   padding: 1rem;
-  border: solid 1px rgba(105, 104, 104, 0.5);
+  border: solid 1px var(--btn-border);
   transition: all 0.3s ease-in-out;
   background-color: var(--bg-primary);
   max-width: 100px;
@@ -30,13 +62,13 @@
   font-weight: 600;
   display:block;
   z-index: 2;
-  border: solid 1px rgba(105, 104, 104, 0.5);
+  border: solid 1px var(--btn-border);
   background-color: var(--bg-primary);
 }
 
 .btn:hover {
   transform: scale(1.05);
-  background-color: rgb(16, 29, 38);
+  background-color: var(--btn-hover);
 }
 
 
@@ -49,7 +81,7 @@
   left: 50%;
   transform: translate(-50%, -50%);
   background: var(--bg-primary);
-  border: solid 1px rgba(255, 255, 255, 0.20);
+  border: solid 1px var(--container-bug-comment-border);
   padding: 2rem;
   border-radius: 0.5rem;
   width: 30rem;
@@ -79,7 +111,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  border: solid 1px rgba(255, 255, 255, 0.20);
+  border: solid 1px var(--container-bug-comment-border);
   border-radius: 0.8rem;
   padding: 1rem;
   transition: all 0.3s ease-in-out;
@@ -118,7 +150,7 @@
   background-color: var(--bg-primary);
   outline: none;
   caret-color: var(--python-blue);
-  border: solid 1px rgba(105, 104, 104, 0.5);
+  border: solid 1px var(--container-bug-comment-border);
   opacity: 0.9;
   transition: all 0.3s ease;
 }
@@ -141,7 +173,7 @@
 
 .textarea:focus {
   border-color: var(--python-blue);
-  box-shadow: 0px 0px 5px rgba(7, 121, 183, 0.5);
+  box-shadow: 0px 0px 5px var(--box-shadow-form);
 }
 
 .cancel-button-wrapper:hover{
@@ -157,7 +189,7 @@
 
 .container-bug-comment i:hover {
   transform: scale(1.1);
-  color: var(--python-blue);
+  color: var(--bug-comment-icons);
 }
 
 @media(min-width:768px) {
