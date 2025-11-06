@@ -90,7 +90,7 @@ MIDDLEWARE = [
     'django_auto_logout.middleware.auto_logout',
 ]
 
-MAINTENANCE_MODE = os.getenv("MANTENANCE_MODE", "False").lower() in ("1", "true", "yes")
+MAINTENANCE_MODE = os.getenv("MAINTENANCE_MODE", "False").lower() in ("1", "true", "yes")
 
 ADMINS = [
     ('Gabriel', os.getenv("EMAIL_HOST_USER")),
