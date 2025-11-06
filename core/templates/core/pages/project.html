@@ -87,6 +87,9 @@
                 <i data-value="5" class="fa-solid fa-star star" role="button" aria-label="5 estrela"></i>
             </div>
             <button type="submit" class="form-btn">{% trans 'Enviar' %}</button>
+              <div id="spinner">
+                    <div class="loader"></div>
+                </div>
         </form>
     </div>
 </div>
@@ -99,4 +102,9 @@
 {% endblock %}
 {% block js %}
 <script src="{% static 'js/stars.js' %}"></script>
+<script>
+document.getElementById('project-feedback-form').addEventListener('submit', function() {
+  document.getElementById('spinner').style.display = 'block';
+});
+</script>
 {% endblock %}
