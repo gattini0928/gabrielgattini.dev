@@ -55,7 +55,7 @@
     {% load socialaccount %}
     <div class="create-account-form">
         <h2 class="form-title">{% trans 'Criar Conta' %}</h2>
-        <form action="{% url 'core:signup' %}" method="post">
+        <form action="{% url 'core:signup' %}" method="post" class="form-signup">
             {% csrf_token %}
             <div class="inputs-labels">
                 <input class="input" type="text" name='username' id="create-account-username"
@@ -114,11 +114,19 @@
                 <button type="submit" class="create-account-btn" aria-label="{% trans 'Criar conta' %}"><i
                         id="create-account-icon" class="fa-solid fa-user-plus"></i></button>
             </div>
+              <div id="spinner">
+                <div class="loader"></div>
+            </div>
         </form>
     </div>
 </main>
 {% block js %}
 <script src="{% static 'js/forms.js' %}"></script>
 <script src="{% static 'js/form_rules.js' %}"></script>
+<script>
+document.querySelector('.form-signup').addEventListener('submit', function() {
+  document.getElementById('spinner').style.display = 'block';
+});
+</script>
 {% endblock %}
 {% endblock %}

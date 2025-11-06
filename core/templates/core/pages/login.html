@@ -17,7 +17,7 @@
     {% load socialaccount %}
     <div class="login-form">
         <h2 class="form-title">{% trans 'Entrar' %}</h2>
-        <form action="{% url 'core:login' %}" method="post">
+        <form action="{% url 'core:login' %}" method="post" class="form-login">
             {% csrf_token %}
             <div class="inputs-labels">
                 <input class="input" type="text" name='username' id="username" placeholder="" required value="{{ login_form.username.value|default:''|escape }}">
@@ -46,6 +46,9 @@
                 <button type="submit" class="login-btn"><i id="login-icon"
                         class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></button>
             </div>
+                  <div id="spinner">
+                    <div class="loader"></div>
+                </div>
             <a href="{% url 'core:forgot_password' %}" target="_blank" class="forgot-password">{% trans "Esqueci minha senha" %}</a>
             <div class="not-have-account-yet">
                 <span>{% trans "Ainda não possui uma conta? Crie um conta aqui" %}</span>
@@ -60,5 +63,10 @@
 {% block js %}
 <script src="{% static 'js/forms.js' %}" defer></script>
 <script src="{% static 'js/form_rules.js' %}" defer></script>
+<script>
+document.querySelector('.form-login').addEventListener('submit', function() {
+  document.getElementById('spinner').style.display = 'block';
+});
+</script>
 {% endblock %}
 {% endblock %}
