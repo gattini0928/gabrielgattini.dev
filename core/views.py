@@ -1088,6 +1088,18 @@ def logout(request):
     logger.info(f"Usuário user={mask_username(user.username)} deslogado")
     return redirect("core:login")
 
+def custom_404(request, exception):
+    return render(request, "404.html", status=404)
+
+def custom_403(request, exception):
+    return render(request, "403.html", status=403)
+
+def custom_400(request, exception):
+    return render(request, "400.html", status=400)
+
+def custom_500(request):
+    return render(request, "500.html", status=500)
+
 def debug_ip(request):
     data = {
         "REMOTE_ADDR": request.META.get("REMOTE_ADDR"),
@@ -1097,18 +1109,3 @@ def debug_ip(request):
     }
     return JsonResponse(data)
 
-# Testes de paginas de erro
-# def trigger_404(request):
-#     raise Http404("Teste 404")
-
-# def trigger_403(request):
-#     raise PermissionDenied("Teste 403")
-
-# def trigger_400(request):
-#     raise SuspiciousFileOperation("Teste 400")
-
-# def trigger_500(request):
-#     raise Exception("Teste 500")
-# def test_error_500(request):
-#     1 / 0
-#     return HttpResponse('Deu ruim')
