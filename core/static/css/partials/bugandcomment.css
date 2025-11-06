@@ -9,6 +9,13 @@
   --bug-comment-icons: var(--python-yellow);
 }
 
+:root[data-theme="blood"] { 
+   --btn-border: rgba(82, 82, 82, 0.5);
+  --btn-hover:rgb(25, 25, 25);
+  --container-bug-comment-border:rgba(255, 255, 255, 0.20);
+  --box-shadow-form:rgba(183, 7, 7, 0.5);
+}
+
 :root[data-theme="noir"] {
   --btn-hover: #121212;
   --box-shadow-form:rgba(220, 220, 220, 0.45);
@@ -29,6 +36,24 @@
   border-color: var(--python-yellow);
 }
 
+:root[data-theme="ice"] {
+  --container-bug-comment-border: black;
+  --btn-hover:#d6d4d4d4;
+}
+
+:root[data-theme="ice"] .textarea:hover,
+:root[data-theme="ice"] .textarea:focus {
+  border-color: black !important;
+}
+
+:root[data-theme="blood"] .textarea{
+  color: var(--python-yellow);
+  caret-color: var(--python-yellow); 
+}
+
+:root[data-theme="blood"] .textarea::placeholder{
+  color: var(--python-yellow);
+}
 
 .container-bug-comment {
   margin: 0 auto;

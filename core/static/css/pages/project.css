@@ -50,6 +50,47 @@
   --border-light: 1px solid rgba(230, 230, 230, 0.35);
 }
 
+:root[data-theme="ice"] {
+    --blue-start: #1e1e1e !important;
+    --blue-end: #232323 !important;
+    --yellow-start: #101010 !important; 
+    --yellow-end: #000000 !important;
+    --python-blue: #171717;
+  --python-yellow: rgb(51, 50, 50);
+    --python-gradient-text: linear-gradient(
+    90deg,
+    rgb(17, 17, 17),
+    rgb(31, 31, 31),
+    #242424,
+    #2b2b2b
+  ); 
+  --textarea-focus-box-shadow-color: rgba(220, 220, 220, 0.45);
+  --textarea-focus-border: #cfcfcf;
+  --textarea-hover-color: #e0e0e0;
+  --form-btn-hover: #121212;
+  --border-light: 1px solid rgba(230, 230, 230, 0.35);
+}
+
+:root[data-theme="blood"] {
+    --python-blue: #5d0c0c;
+    --python-yellow: rgb(187, 24, 24);
+    --bg-primary: #0f0f0f;
+    --text-color: #d27171 !important;
+    --python-gradient-text: linear-gradient(
+        90deg,
+        #5d0c0c,
+        #831212,
+        #ad1a1a,
+        #c21919
+        ); 
+    --blue-start: #000000 !important;
+    --blue-end: #5d0c0c !important;
+    --yellow-start: #ad1a1a !important; 
+    --yellow-end: #000000 !important;
+     --textarea-focus-box-shadow-color: rgba(220, 220, 220, 0.45);
+     --form-btn-hover: #121212;
+}
+
 :root[data-theme="noir"] .textarea-project {
     color: var(--python-yellow);
     border-color: rgb(87, 87, 87);
@@ -57,6 +98,36 @@
 
 :root[data-theme="noir"] .textarea-project::placeholder {
     color: var(--python-yellow);
+}
+
+:root[data-theme="ice"] .title-icon, 
+:root[data-theme="ice"] .finished-date {
+    color: var(--python-blue);
+}
+
+:root[data-theme="ice"] .textarea-project {
+    border-color: var(--python-blue);
+}
+
+:root[data-theme="ice"] .form-btn {
+    border: solid 1px var(--python-blue);
+}
+
+:root[data-theme="ice"] .form-btn:hover {
+    background-color: rgba(220, 220, 220, 0.744);
+}
+
+:root[data-theme="blood"] .textarea-project {
+    color: var(--python-yellow);
+    border-color: rgb(39, 39, 39);
+}
+
+:root[data-theme="blood"] .textarea-project::placeholder {
+    color: var(--python-yellow);
+}
+
+:root[data-theme="blood"] .form-btn {
+    border: solid 1px var(--python-blue);
 }
 
 h1 {
