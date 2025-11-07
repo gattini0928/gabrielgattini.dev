@@ -214,14 +214,14 @@ def social_redirect(request):
     return redirect(f"{reverse(target_view)}?next_page={next_page}&from_auth=1")
 
 @anonymous_required(redirect_to="core:homepage", session_flag="from_auth")
-@ratelimit(key=key_ip_or_session, rate='5/30m', method='POST', block=False)
+# @ratelimit(key=key_ip_or_session, rate='5/30m', method='POST', block=False)
 def login(request):
     activate(request.LANGUAGE_CODE)   
     login_form = LoginForm(request.POST or None, request=request)
-    if getattr(request, 'limited', False):
-        log_sentry(request, key_ip_or_session, "login")
-        messages.error(request, _('Você tentou fazer login muitas vezes, tente novamente após 30 minutos'))
-        return render(request, 'core/pages/login.html', {'login_form': login_form, 'next_page':request.GET.get('next_page')})
+    # if getattr(request, 'limited', False):
+    #     log_sentry(request, key_ip_or_session, "login")
+    #     messages.error(request, _('Você tentou fazer login muitas vezes, tente novamente após 30 minutos'))
+    #     return render(request, 'core/pages/login.html', {'login_form': login_form, 'next_page':request.GET.get('next_page')})
     if request.method == "POST":
         if login_form.is_valid():
             user = login_form.get_user()
@@ -239,15 +239,15 @@ def login(request):
     return render(request, 'core/pages/login.html', {'login_form':login_form, 'next_page': request.GET.get('next_page')}) 
 
 @anonymous_required(redirect_to="core:homepage", session_flag="from_auth")
-@ratelimit(key=key_ip_or_session, rate='3/h', method='POST', block=False)
+# @ratelimit(key=key_ip_or_session, rate='3/h', method='POST', block=False)
 def signup(request):
     signup_errors = {}
     signup_form = SignUpForm(request.POST or None, request)
-    if getattr(request, 'limited', False):
-        log_sentry(request, key_ip_or_session, "signup")
-        messages.error(request, _('Você tentou criar muitas contas, tente novamente após 1 hora'))
-        return render(request, 'core/pages/signup.html', {'signup_form':signup_form,
-        'signup_errors':signup_errors, 'next_page': request.GET.get('next_page')})
+    # if getattr(request, 'limited', False):
+    #     log_sentry(request, key_ip_or_session, "signup")
+    #     messages.error(request, _('Você tentou criar muitas contas, tente novamente após 1 hora'))
+    #     return render(request, 'core/pages/signup.html', {'signup_form':signup_form,
+    #     'signup_errors':signup_errors, 'next_page': request.GET.get('next_page')})
     if request.method == "POST":
         if signup_form.is_valid():
             user = signup_form.save(commit=False)
@@ -274,13 +274,13 @@ def signup(request):
     return render(request, 'core/pages/signup.html', {'signup_form':signup_form,
         'signup_errors':signup_errors, 'next_page': request.GET.get('next_page')})
 
-@ratelimit(key=key_ip_or_session, rate='3/h', method='POST', block=False)
+# @ratelimit(key=key_ip_or_session, rate='3/h', method='POST', block=False)
 def forgot_password(request):
     activate(request.LANGUAGE_CODE)
-    if getattr(request, 'limited', False):
-        log_sentry(request, key_ip_or_session, "forgot_password")
-        messages.error(_("Você solicitou a troca de senha muitas vezes, tente novamente mais tarde"))
-        return render(request, 'core/forms/forgot_password.html')
+    # if getattr(request, 'limited', False):
+    #     log_sentry(request, key_ip_or_session, "forgot_password")
+    #     messages.error(_("Você solicitou a troca de senha muitas vezes, tente novamente mais tarde"))
+    #     return render(request, 'core/forms/forgot_password.html')
     if request.method == 'POST':
         email = request.POST.get('email', '').strip()
         user = User.objects.filter(email=email).first()
@@ -375,13 +375,13 @@ def forgot_password(request):
             return redirect("core:forgot_password")
     return render(request, 'core/forms/forgot_password.html')
 
-@ratelimit(key=key_ip_or_session, rate='3/h', method='POST', block=False)
+# @ratelimit(key=key_ip_or_session, rate='3/h', method='POST', block=False)
 def reset_password(request, uidb64, token):
     activate(request.LANGUAGE_CODE)
-    if getattr(request, 'limited', False):
-        log_sentry(request, key_ip_or_session, "reset_password")
-        messages.error(_("Você tentou a trocar sua senha muitas vezes, tente novamente mais tarde"))
-        return render(request, 'core/forms/reset_password.html', {"form_errors":form_errors, "form":form})
+    # if getattr(request, 'limited', False):
+    #     log_sentry(request, key_ip_or_session, "reset_password")
+    #     messages.error(_("Você tentou a trocar sua senha muitas vezes, tente novamente mais tarde"))
+    #     return render(request, 'core/forms/reset_password.html', {"form_errors":form_errors, "form":form})
     try:
         uid = force_str(urlsafe_base64_decode(uidb64))
         user = User.objects.get(pk=uid)
@@ -416,13 +416,13 @@ def password_reseted(request):
     return render(request, "core/forms/password_reseted.html")
 
 # @cache_project_page_safe(timeout=60*60)
-@ratelimit(key=key_ip_or_session, rate='5/h', method='POST', block=False)
+# @ratelimit(key=key_ip_or_session, rate='5/h', method='POST', block=False)
 def project(request, project_id, slug):
     activate(request.LANGUAGE_CODE)
-    if getattr(request, 'limited', False):
-        log_sentry(request, key_ip_or_session, "project", is_project_view=True, project_id=project_id)
-        messages.error(_("Você enviou muitos feedbacks de uma vez. Tente novamente mais tarde"))
-        return redirect("core:project", project_id=project_id, slug=slug)
+    # if getattr(request, 'limited', False):
+    #     log_sentry(request, key_ip_or_session, "project", is_project_view=True, project_id=project_id)
+    #     messages.error(_("Você enviou muitos feedbacks de uma vez. Tente novamente mais tarde"))
+    #     return redirect("core:project", project_id=project_id, slug=slug)
     project = Project.get_by_id_and_lang_slug(project_id, slug)
     first_error = None
     feedback_form = FeedbackProjectForm()
