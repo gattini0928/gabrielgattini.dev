@@ -64,7 +64,6 @@ class SocialAuthTest(TestCase):
 
     def test_social_account_adapter_connects_existing_user(self):
         """Testa se adapter conecta social a usuário existente"""
-        # Cria usuário com email
         user = User.objects.create_user(
             username='teste',
             email='teste@gmail.com',
