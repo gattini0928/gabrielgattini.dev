@@ -1,8 +1,21 @@
 from django.test import TestCase
 from django.urls import reverse
 from core.urls import *
+from core.models import Project, Feedback, Comment
+from django.contrib.auth import get_user_model
+from django.utils.http import urlsafe_base64_encode
+from django.utils.encoding import force_bytes
+from django.contrib.auth.tokens import default_token_generator
+
+User = get_user_model()
 
 class CoreURLsTests(TestCase):
+
+    def setUp(self):
+        self.user = User.objects.create_user(
+            username="gabrielopvp",
+            email="gabrielopvp@gmail.com", password="Teste#$#1*")
+
     def test_core_home_url_is_correct(self):
         homepage_url = reverse("core:homepage")
         self.assertEqual(homepage_url,"/")
@@ -54,3 +67,85 @@ class CoreURLsTests(TestCase):
     def test_social_redirect_url_is_correct(self):
         social_url = reverse("core:social_redirect")
         self.assertEqual(social_url, "/social-redirect/")
+
+    def test_project_url_is_correct(self):
+        project = Project.objects.create(id=25, slug_pt="project-25")
+        project_url = reverse("core:project", kwargs={"project_id":project.id,
+                                              "slug":project.slug_pt})
+        self.assertEqual(project_url, "/project/25/project-25/")
+    
+    def test_social_start_url_is_correct(self):
+        url = reverse("core:social_start", kwargs={"provider":"google"})
+        self.assertEqual(url, "/social/start/google/")
+
+    def test_social_start_view_redirects(self):
+        response = self.client.get(
+            reverse("core:social_start", kwargs={"provider":"google"})
+        )
+        self.assertIn(response.status_code, [200,302])
+
+    def test_update_feedback_url(self):
+        project = Project.objects.create(id=25, slug_pt="project-25")
+        feedback = Feedback.objects.create(
+            id=44,
+            content="test",
+            project=project
+        )
+
+        feedback_url = reverse("core:update_feedback", kwargs={
+            "feedback_id":feedback.id,
+        })
+
+        self.assertEqual(feedback_url, "/update-feedback/44")
+
+    def test_delete_feedback_url(self):
+        project = Project.objects.create(id=25, slug_pt="project-25")
+        feedback = Feedback.objects.create(
+            id=44,
+            content="test",
+            project=project
+        )
+
+        feedback_url = reverse("core:delete_feedback", kwargs={
+            "feedback_id":feedback.id,
+        })
+        self.assertEqual(feedback_url, "/delete-feedback/44")
+
+    def test_update_comment_url(self):
+        comment = Comment.objects.create(
+            id=44,
+            content="test",
+        )
+
+        comment_url = reverse("core:update_comment", kwargs={
+            "comment_id":comment.id,
+        })
+
+        self.assertEqual(comment_url, "/update-comment/44")
+
+    def test_delete_comment_url(self):
+        comment = Comment.objects.create(
+            id=44,
+            content="test",
+        )
+
+        comment_url = reverse("core:delete_comment", kwargs={
+            "comment_id":comment.id,
+        })
+
+        self.assertEqual(comment_url, "/delete-comment/44")
+        
+    def test_reset_password_url(self):
+        uidb64 = urlsafe_base64_encode(force_bytes(self.user.pk))
+        token = default_token_generator.make_token(self.user)
+
+        r_url = reverse("core:reset_password", kwargs={
+            "uidb64":uidb64,
+            "token":token
+        })
+        self.assertEqual(r_url, f"/reset-password/{uidb64}/{token}")
+
+        response = self.client.get(r_url)
+        self.assertIn(response.status_code, (200,302))
+
+
