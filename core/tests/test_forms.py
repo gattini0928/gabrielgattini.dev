@@ -6,7 +6,6 @@ from unittest.mock import patch, MagicMock
 from PIL import Image
 from io import BytesIO
 from django.core.files.uploadedfile import SimpleUploadedFile
-import numpy as np
 
 class LoginFormTest(TestCase):
     def setUp(self):
@@ -429,6 +428,7 @@ class ProfilePhotoFormTest(TestCase):
         
         # Cria imagem com padrão aleatório (comprime menos)
         if size_mb:
+            import numpy as np
             # ✅ Imagem com ruído (não comprime bem = arquivo maior)
             arr = np.random.randint(0, 256, (size[1], size[0], 3), dtype=np.uint8)
             img = Image.fromarray(arr)
@@ -463,7 +463,7 @@ class ProfilePhotoFormTest(TestCase):
             img_io.getvalue(),
             content_type=content_type
         )
-        
+    
     def test_form_valid_jpeg(self):
         """Testa upload de JPEG válido"""
         request = self.factory.post('/profile/')
@@ -540,7 +540,7 @@ class ProfilePhotoFormTest(TestCase):
         
         self.assertFalse(form.is_valid())
         self.assertIn('profile_picture', form.errors)
-        self.assertIn('não permitido', str(form.errors['profile_picture']))
+        self.assertIn('Introduza uma imagem válida. O ficheiro que introduziu ou não é uma imagem ou está corrompido.', str(form.errors['profile_picture']))
     
     def test_form_corrupted_image(self):
         """Testa arquivo corrompido (não é imagem válida)"""
@@ -562,7 +562,7 @@ class ProfilePhotoFormTest(TestCase):
         
         self.assertFalse(form.is_valid())
         self.assertIn('profile_picture', form.errors)
-        self.assertIn('não é uma imagem válida', str(form.errors['profile_picture']))
+        self.assertIn('Introduza uma imagem válida. O ficheiro que introduziu ou não é uma imagem ou está corrompido.', str(form.errors['profile_picture']))
     
     def test_form_no_file(self):
         """Testa form sem arquivo (opcional)"""

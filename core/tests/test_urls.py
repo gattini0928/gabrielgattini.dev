@@ -13,9 +13,9 @@ class CoreURLsTests(TestCase):
 
     def setUp(self):
         self.user = User.objects.create_user(
-            username="gabrielopvp",
-            email="gabrielopvp@gmail.com", password="Teste#$#1*")
-
+            username="gabriel23",
+            email="gabriel23@gmail.com", password="Teste#$#1*")
+        
     def test_core_home_url_is_correct(self):
         homepage_url = reverse("core:homepage")
         self.assertEqual(homepage_url,"/")
@@ -46,7 +46,7 @@ class CoreURLsTests(TestCase):
 
     def test_core_forgot_password_url_is_correct(self):
         forgot_pass_url = reverse("core:forgot_password")
-        self.assertEqual(forgot_pass_url, "/forgot-passowrd/")
+        self.assertEqual(forgot_pass_url, "/forgot-password/")
 
     def test_core_logout_url_is_correct(self):
         logout_url = reverse("core:logout")
