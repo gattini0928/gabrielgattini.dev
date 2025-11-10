@@ -200,6 +200,68 @@ class FeedbackModelTest(TestCase):
 
         self.assertEqual(str(feedback), "teste234 - Clinica 5")
 
+    def test_feedback_appears_in_profile_page(self):
+        fake_img = SimpleUploadedFile("test.jpg", b"content", content_type='image/jpeg')
+        project = Project.objects.create(name_pt="Clinica", thumbnail=fake_img)
+        user = User.objects.create_user(
+            username="teste234",
+            email="teste@icloud.com",
+            password="Senhaforrte*()"
+        )
+        feedback = Feedback.objects.create(user=user, project=project,content="Very Good", rating=5)
+        self.client.login(username="teste234",password="Senhaforrte*()")
+
+        response = self.client.get(reverse("core:profile"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Very Good")
+
+    def test_anonymous_feedback_creation(self):
+        """Testa criação de feedback anônimo"""
+        fake_img = SimpleUploadedFile("test.jpg", b"content", content_type='image/jpeg')
+        project = Project.objects.create(name_pt="Clinica", thumbnail=fake_img)
+        
+        feedback = Feedback.objects.create(
+            user=None,
+            project=project,
+            content="Very Good", 
+            rating=5,
+            anon_uuid="123-456"
+        )
+        
+        # Testa o model
+        self.assertIsNone(feedback.user)
+        self.assertEqual(feedback.content, "Very Good")
+        self.assertEqual(feedback.rating, 5)
+        self.assertIn("Anonymous - Clinica 5", str(feedback))
+        
+        # Testa que foi salvo
+        self.assertEqual(Feedback.objects.count(), 1)
+        self.assertEqual(Feedback.objects.first().content, "Very Good")
+
+    def test_anon_feedback_appears_in_profile_page(self):
+        """Testa que feedback anônimo aparece no perfil (via session)"""
+        fake_img = SimpleUploadedFile("test.jpg", b"content", content_type='image/jpeg')
+        project = Project.objects.create(name_pt="Clinica", thumbnail=fake_img)
+        
+        # Cria feedback anônimo
+        feedback = Feedback.objects.create(
+            user=None, 
+            project=project,
+            content="Very Good", 
+            rating=5,
+            anon_uuid="123-456"
+        )
+        
+        # ✅ Adiciona o ID do feedback na session
+        session = self.client.session
+        session['anon_feedback_ids'] = [feedback.id]
+        session.save()
+        
+        # Acessa perfil
+        response = self.client.get(reverse("core:profile"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Very Good")
 
 class NotificationModelTests(TestCase):
     def test_notification_creation(self):
