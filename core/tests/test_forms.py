@@ -412,24 +412,15 @@ class ProfilePhotoFormTest(TestCase):
         )
 
     def create_test_image(self, size=(100, 100), format='JPEG', size_mb=None):
-        """
-        Helper pra criar imagem de teste
+        """Helper pra criar imagem de teste"""
         
-        Args:
-            size: Tupla (width, height) - ignorado se size_mb for especificado
-            format: 'JPEG', 'PNG' ou 'WEBP'
-            size_mb: Se especificado, cria imagem com esse tamanho aproximado em MB
-        """
-        # Se quiser tamanho específico em MB, calcula dimensões grandes
-        if size_mb:
-            # ✅ Multiplica por 4 pra compensar compressão
-            width = height = int((size_mb * 1024 * 1024 * 4 / 3) ** 0.5)
-            size = (width, height)
-        
-        # Cria imagem com padrão aleatório (comprime menos)
         if size_mb:
             import numpy as np
-            # ✅ Imagem com ruído (não comprime bem = arquivo maior)
+            
+            # ✅ Multiplica por 6 ao invés de 4
+            width = height = int((size_mb * 1024 * 1024 * 6 / 3) ** 0.5)
+            size = (width, height)
+            
             arr = np.random.randint(0, 256, (size[1], size[0], 3), dtype=np.uint8)
             img = Image.fromarray(arr)
         else:
@@ -437,10 +428,7 @@ class ProfilePhotoFormTest(TestCase):
         
         img_io = BytesIO()
         
-        # Salva com qualidade máxima se for imagem grande
         quality = 100 if size_mb else 85
-        
-        # Ajusta extensão e content_type baseado no formato
         format_upper = format.upper()
         extension = format.lower()
         
@@ -448,13 +436,12 @@ class ProfilePhotoFormTest(TestCase):
             img.save(img_io, format='JPEG', quality=quality)
             content_type = 'image/jpeg'
         elif format_upper == 'PNG':
-            img.save(img_io, format='PNG')
+            # ✅ PNG sem compressão
+            img.save(img_io, format='PNG', compress_level=0)
             content_type = 'image/png'
         elif format_upper == 'WEBP':
             img.save(img_io, format='WEBP', quality=quality)
             content_type = 'image/webp'
-        else:
-            raise ValueError(f"Formato não suportado: {format}")
         
         img_io.seek(0)
         
@@ -508,7 +495,7 @@ class ProfilePhotoFormTest(TestCase):
     
     def test_form_image_too_large(self):
         request = self.factory.post('/profile/')
-        large_image = self.create_test_image(format="PNG", size_mb=6)
+        large_image = self.create_test_image(format="JPEG", size_mb=8)
         
         form = ProfilePhotoForm(
             data={},
@@ -595,3 +582,4 @@ class ProfilePhotoFormTest(TestCase):
         
         self.assertIsNotNone(user.profile_picture)
         self.assertTrue(user.profile_picture.name.endswith('.jpeg'))
+
