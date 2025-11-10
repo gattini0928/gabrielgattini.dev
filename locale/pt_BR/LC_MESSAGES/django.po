@@ -860,3 +860,6 @@ msgstr "Bem-vindo ao meu site %(username)! Aqui você poderá me conhecer e dar 
 
 msgid "The password is too similar to the username."
 msgstr "A senha é muito similar ao nome de usuário."
+
+msgid "Please upload a valid image. The file you provided is either not an image or is corrupted."
+msgstr "Introduza uma imagem válida. O ficheiro que introduziu ou não é uma imagem ou está corrompido."

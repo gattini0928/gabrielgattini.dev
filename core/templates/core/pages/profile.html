@@ -42,6 +42,7 @@
           onchange="this.form.submit()"
           class="photo-input visually-hidden"
         >
+        <div style="color:red">Escolha uma imagem valida</div>
         {% if form.profile_picture.errors %}
           <div class="profile-picture-error">{{form.profile_picture.errors}}</div>
         {% endif %}

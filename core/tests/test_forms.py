@@ -3,6 +3,10 @@ from django.core.exceptions import ValidationError
 from core.models import *
 from core.forms import *
 from unittest.mock import patch, MagicMock
+from PIL import Image
+from io import BytesIO
+from django.core.files.uploadedfile import SimpleUploadedFile
+import numpy as np
 
 class LoginFormTest(TestCase):
     def setUp(self):
@@ -396,3 +400,198 @@ class SignUpFormTest(TestCase):
         if 'username' in form.errors:
             errors_str = str(form.errors['username'])
             self.assertTrue('não podem ser iguais' in errors_str or form.is_valid())
+
+class ProfilePhotoFormTest(TestCase):
+    
+    def setUp(self):
+        """Setup inicial"""
+        self.factory = RequestFactory()
+        self.user = User.objects.create_user(
+            username='teste123',
+            email='teste@gmail.com',
+            password='Senha123!'
+        )
+
+    def create_test_image(self, size=(100, 100), format='JPEG', size_mb=None):
+        """
+        Helper pra criar imagem de teste
+        
+        Args:
+            size: Tupla (width, height) - ignorado se size_mb for especificado
+            format: 'JPEG', 'PNG' ou 'WEBP'
+            size_mb: Se especificado, cria imagem com esse tamanho aproximado em MB
+        """
+        # Se quiser tamanho específico em MB, calcula dimensões grandes
+        if size_mb:
+            # ✅ Multiplica por 4 pra compensar compressão
+            width = height = int((size_mb * 1024 * 1024 * 4 / 3) ** 0.5)
+            size = (width, height)
+        
+        # Cria imagem com padrão aleatório (comprime menos)
+        if size_mb:
+            # ✅ Imagem com ruído (não comprime bem = arquivo maior)
+            arr = np.random.randint(0, 256, (size[1], size[0], 3), dtype=np.uint8)
+            img = Image.fromarray(arr)
+        else:
+            img = Image.new('RGB', size, color='red')
+        
+        img_io = BytesIO()
+        
+        # Salva com qualidade máxima se for imagem grande
+        quality = 100 if size_mb else 85
+        
+        # Ajusta extensão e content_type baseado no formato
+        format_upper = format.upper()
+        extension = format.lower()
+        
+        if format_upper == 'JPEG':
+            img.save(img_io, format='JPEG', quality=quality)
+            content_type = 'image/jpeg'
+        elif format_upper == 'PNG':
+            img.save(img_io, format='PNG')
+            content_type = 'image/png'
+        elif format_upper == 'WEBP':
+            img.save(img_io, format='WEBP', quality=quality)
+            content_type = 'image/webp'
+        else:
+            raise ValueError(f"Formato não suportado: {format}")
+        
+        img_io.seek(0)
+        
+        return SimpleUploadedFile(
+            f"test.{extension}",
+            img_io.getvalue(),
+            content_type=content_type
+        )
+        
+    def test_form_valid_jpeg(self):
+        """Testa upload de JPEG válido"""
+        request = self.factory.post('/profile/')
+        image = self.create_test_image(format='JPEG')
+        
+        form = ProfilePhotoForm(
+            data={},
+            files={'profile_picture': image},
+            instance=self.user,
+            request=request
+        )
+        
+        self.assertTrue(form.is_valid(), form.errors)
+    
+    def test_form_valid_png(self):
+        """Testa upload de PNG válido"""
+        request = self.factory.post('/profile/')
+        image = self.create_test_image(format='PNG')
+        
+        form = ProfilePhotoForm(
+            data={},
+            files={'profile_picture': image},
+            instance=self.user,
+            request=request
+        )
+        
+        self.assertTrue(form.is_valid(), form.errors)
+    
+    def test_form_valid_webp(self):
+        """Testa upload de WEBP válido"""
+        request = self.factory.post('/profile/')
+        image = self.create_test_image(format='WEBP')
+        
+        form = ProfilePhotoForm(
+            data={},
+            files={'profile_picture': image},
+            instance=self.user,
+            request=request
+        )
+        
+        self.assertTrue(form.is_valid(), form.errors)
+    
+    def test_form_image_too_large(self):
+        request = self.factory.post('/profile/')
+        large_image = self.create_test_image(format="PNG", size_mb=6)
+        
+        form = ProfilePhotoForm(
+            data={},
+            files={'profile_picture': large_image},
+            instance=self.user,
+            request=request
+        )
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn('profile_picture', form.errors)
+
+    def test_form_invalid_file_type(self):
+        """Testa arquivo com tipo inválido (não é imagem)"""
+        request = self.factory.post('/profile/')
+        
+        # Arquivo de texto
+        invalid_file = SimpleUploadedFile(
+            "test.txt",
+            b"not an image",
+            content_type="text/plain"
+        )
+        
+        form = ProfilePhotoForm(
+            data={},
+            files={'profile_picture': invalid_file},
+            instance=self.user,
+            request=request
+        )
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn('profile_picture', form.errors)
+        self.assertIn('não permitido', str(form.errors['profile_picture']))
+    
+    def test_form_corrupted_image(self):
+        """Testa arquivo corrompido (não é imagem válida)"""
+        request = self.factory.post('/profile/')
+        
+        # Arquivo com content_type de imagem mas conteúdo inválido
+        corrupted = SimpleUploadedFile(
+            "test.jpg",
+            b"fake image content",
+            content_type="image/jpeg"
+        )
+        
+        form = ProfilePhotoForm(
+            data={},
+            files={'profile_picture': corrupted},
+            instance=self.user,
+            request=request
+        )
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn('profile_picture', form.errors)
+        self.assertIn('não é uma imagem válida', str(form.errors['profile_picture']))
+    
+    def test_form_no_file(self):
+        """Testa form sem arquivo (opcional)"""
+        request = self.factory.post('/profile/')
+        
+        form = ProfilePhotoForm(
+            data={},
+            files={},
+            instance=self.user,
+            request=request
+        )
+        
+        # Se o campo for opcional, deve passar
+        self.assertTrue(form.is_valid(), form.errors)
+    
+    def test_form_saves_image(self):
+        """Testa que form salva a imagem no usuário"""
+        request = self.factory.post('/profile/')
+        image = self.create_test_image(format='JPEG')
+        
+        form = ProfilePhotoForm(
+            data={},
+            files={'profile_picture': image},
+            instance=self.user,
+            request=request
+        )
+        
+        self.assertTrue(form.is_valid())
+        user = form.save()
+        
+        self.assertIsNotNone(user.profile_picture)
+        self.assertTrue(user.profile_picture.name.endswith('.jpeg'))
