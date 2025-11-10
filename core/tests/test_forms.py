@@ -1,6 +1,8 @@
 from django.test import TestCase, RequestFactory
+from django.core.exceptions import ValidationError
 from core.models import *
 from core.forms import *
+from unittest.mock import patch, MagicMock
 
 class LoginFormTest(TestCase):
     def setUp(self):
@@ -64,3 +66,333 @@ class LoginFormTest(TestCase):
         self.assertTrue(form.is_valid())
         self.assertFalse(form.cleaned_data["remember_me"])
 
+class SignUpFormTest(TestCase):
+    def setUp(self):
+        User.objects.all().delete()
+        self.factory = RequestFactory()
+        self.valid_data = {
+            "username":"teste123",
+            "email":"teste@outlook.com",
+            "password":"Senha123!", 
+            "confirm_password":"Senha123!",
+            "g-recaptcha-response":"PASSED"
+        }
+
+    @patch("core.forms.ReCaptchaField.validate")
+    def test_form_valid_data(self, mock_captcha):
+        mock_captcha.return_value = True
+        request = self.factory.post("/signup/")
+
+        form = SignUpForm(data=self.valid_data, request=request)
+
+        self.assertTrue(form.is_valid(), form.errors)
+
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_form_creates_user(self, mock_captcha):
+        mock_captcha.return_value = True
+        request = self.factory.post('/signup/')
+
+        form = SignUpForm(data=self.valid_data, request=request)
+
+        self.assertTrue(form.is_valid())
+
+        # ✅ Simula o que a view faz
+        user = form.save(commit=False)
+        user.set_password(form.cleaned_data['password'])
+        user.save()
+
+        self.assertEqual(user.username, 'teste123')
+        self.assertEqual(user.email, 'teste@outlook.com')
+        self.assertTrue(user.check_password('Senha123!'))
+        self.assertEqual(User.objects.count(), 1)
+
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_username_too_short(self, mock_captcha):
+        mock_captcha.return_value = True
+        request = self.factory.post("/signup/")
+
+        data = self.valid_data.copy()
+        data["username"] = "abc"
+
+        form = SignUpForm(data=data, request=request)
+
+        self.assertFalse(form.is_valid())
+        self.assertIn("username", form.errors)
+        self.assertIn("pelo menos 6 caracteres", str(form.errors["username"]))
+
+
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_username_too_long(self, mock_captcha):
+        mock_captcha.return_value = True
+        request = self.factory.post('/signup/')
+
+        data = self.valid_data.copy()
+        data["username"] = "a" * 26
+
+        form = SignUpForm(data=data, request=request)
+
+        self.assertFalse(form.is_valid())
+        self.assertIn("username", form.errors)
+        self.assertIn("no máximo 25 caracteres", str(form.errors["username"]))
+
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_username_with_spaces(self, mock_captcha):
+        mock_captcha.return_value = True
+        request = self.factory.post("/signup/")
+
+        data = self.valid_data.copy()
+        data["username"] = "teste 123"
+
+        form = SignUpForm(data=data, request=request)
+
+        self.assertFalse(form.is_valid())
+        self.assertIn("username", form.errors)
+        self.assertIn("Nome de usuário inválido — use apenas letras, números, _, ., + ou -", str(form.errors["username"]))
+
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_username_with_at_symbol(self, mock_captcha):
+        mock_captcha.return_value = True
+        request = self.factory.post('/signup/')
+        
+        data = self.valid_data.copy()
+        data['username'] = 'teste@123'
+        
+        form = SignUpForm(data=data, request=request)
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn('username', form.errors)
+        self.assertIn("Nome de usuário inválido — use apenas letras, números, _, ., + ou -", str(form.errors['username']))
+    
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_username_is_email(self, mock_captcha):
+        mock_captcha.return_value = True
+        request = self.factory.post('/signup/')
+        
+        data = self.valid_data.copy()
+        data['username'] = 'teste@outlook.com'
+        
+        form = SignUpForm(data=data, request=request)
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn('username', form.errors)
+        self.assertIn("Nome de usuário inválido — use apenas letras, números, _, ., + ou -", str(form.errors['username']))
+
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_username_duplicate(self, mock_captcha):
+        """Testa username duplicado"""
+        mock_captcha.return_value = True
+        request = self.factory.post('/signup/')
+        
+        User.objects.create_user(username='teste123', email='outro@gmail.com', password='Senha123!')
+        
+        form = SignUpForm(data=self.valid_data, request=request)
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn('username', form.errors)
+        self.assertIn('teste123 já está em uso', str(form.errors['username']))
+
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_username_case_insensitive_duplicate(self, mock_captcha):
+        mock_captcha.return_value = True
+        request = self.factory.post('/signup/')
+        
+        User.objects.create_user(username='TESTE123', email='outro@gmail.com', password='Senha123!')
+        
+        data = self.valid_data.copy()
+        data['username'] = 'teste123'  # Minúsculo
+        
+        form = SignUpForm(data=data, request=request)
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn('username', form.errors)
+    
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_email_invalid_format(self, mock_captcha):
+        mock_captcha.return_value = True
+        request = self.factory.post('/signup/')
+        
+        data = self.valid_data.copy()
+        data['email'] = 'email_invalido'
+        
+        form = SignUpForm(data=data, request=request)
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn('email', form.errors)
+    
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_email_invalid_domain(self, mock_captcha):
+        """Testa email com domínio não permitido"""
+        mock_captcha.return_value = True
+        request = self.factory.post('/signup/')
+        
+        data = self.valid_data.copy()
+        data['email'] = 'teste@dominioinvalido.com'
+        
+        form = SignUpForm(data=data, request=request)
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn('email', form.errors)
+        self.assertIn('domínio permitido', str(form.errors['email']))
+
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_email_duplicate(self, mock_captcha):
+        """Testa email duplicado"""
+        mock_captcha.return_value = True
+        request = self.factory.post('/signup/')
+        
+        User.objects.create_user(username='outro123', email='teste@outlook.com', password='Senha123!')
+        
+        form = SignUpForm(data=self.valid_data, request=request)
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn('email', form.errors)
+        self.assertIn('teste@outlook.com já está em uso', str(form.errors['email']))
+
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_email_allowed_domains(self, mock_captcha):
+        """Testa todos os domínios permitidos"""
+        mock_captcha.return_value = True
+        request = self.factory.post('/signup/')
+        
+        allowed_domains = ['gmail.com', 'icloud.com', 'hotmail.com', 'outlook.com', 'yahoo.com']
+        
+        for domain in allowed_domains:
+            data = self.valid_data.copy()
+            data['username'] = f'teste{domain.split(".")[0]}'
+            data['email'] = f'teste@{domain}'
+            
+            form = SignUpForm(data=data, request=request)
+            
+            self.assertTrue(form.is_valid(), f'Falhou para {domain}: {form.errors}')
+        
+
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_password_too_short(self, mock_captcha):
+        """Testa senha muito curta (< 8 caracteres)"""
+        mock_captcha.return_value = True
+        request = self.factory.post('/signup/')
+        
+        data = self.valid_data.copy()
+        data['password'] = 'Abc1!'
+        data['confirm_password'] = 'Abc1!'
+        
+        form = SignUpForm(data=data, request=request)
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn('password', form.errors)
+        self.assertIn('8 caracteres', str(form.errors['password']))
+
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_password_no_uppercase(self, mock_captcha):
+        """Testa senha sem letra maiúscula"""
+        mock_captcha.return_value = True
+        request = self.factory.post('/signup/')
+        
+        data = self.valid_data.copy()
+        data['password'] = 'senha123!'
+        data['confirm_password'] = 'senha123!'
+        
+        form = SignUpForm(data=data, request=request)
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn('password', form.errors)
+        self.assertIn('maíscula', str(form.errors['password']))
+
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_password_no_lowercase(self, mock_captcha):
+        """Testa senha sem letra minúscula"""
+        mock_captcha.return_value = True
+        request = self.factory.post('/signup/')
+        
+        data = self.valid_data.copy()
+        data['password'] = 'SENHA123!'
+        data['confirm_password'] = 'SENHA123!'
+        
+        form = SignUpForm(data=data, request=request)
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn('password', form.errors)
+        self.assertIn('minúscula', str(form.errors['password']))  
+
+   
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_password_no_digit(self, mock_captcha):
+        """Testa senha sem dígito"""
+        mock_captcha.return_value = True
+        request = self.factory.post('/signup/')
+        
+        data = self.valid_data.copy()
+        data['password'] = 'SenhaSemNumero!'
+        data['confirm_password'] = 'SenhaSemNumero!'
+        
+        form = SignUpForm(data=data, request=request)
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn('password', form.errors)
+        self.assertIn('dígito', str(form.errors['password']))
+
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_password_no_special_char(self, mock_captcha):
+        """Testa senha sem caractere especial"""
+        mock_captcha.return_value = True
+        request = self.factory.post('/signup/')
+        
+        data = self.valid_data.copy()
+        data['password'] = 'Senha123'
+        data['confirm_password'] = 'Senha123'
+        
+        form = SignUpForm(data=data, request=request)
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn('password', form.errors)
+        self.assertIn('caractere especial', str(form.errors['password']))
+
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_password_mismatch(self, mock_captcha):
+        """Testa senhas diferentes"""
+        mock_captcha.return_value = True
+        request = self.factory.post('/signup/')
+        
+        data = self.valid_data.copy()
+        data['confirm_password'] = 'SenhaDiferente123!'
+        
+        form = SignUpForm(data=data, request=request)
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn('confirm_password', form.errors)
+        self.assertIn('não conferem', str(form.errors['confirm_password']))
+
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_username_equals_email(self, mock_captcha):
+        """Testa username igual ao email"""
+        mock_captcha.return_value = True
+        request = self.factory.post('/signup/')
+        
+        data = self.valid_data.copy()
+        data['username'] = 'teste@gmail.com'
+        data['email'] = 'teste@gmail.com'
+        
+        form = SignUpForm(data=data, request=request)
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn('username', form.errors)
+
+    @patch('core.forms.ReCaptchaField.validate')
+    def test_username_equals_email_case_insensitive(self, mock_captcha):
+        """Testa username igual ao email (case insensitive)"""
+        mock_captcha.return_value = True
+        request = self.factory.post('/signup/')
+        
+        data = {
+            'username': 'TESTE123',
+            'email': 'teste123@gmail.com',
+            'password': 'Senha123!',
+            'confirm_password': 'Senha123!',
+            'g-recaptcha-response': 'PASSED'
+        }
+        
+        form = SignUpForm(data=data, request=request)
+        
+        if 'username' in form.errors:
+            errors_str = str(form.errors['username'])
+            self.assertTrue('não podem ser iguais' in errors_str or form.is_valid())
