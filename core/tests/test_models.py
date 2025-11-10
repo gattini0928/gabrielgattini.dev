@@ -2,8 +2,121 @@ from django.test import TestCase
 from django.urls import reverse
 from core.models import *
 from django.core.files.uploadedfile import SimpleUploadedFile
+from django.utils import timezone, translation
 
-class CoreModelsTests(TestCase):
+class UserModelTests(TestCase):
+    def test_user_created(self):
+        fake_image = SimpleUploadedFile(
+            name='test_image.jpg',
+            content=b'fake_image_content',
+            content_type='image/jpeg'
+        )
+        user = User.objects.create_user(
+            username="testeteste",
+            email="testeste@outlook.com",
+            password="Testando123$",
+            profile_picture=fake_image
+        )
+        self.assertEqual(str(user), "testeteste")
+        self.assertIsInstance(user, User)
+    
+    def test_user_creation_with_default_picture(self):
+        """Testa se user é criado com foto padrão"""
+        user = User.objects.create_user(
+            username="teste234",
+            email="teste@icloud.com",
+            password="Senhaforrte*()"
+        )
+
+        self.assertEqual(user.profile_picture.name, "profile_pictures/default.jpg")
+
+    def  test_user_creation_with_custom_picture(self):
+        """Testa criação com foto customizada"""
+        fake_image = SimpleUploadedFile('test.jpg', b'content', content_type='image/jpeg')
+
+        user = User.objects.create_user(
+            username="teste234",
+            email="teste@icloud.com",
+            password="Senhaforrte*()",
+            profile_picture=fake_image
+        )
+        
+        self.assertTrue(user.profile_picture)
+        self.assertNotEqual(user.profile_picture.name, 'profile_pictures/default.jpg')
+
+    def test_email_is_unique(self):
+        """Testa se email é único"""
+        user = User.objects.create_user(
+            username="teste234",
+            email="teste@icloud.com",
+            password="Senhaforrte*()",
+        )
+
+        with self.assertRaises(Exception):
+            User.objects.create_user(username="user23", email="teste@icloud.com", password="SenhaForte#")
+
+
+    def test_mark_password_changed(self):
+        """Testa se marca data se mudança de senha"""
+        user = User.objects.create_user(
+            username="teste234",
+            email="teste@icloud.com",
+            password="Senhaforrte*()",
+        )
+
+        self.assertIsNone(user.last_password_change)
+
+        user.mark_password_changed()
+        user.refresh_from_db()
+
+        self.assertIsNotNone(user.last_password_change)
+        self.assertAlmostEqual(
+            user.last_password_change,
+            timezone.now(),
+            delta=timezone.timedelta(seconds=5)
+        )
+
+    def test_unseen_notifications_count_zero(self):
+        """Testa contagem de notificações não vistas"""
+        user = User.objects.create_user(
+            username="teste234",
+            email="teste@icloud.com",
+            password="Senhaforrte*()",
+        )
+
+        # Cria notificações
+        notif1 = Notification.objects.create(title_pt="Notif 1", title_en="Notif 1")
+        notif2 = Notification.objects.create(title_pt="Notif 2", title_en="Notif 2")
+        notif3 = Notification.objects.create(title_pt="Notif 3", title_en="Notif 3")
+        
+        # Associa ao usuário
+        UserNotification.objects.create(user=user, notification=notif1, seen=False)
+        UserNotification.objects.create(user=user, notification=notif2, seen=False)
+        UserNotification.objects.create(user=user, notification=notif3, seen=True)  # Essa foi vista
+        
+        # Deve ter 2 não vistas
+        self.assertEqual(user.unseen_notifications_count(), 2)
+
+    def test_mark_notification_as_seen(self):
+        """Testa marcar notificação como vista"""
+
+        user = User.objects.create_user(
+            username="teste234",
+            email="teste@icloud.com",
+            password="Senhaforrte*()",
+        )
+        notif = Notification.objects.create(title_pt="Teste")
+
+        user_notif = UserNotification.objects.create(user=user, notification=notif, seen=False)
+
+        self.assertEqual(user.unseen_notifications_count(), 1)
+
+        user_notif.seen = True
+        user_notif.save()
+
+        self.assertEqual(user.unseen_notifications_count(), 0)
+
+class ProjectModelTests(TestCase):
     def test_no_projects_message(self):
         response = self.client.get(reverse("core:homepage"))
         self.assertContains(response,"Se você está vendo esta mensagem")
@@ -71,3 +184,65 @@ class CoreModelsTests(TestCase):
         
         with translation.override('en'):
             self.assertEqual(project.name_translated, "Name EN")
+
+
+class FeedbackModelTest(TestCase):
+    def test_feedback_created(self):
+        """Testa criação de feedback"""
+        fake_img = SimpleUploadedFile("test.jpg", b"content", content_type='image/jpeg')
+        project = Project.objects.create(name_pt="Clinica", thumbnail=fake_img)
+        user = User.objects.create_user(
+            username="teste234",
+            email="teste@icloud.com",
+            password="Senhaforrte*()"
+        )
+        feedback = Feedback.objects.create(user=user, project=project,content="Very Good", rating=5)
+
+        self.assertEqual(str(feedback), "teste234 - Clinica 5")
+
+
+class NotificationModelTests(TestCase):
+    def test_notification_creation(self):
+        """Testa criação de notificação"""
+        notif = Notification.objects.create(
+            title_pt="Título PT",
+            title_en="Title EN",
+            description_pt="Descrição PT",
+            description_en="Description EN"
+        )
+
+        self.assertIn("Título PT", str(notif))
+    
+    def test_notification_title_translated_pt(self):
+        """Testa tradução do título em PT"""
+        notif = Notification.objects.create(
+            title_pt="Título PT",
+            title_en="Title EN"
+        )
+        
+        with translation.override('pt'):
+            self.assertEqual(notif.title_translated, "Título PT")
+
+    def test_notification_title_translated_en(self):
+        """Testa tradução do título em EN"""
+        notif = Notification.objects.create(
+            title_pt="Título PT",
+            title_en="Title EN"
+        )
+        
+        with translation.override('en'):
+            self.assertEqual(notif.title_translated, "Title EN")
+
+    def test_notification_description_translated(self):
+        """Testa tradução da descrição"""
+        notif = Notification.objects.create(
+            description_pt="Descrição PT",
+            description_en="Description EN"
+        )
+        
+        with translation.override('pt'):
+            self.assertEqual(notif.description_translated, "Descrição PT")
+        
+        with translation.override('en'):
+            self.assertEqual(notif.description_translated, "Description EN")
+
