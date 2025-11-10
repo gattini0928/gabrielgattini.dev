@@ -88,7 +88,6 @@ class LoginForm(forms.Form):
                         level="info",
                         data={
                             "user_id": getattr(user, "id", None),
-                            # não incluir username cru; se quiser, use masked
                             "username_masked": mask_username(getattr(user, "username", "")),
                             "ip": ip,
                         },
