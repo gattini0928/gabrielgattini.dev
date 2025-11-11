@@ -400,6 +400,99 @@ class SignUpFormTest(TestCase):
             errors_str = str(form.errors['username'])
             self.assertTrue('não podem ser iguais' in errors_str or form.is_valid())
 
+class ResetPasswordFormTest(TestCase):
+    def setUp(self):
+        User.objects.all().delete()
+        self.factory = RequestFactory()
+        self.user = User.objects.create_user(
+            username='teste123',
+            email='teste@gmail.com',
+            password='Senha123*'
+        )
+        self.valid_data = {
+            "password":"Senha123!", 
+            "confirm_password":"Senha123!",
+            "g-recaptcha-response":"PASSED"
+        }
+    
+    @patch("core.forms.ReCaptchaField.validate")
+    def test_reset_password_valid(self, mock_captcha):
+        mock_captcha.return_value = True
+        form = ResetPasswordForm(
+            data=self.valid_data, user=self.user
+        )
+
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(form.cleaned_data["password"], "Senha123!")
+
+    @patch("core.forms.ReCaptchaField.validate")
+    def test_password_mismatch(self, mock_captcha):
+        mock_captcha.return_value = True
+        data = self.valid_data.copy()
+        data["confirm_password"] = "SenhaDiferente1233!"
+
+        form = ResetPasswordForm(data=data, user=self.user)
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn("confirm_password", form.errors)
+        self.assertIn("não conferem", str(form.errors["confirm_password"]))
+
+    @patch("core.forms.ReCaptchaField.validate")
+    def test_password_too_short(self, mock_captcha):
+        mock_captcha.return_value = True
+
+        data = self.valid_data.copy()
+        data["password"] = "Abc1!"
+        data["confirm_password"] = "Abc1!"
+        
+        form = ResetPasswordForm(data=data, user=self.user)
+
+        self.assertFalse(form.is_valid())
+        self.assertIn("password", form.errors)
+        self.assertIn("8 caracteres", str(form.errors["password"]))
+
+    @patch("core.forms.ReCaptchaField.validate")
+    def test_password_no_uppercase(self, mock_captcha):
+        mock_captcha.return_value = True
+        
+        data = self.valid_data.copy()
+        data["password"] = "novasenha123!"
+        data["confirm_password"] = "novasenha123!"
+        
+        form = ResetPasswordForm(data=data, user=self.user)
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn("password", form.errors)
+        self.assertIn("maíscula", str(form.errors["password"])) 
+
+    @patch("core.forms.ReCaptchaField.validate")
+    def test_password_no_special_char(self, mock_captcha):
+        mock_captcha.return_value = True
+        
+        data = self.valid_data.copy()
+        data["password"] = "NovaSenha123"
+        data["confirm_password"] = "NovaSenha123"
+        
+        form = ResetPasswordForm(data=data, user=self.user)
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn("password", form.errors)
+        self.assertIn("caractere especial", str(form.errors["password"]))
+        
+    @patch("core.forms.ReCaptchaField.validate")
+    def test_empty_fields(self, mock_captcha):
+        """Testa campos vazios"""
+        mock_captcha.return_value = True
+        
+        form = ResetPasswordForm(
+            data={"g-recaptcha-response": "PASSED"},
+            user=self.user
+        )
+        
+        self.assertFalse(form.is_valid())
+        self.assertIn("password", form.errors)
+        self.assertIn("confirm_password", form.errors)
+
 class ProfilePhotoFormTest(TestCase):
     
     def setUp(self):
@@ -701,4 +794,4 @@ class ProfileFormTest(TestCase):
         self.assertIn("password", form.errors)
 
 
-    
+
