@@ -226,12 +226,12 @@ def login(request):
         if login_form.is_valid():
             user = login_form.get_user()
             remember_me = login_form.cleaned_data.get('remember_me')
+            user.backend = 'core.backends.EmailOrUsernameModelBackend'
+            auth_login(request,user)
             if remember_me:
                 request.session.set_expiry(1209600)
             else:
                 request.session.set_expiry(0)
-            user.backend = 'core.backends.EmailOrUsernameModelBackend'
-            auth_login(request,user)
             messages.success(request, _(
                     '@%(username)s logado com sucesso, bem vindo ao site!') % {'username': user.username})
             request.session['from_auth'] = True

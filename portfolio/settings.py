@@ -278,6 +278,9 @@ PROJECT_PAGE_CACHE_TIMEOUT = 60 * 60
 # SECURE_HSTS_PRELOAD = True
 # SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 
+SESSION_COOKIE_AGE = 0
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+
 LOG_DIR = os.path.join(BASE_DIR, "logs")
 os.makedirs(LOG_DIR, exist_ok=True)  # garante que exista
 
