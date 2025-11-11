@@ -403,7 +403,6 @@ class SignUpFormTest(TestCase):
 class ResetPasswordFormTest(TestCase):
     def setUp(self):
         User.objects.all().delete()
-        self.factory = RequestFactory()
         self.user = User.objects.create_user(
             username='teste123',
             email='teste@gmail.com',
@@ -478,7 +477,7 @@ class ResetPasswordFormTest(TestCase):
         self.assertFalse(form.is_valid())
         self.assertIn("password", form.errors)
         self.assertIn("caractere especial", str(form.errors["password"]))
-        
+
     @patch("core.forms.ReCaptchaField.validate")
     def test_empty_fields(self, mock_captcha):
         """Testa campos vazios"""
@@ -793,5 +792,72 @@ class ProfileFormTest(TestCase):
         self.assertFalse(form.is_valid())
         self.assertIn("password", form.errors)
 
+class BugFormTest(TestCase):
+    def test_bug_valid(self):
+        form = BugForm(
+            data={
+                "content":"Tem bugs na troca de temas"
+            }
+        )
+
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(form.cleaned_data["content"], "Tem bugs na troca de temas")
+
+    def test_bug_invalid(self):
+        form = BugForm(
+            data={
+                "content":"a" * 2001
+            }
+        )
+
+        self.assertFalse(form.is_valid())
+        self.assertIn("Descreva o bug de forma mais organizada e resumida", str(form.errors))
+
+class CommentFormTest(TestCase):
+    def test_comment_valid(self):
+        form = CommentForm(
+            data={"content":"Bem-vindo a minha empresa!"}
+        )
+        self.assertTrue(form.is_valid())
+        self.assertIn(form.cleaned_data["content"], "Bem-vindo a minha empresa!")
+    
+    def test_comment_invalid(self):
+        form = CommentForm(
+            data={"content":"!" * 2001}
+        )
+        self.assertFalse(form.is_valid())
+        self.assertIn("content", str(form.errors))
+    
+    def test_comment_empty(self):
+        form = CommentForm(
+            data={"content":""}
+        )
+        self.assertFalse(form.is_valid())
+        self.assertIn("Feedback sem conteúdo", str(form.errors))
+
+class FeedbackProjectFormTest(TestCase):
+    def test_feedback_valid(self):
+        form = FeedbackProjectForm(
+            data={"content":"Futuro melhor funcionário!",
+            "rating":5}
+        )
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertIn(form.cleaned_data["content"], "Futuro melhor funcionário!")
+        self.assertEqual(form.cleaned_data["rating"], 5)
+    
+    def test_feedback_invalid(self):
+        form = FeedbackProjectForm(
+            data={"content":"!" * 2001,
+                  "rating":1}
+        )
+        self.assertFalse(form.is_valid())
+        self.assertIn("content", str(form.errors))
+    
+    def test_feedback_empty(self):
+        form = FeedbackProjectForm(
+            data={"content":""}
+        )
+        self.assertFalse(form.is_valid())
+        self.assertIn("Feedback sem conteúdo", str(form.errors))
 
 
