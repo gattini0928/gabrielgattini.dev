@@ -852,6 +852,7 @@ class FeedbackProjectFormTest(TestCase):
         )
         self.assertFalse(form.is_valid())
         self.assertIn("content", str(form.errors))
+        self.assertIn("ultrapassou o tamanho máximo", str(form.errors["content"]))
     
     def test_feedback_empty(self):
         form = FeedbackProjectForm(
@@ -859,5 +860,65 @@ class FeedbackProjectFormTest(TestCase):
         )
         self.assertFalse(form.is_valid())
         self.assertIn("Feedback sem conteúdo", str(form.errors))
+
+    def test_feedback_no_rating(self):
+        form = FeedbackProjectForm(
+            data={
+                "content": "Feedback sem nota",
+                "rating": None
+            }
+        )
+        
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertIsNone(form.cleaned_data["rating"])
+    
+    def test_feedback_content_only_whitespace(self):
+        """Testa conteúdo só com espaços"""
+        form = FeedbackProjectForm(
+            data={
+                "content": "   \n\n   ",
+                "rating": 5
+            }
+        )
+
+        self.assertFalse(form.is_valid())
+        self.assertIn("content", form.errors)
+        self.assertIn("Feedback sem conteúdo", str(form.errors["content"]))
+
+    def test_feedback_invalid_rating(self):
+        form = FeedbackProjectForm(
+            data={
+                "content": "Bom trabalho",
+                "rating": 10 
+            }
+        )
+            
+        self.assertFalse(form.is_valid())
+        self.assertIn("rating", form.errors)
+
+    def test_feedback_normalizes_line_breaks(self):
+            form = FeedbackProjectForm(
+                data={
+                    "content": "Linha1\r\nLinha2\rLinha3",
+                    "rating": 4
+                }
+            )
+            
+            self.assertTrue(form.is_valid(), form.errors)
+            self.assertEqual(form.cleaned_data["content"], "Linha1\nLinha2\nLinha3")
+
+    def test_feedback_removes_invisible_chars(self):
+        form = FeedbackProjectForm(
+            data={
+                "content": "Ótimo\u200Btrabalho\u200C",
+                "rating": 5
+            }
+        )
+        
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(form.cleaned_data["content"], "Ótimotrabalho")
+    
+    
+
 
 
