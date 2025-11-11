@@ -8,7 +8,6 @@ User = get_user_model()
 
 logger = logging.getLogger(__name__)
 
-# tentamos importar funções de máscara se existirem; fallback simples se não
 try:
     from utils.emails.email_mask import mask_username, mask_email
 except Exception:
@@ -29,7 +28,7 @@ except Exception:
         local_mask = (local[:2] + "...") if len(local) > 2 else local
         return f"{local_mask}@{dom}"
 
-# dispatch_uid evita registro duplicado acidental
+
 @receiver(post_save, sender=User, dispatch_uid="user_created_audit_v1")
 def user_post_save_audit(sender, instance, created, **kwargs):
     """Log leve quando um User é criado (apenas created=True)."""
@@ -46,7 +45,6 @@ def user_post_save_audit(sender, instance, created, **kwargs):
                     "email_masked": mask_email(getattr(instance, "email", None)),
                 },
             )
-            # Breadcrumb leve para Sentry (se estiver integrado)
             try:
                 import sentry_sdk
                 sentry_sdk.add_breadcrumb(
@@ -59,10 +57,8 @@ def user_post_save_audit(sender, instance, created, **kwargs):
                     },
                 )
             except Exception:
-                # não deixe falha no Sentry quebrar o fluxo
                 logger.debug("sentry not available or breadcrumb failed for user_created")
         except Exception:
             logger.exception("Erro ao registrar log de criação de usuário")
 
-    # garante que o log só aconteça após o commit do banco
     transaction.on_commit(_log)

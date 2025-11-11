@@ -31,4 +31,4 @@ def device_type(request):
         return {'is_mobile': True, 'is_tablet': False}
     elif 'ipad' in user_agent or 'tablet' in user_agent:
         return {'is_mobile': False, 'is_tablet': True}
-    return {'is_mobile': False, 'is_tablet': False}  # desktop
+    return {'is_mobile': False, 'is_tablet': False} 
