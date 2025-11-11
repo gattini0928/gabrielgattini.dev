@@ -1,4 +1,4 @@
-from django.test import TestCase
+from django.test import TestCase, override_settings
 from django.urls import reverse
 from core.urls import *
 from core.models import Project, Feedback, Comment
@@ -147,5 +147,38 @@ class CoreURLsTests(TestCase):
 
         response = self.client.get(r_url)
         self.assertIn(response.status_code, (200,302))
+
+class ErrorPagesTest(TestCase):
+    @override_settings(DEBUG=False)
+    def test_500_error_page(self):
+        response = self.client.get("/test-500/")
+        
+        self.assertEqual(response.status_code, 500)
+        self.assertTemplateUsed(response, "500.html")
+        self.assertContains(response, "Algo deu errado", status_code=500)
+
+    @override_settings(DEBUG=False)
+    def test_404_error_page(self):
+        response = self.client.get("/test-404/")
+        
+        self.assertEqual(response.status_code, 404)
+        self.assertTemplateUsed(response, "404.html")
+        self.assertContains(response, "Página não encontrada", status_code=404)
+
+    @override_settings(DEBUG=False)
+    def test_400_error_page(self):
+        response = self.client.get("/test-400/")
+        
+        self.assertEqual(response.status_code, 400)
+        self.assertTemplateUsed(response, "400.html")
+        self.assertContains(response, "Solicitação inválida", status_code=400)
+    
+    @override_settings(DEBUG=False)
+    def test_403_error_page(self):
+        response = self.client.get("/test-403/")
+        
+        self.assertEqual(response.status_code, 403)
+        self.assertTemplateUsed(response, "403.html")
+        self.assertContains(response, "Acesso negado", status_code=403)
 
 

@@ -583,3 +583,122 @@ class ProfilePhotoFormTest(TestCase):
         self.assertIsNotNone(user.profile_picture)
         self.assertTrue(user.profile_picture.name.endswith('.jpeg'))
 
+class ProfileFormTest(TestCase):
+    def setUp(self):
+        self.factory = RequestFactory()
+        self.user = User.objects.create_user(
+            username="teste1234",
+            email="teste@gmail.com",
+            password="Senha123*"
+        )
+
+    def test_user_edit_username(self):
+        request = self.factory.post("/profile/")
+        form = ProfileForm(
+            data={
+                "username":"novouser123",
+                "email":"teste@gmail.com",
+            },
+            instance=self.user,
+            request=request
+        )
+        self.assertTrue(form.is_valid())
+        self.assertEqual(form.cleaned_data["username"], "novouser123")
+    
+    def test_user_edit_email(self):
+        request = self.factory.post("/profile/")
+        form = ProfileForm(
+            data={
+                "username":"teste1234",
+                "email":"teste@outlook.com",
+            },
+            instance=self.user,
+            request=request
+        )
+        self.assertTrue(form.is_valid())
+        self.assertEqual(form.cleaned_data["email"], "teste@outlook.com")
+    
+    def test_user_edit_password(self):
+        request = self.factory.post('/profile/')
+        form = ProfileForm(
+            data={
+                "username":"teste1234",
+                "email":"teste@gmail.com",
+                "password":"Senha123^"            
+            },
+            instance=self.user,
+            request=request
+        )
+
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(form.cleaned_data["password"], "Senha123^")
+    
+    def test_user_edit_all_fields(self):
+        request = self.factory.post("/profile/")
+        form = ProfileForm(
+            data={
+                "username":"novouser123",
+                "email":"teste@outlook.com",
+                "password":"Senha123^"
+            },
+            instance=self.user,
+            request=request
+        )
+
+        self.assertTrue(form.is_valid(), form.errors)
+        user = form.save()
+
+        self.assertEqual(user.username, "novouser123")
+        self.assertEqual(user.email, "teste@outlook.com")
+
+    def test_username_already_exists(self):
+        User.objects.create_user(
+            username="newuser123",
+            email="newuser@gmail.com",
+            password="Senha123*"
+        )
+
+        request = self.factory.post("/profile/")
+        form = ProfileForm(
+            data={
+                "username":"newuser123",
+                "email":"teste@gmail.com",
+            },
+            instance=self.user,
+            request=request
+        )
+
+        self.assertFalse(form.is_valid())
+        self.assertIn("username", form.errors)
+        self.assertIn("já está em uso", str(form.errors["username"]))
+
+    def test_username_equals_email(self):
+        request = self.factory.post("/profile/")
+        form = ProfileForm(
+            data={
+                "username":"teste@outlook.com",
+                "email":"teste@outlook.com"
+            },
+            instance=self.user,
+            request=request
+        )
+        self.assertFalse(form.is_valid())
+        self.assertTrue("username" in form.errors or "__all__" in form.errors)
+
+    def test_password_weak(self):
+        request = self.factory.post("/profile/")
+        form = ProfileForm(
+            data={
+                "username":"teste1234",
+                "email":"teste@gmail.com",
+                "password":"123"
+            },
+            instance=self.user,
+            request=request
+        )
+
+        self.assertFalse(form.is_valid())
+        self.assertIn("password", form.errors)
+
+
+    
