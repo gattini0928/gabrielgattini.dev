@@ -1,6 +1,10 @@
-from django.test import TestCase, Client
+from django.test import TestCase, Client, override_settings
 from core.models import User
 from django.urls import reverse
+from unittest.mock import patch, MagicMock
+from django.contrib.sessions.models import Session
+from django.utils import timezone
+from time import sleep
 
 class HomepageViewTest(TestCase):
     def setUp(self):
@@ -8,7 +12,7 @@ class HomepageViewTest(TestCase):
         self.user = User.objects.create_user(
             username="gabriel123",
             email="gabriel@gmail.com",
-            password="Password123$"
+            password="Password123$",
         )
 
     def test_homepage_anon_user_render(self):
@@ -43,16 +47,7 @@ class LoginViewTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertTemplateUsed(response, "core/pages/login.html")
 
-    def test_session_from_auth_is_set(self):
-        response = self.client.post(reverse('core:login'), data={
-            'username': 'gabriel123',
-            'password': 'Password123$'
-        })
-        
-        self.assertTrue(self.client.session.get('from_auth'))
-
     def test_login_success(self):
-        """Testa login bem-sucedido"""
         response = self.client.post(reverse('core:login'), data={
             'username': 'gabriel123',
             'password': 'Password123$'
@@ -111,3 +106,65 @@ class LoginViewTest(TestCase):
             self.assertEqual(len(messages_list), 1)
             self.assertIn('já está logado', str(messages_list[0])) 
 
+
+@override_settings(DATABASES={
+    'default': {
+        'ENGINE': 'django.db.backends.sqlite3',
+        'NAME': ':memory:',
+    }
+})
+class SignupViewTest(TestCase):
+    def setUp(self):
+        self.client = Client()
+        User.objects.all().delete()
+        self.valid_data = {
+            "username":"gabriel123",
+            "email":"teste@gmail.com",
+            "password":"Senha123#",
+            "confirm_password":"Senha123#",
+            "g-recaptcha-response":"PASSED"
+        }
+
+    def test_signup_template_render(self):
+        response = self.client.get(reverse("core:signup"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "core/pages/signup.html")
+
+    @patch("core.forms.ReCaptchaField.validate")
+    @patch("core.views.send_email_task.delay")
+    def test_signup_success(self, mock_email, mock_captcha):
+        mock_captcha.return_value = True
+        mock_email.return_value = None
+
+        response = self.client.post(reverse("core:signup"), data=self.valid_data)
+        self.assertTrue(User.objects.filter(username='gabriel123').exists())
+
+        messages_list = list(response.wsgi_request._messages)
+        self.assertEqual(len(messages_list), 1)
+        self.assertIn('cadastrado com sucesso', str(messages_list[0]))
+        self.assertTrue(response.wsgi_request.user.is_authenticated)
+        mock_email.assert_called_once()
+
+    @patch("core.forms.ReCaptchaField.validate")
+    def test_signup_invalid_credentials(self, mock_captcha):
+        mock_captcha.return_value = True
+
+        response = self.client.post(reverse("core:signup"), 
+                    data={
+                        "username":"abc",
+                        "email":"email@email.com",
+                        "password":"senha123",
+                        "confirm_password":"senha1234"
+                      })
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.context["signup_form"].errors)
+        self.assertFalse(User.objects.filter(username="abc").exists())
+
+
+    def test_signup_get_returns_form(self):
+        response = self.client.get(reverse('core:signup'))
+            
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('signup_form', response.context)

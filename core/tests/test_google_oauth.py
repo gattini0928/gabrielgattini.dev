@@ -46,7 +46,7 @@ class SocialAuthTest(TestCase):
         
         self.assertEqual(response.status_code, 302)
         self.assertIn('next_page', response.url)
-        self.assertIn('/signup', response.url)
+        self.assertIn('/signup/', response.url)
 
     def test_social_redirect_without_created_flag(self):
         """Testa social_redirect quando usuário já existia"""
