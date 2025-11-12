@@ -295,6 +295,7 @@ def forgot_password(request):
                 'user': user,
                 'link': link
             })
+            subject = _('Redefinição de Senha')
             if not all([token, uid, link]):
                 try:
                     # Regenera token/uid/link novamente
@@ -312,7 +313,6 @@ def forgot_password(request):
                                 'link': link
                             })
                             subject = _('Redefinição de Senha')
-                            # Envio com Celery
                             send_email_task.delay(subject,message, [user.email])
                         except Exception as e:
                             logger.exception("Falha ao enfileirar no Celery. Usando Thread. Erro: %s", e)

@@ -168,3 +168,41 @@ class SignupViewTest(TestCase):
             
         self.assertEqual(response.status_code, 200)
         self.assertIn('signup_form', response.context)
+
+class ForgotPasswordViewTest(TestCase):
+    def setUp(self):
+        User.objects.all().delete()
+        self.client = Client()
+        self.user = User.objects.create_user(
+            username="gabriel123",
+            email="teste@gmail.com",
+            password="Senhaforte@"
+        )
+        self.valid_data = {
+            "email":"teste@gmail.com"
+        }
+
+    def test_forgot_password_render_template(self):
+        response = self.client.get(reverse("core:forgot_password"))
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "core/forms/forgot_password.html")
+
+    @patch("core.views.send_email_task.delay")
+    def test_forgot_password_success(self, mock_email):
+        mock_email.return_value = True
+        response = self.client.post(reverse("core:forgot_password"),
+                                    data=self.valid_data)
+        self.assertTrue(User.objects.filter(email='teste@gmail.com').exists())
+        self.assertRedirects(response, reverse("core:forgot_password"))
+        messages_list = list(response.wsgi_request._messages)
+        self.assertEqual(len(messages_list), 1)
+        self.assertIn('Link para redefinição', str(messages_list[0]))
+        mock_email.assert_called_once()
+        call_args = mock_email.call_args[0]
+
+        self.assertIn('Redefinição de Senha', call_args[0])
+        self.assertIn('gabriel123', call_args[1]) 
+        self.assertEqual(call_args[2], 'teste@gmail.com')
+
+    
