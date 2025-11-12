@@ -205,4 +205,38 @@ class ForgotPasswordViewTest(TestCase):
         self.assertIn('gabriel123', call_args[1]) 
         self.assertEqual(call_args[2], 'teste@gmail.com')
 
+    def test_forgot_password_invalid_email(self):
+        response = self.client.post(reverse("core:forgot_password"),
+                            data={"email":"naoexisto@gmail.com"})
+        
+        self.assertFalse(User.objects.filter(email="naoexisto@gmail.com").exists())
+        messages_list = list(response.wsgi_request._messages)
+        self.assertEqual(len(messages_list), 1)
+        self.assertIn('Nenhum usuário', str(messages_list[0]))
     
+
+    @patch("core.views.send_email_async_thread")
+    @patch("core.views.send_email_task.delay")
+    def test_forgot_password_send_email_fallback_called(self, mock_celery, mock_fallback):
+        mock_celery.side_effect = Exception("Celery indisponível")
+        mock_fallback.return_value = None
+        
+        response = self.client.post(reverse("core:forgot_password"),
+                                    data=self.valid_data)
+
+        self.assertRedirects(response, reverse("core:forgot_password"))
+        mock_celery.assert_called_once()
+        
+        mock_fallback.assert_called_once()
+        call_args = mock_fallback.call_args[0]
+        
+        self.assertIn('Redefinição de Senha', call_args[0])
+        self.assertIn('gabriel123', call_args[1])
+        self.assertEqual(call_args[2], 'teste@gmail.com')
+        
+        messages_list = list(response.wsgi_request._messages)
+        self.assertEqual(len(messages_list), 1)
+        self.assertIn('Link para redefinição', str(messages_list[0]))
+
+
+        
