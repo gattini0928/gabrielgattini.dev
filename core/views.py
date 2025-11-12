@@ -639,7 +639,6 @@ def bug(request):
                     data={"bug_id": getattr(bug, "id", None), "preview": preview}
                 )
 
-
             subject = f"🐞 Novo Bug Reportado por {request.user.username if request.user.is_authenticated else 'Anônimo'}"
             content = (bug.content or '').strip()
             message = f"Descrição do Bug:\n\n{content}"

@@ -239,4 +239,5 @@ class ForgotPasswordViewTest(TestCase):
         self.assertIn('Link para redefinição', str(messages_list[0]))
 
 
-        
+class ResetPasswordViewTest(TestCase):
+    pass
