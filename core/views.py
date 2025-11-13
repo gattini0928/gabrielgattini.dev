@@ -390,9 +390,21 @@ def reset_password(request, uidb64, token):
 
     if user and default_token_generator.check_token(user, token):
         form_errors = {}
+        PASSWORD_CHANGE_BLOCK_DAYS = 14
         if request.method == "POST":
             form = ResetPasswordForm(request.POST, user=user)
             if form.is_valid():
+                if user.last_password_change:
+                    elapsed = timezone.now() - user.last_password_change
+                    if elapsed < timedelta(days=PASSWORD_CHANGE_BLOCK_DAYS):
+                        remaining = timedelta(days=PASSWORD_CHANGE_BLOCK_DAYS) - elapsed
+                        days = remaining.days
+                        hours = remaining.seconds // 3600
+                        messages.error(request, 
+                            _("Você só poderá alterar a senha novamente em %(days)d dias e %(hours)d horas") 
+                            % {"days": days, "hours": hours}
+                        )
+                        return render(request, 'core/forms/reset_password.html', {"form_errors": form_errors, "form": form})
                 user.set_password(form.cleaned_data["password"])
                 user.last_password_change = timezone.now()
                 user.save()

@@ -4,8 +4,7 @@ from django.urls import reverse
 from unittest.mock import patch, MagicMock
 from django.contrib.sessions.models import Session
 from django.utils import timezone
-from time import sleep
-from core.forms import ResetPasswordForm
+from datetime import timedelta
 from django.utils.http import urlsafe_base64_encode
 from django.utils.encoding import force_bytes
 from django.contrib.auth.tokens import default_token_generator
@@ -322,12 +321,39 @@ class ResetPasswordViewTest(TestCase):
             }),
             data=invalid_data
         )
-        
+
         self.assertEqual(response.status_code, 200)
         self.assertIn('form_errors', response.context)
         
         self.user.refresh_from_db()
         self.assertTrue(self.user.check_password("Senha123#")) 
+
+    @patch("core.forms.ReCaptchaField.validate")
+    def test_reset_password_password_block_14_days(self, mock_captcha):
+        mock_captcha.return_value = True
+        self.user.last_password_change = timezone.now()
+        self.user.save()
+        response = self.client.post(
+            reverse("core:reset_password", kwargs={
+                "uidb64": self.uid64,
+                "token": self.token
+            }),
+            data={
+                "password": "Senha123&",
+                "confirm_password": "Senha123&",
+                "g-recaptcha-response": "PASSED"
+            }
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'core/forms/reset_password.html')
+
+        self.user.refresh_from_db()
+        self.assertFalse(self.user.check_password("Senha123&"))
+
+        messages_list = list(response.wsgi_request._messages)
+        self.assertIn('alterar a senha', str(messages_list[0]))
+
 
 class ProjectViewTest(TestCase):
     pass
