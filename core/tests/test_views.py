@@ -17,6 +17,8 @@ from django.contrib.sessions.middleware import SessionMiddleware
 from django.contrib.messages.middleware import MessageMiddleware
 from core.views import project
 from django.contrib.messages import get_messages
+from django.contrib.auth.models import AnonymousUser
+import uuid
 
 class HomepageViewTest(TestCase):
     def setUp(self):
@@ -365,8 +367,8 @@ class ResetPasswordViewTest(TestCase):
 
 @override_settings(CACHES={
     'default': {
-        'BACKEND': 'django.core.cache.backends.dummy.DummyCache',
-    }
+         'BACKEND': 'django.core.cache.backends.dummy.DummyCache',
+   }
 },
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -378,7 +380,6 @@ MIDDLEWARE = [
     'django.contrib.messages.middleware.MessageMiddleware',
     "django_ratelimit.middleware.RatelimitMiddleware",
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    # 'allauth.account.middleware.AccountMiddleware',
     'core.middleware.request_middleware.RequestIDMiddleware',
     'core.middleware.error_log.CustomErrorMiddleware',
     'core.middleware.log_sentry_middleware.ExceptionLoggingMiddleware',
@@ -441,54 +442,57 @@ class ProjectViewTest(TestCase):
 
         mock_email.assert_called_once()
 
+    @override_settings(SESSION_ENGINE='django.contrib.sessions.backends.db')
     @patch("core.views.get_client_ip")
     @patch("core.views.send_email_task.delay")
     def test_project_feedback_anonymous_user_success(self, mock_email, mock_get_ip):
         mock_email.return_value = True
         mock_get_ip.return_value = "127.0.0.1"
-
-        post_resp = self.client.post(
+        resp = self.client.post(
             reverse("core:project", kwargs={
                 "project_id": self.project.id,
                 "slug": self.project.slug_pt
             }),
-            data={
-                "rating": 4,
-                "content": "Muito bom!"
-            },
-            follow=False
+            data={"rating": 4, "content": "Muito bom!"},
+            follow=True
         )
 
-        self.assertEqual(post_resp.status_code, 302)
-
-        self.assertIn('visitor_id', post_resp.cookies)
-        visitor_id = post_resp.cookies['visitor_id'].value
-        self.assertTrue(visitor_id)
+        self.assertEqual(resp.status_code, 200)
 
         feedback = Feedback.objects.filter(project=self.project).first()
         self.assertIsNotNone(feedback)
         self.assertIsNotNone(feedback.anon_uuid)
+
+        self.assertIn('visitor_id', self.client.cookies)
+        visitor_id = self.client.cookies['visitor_id'].value
         self.assertEqual(feedback.anon_uuid, visitor_id)
 
-        follow_resp = self.client.get(
+        messages = list(resp.context.get('messages', []))
+        self.assertTrue(any('Obrigado pelo seu feedback' in str(m) for m in messages))
+
+        resp2 = self.client.post(
             reverse("core:project", kwargs={
                 "project_id": self.project.id,
                 "slug": self.project.slug_pt
-            })
+            }),
+            data={"rating": 5, "content": "Outra tentativa!"},
+            follow=True
         )
-        self.assertEqual(follow_resp.status_code, 200)
 
-        messages = list(follow_resp.context.get('messages', []))
-        self.assertTrue(any('Obrigado pelo seu feedback' in str(m) for m in messages))
+        msgs2 = list(resp2.context.get('messages', []))
+        self.assertTrue(any('Você já enviou um feedback' in str(m) for m in msgs2))
 
-        session = self.client.session
-        anon_ids = session.get('anon_feedback_ids', [])
-        self.assertIn(feedback.id, anon_ids)
+        all_feedbacks = Feedback.objects.filter(project=self.project)
+        self.assertEqual(all_feedbacks.count(), 1)
 
         mock_email.assert_not_called()
 
-    def test_project_feedback_duplicate_authenticated(self):
-        self.client.login(username="gabriel123", password="Senha123#")
+    @override_settings(SESSION_ENGINE='django.contrib.sessions.backends.db')
+    @patch("core.views.get_client_ip")
+    @patch("core.views.send_email_task.delay")
+    def test_project_feedback_duplicate_authenticated(self, mock_email, mock_get_ip):
+        mock_email.return_value = True
+        mock_get_ip.return_value = "127.0.0.1"
 
         Feedback.objects.create(
             user=self.user,
@@ -496,21 +500,70 @@ class ProjectViewTest(TestCase):
             rating=5,
             content="Já enviei antes"
         )
+
+        factory = RequestFactory()
+        url = reverse("core:project", kwargs={"project_id": self.project.id, "slug": self.project.slug_pt})
+        request = factory.post(url, data={"rating": 5, "content": "Projeto incrível!"})
+
+        request.META['HTTP_HOST'] = 'testserver'
+        SessionMiddleware(get_response=lambda req: None).process_request(request)
+        request.session.save()
+
+        request.user = self.user
+        MessageMiddleware(get_response=lambda req: None).process_request(request)
+        request.session.save()
+        request.LANGUAGE_CODE = getattr(settings, 'LANGUAGE_CODE', 'pt')
         
-        response = self.client.post(
-            reverse("core:project", kwargs={
-                "project_id": 1,
-                "slug": "meu-projecto-incrivel"
-            }),
-            data={
-                "rating": 3,
-                "content": "Tentando enviar de novo"
-            }
-        )
-        messages_list = list(response.wsgi_request._messages)
-        self.assertIn('Você já enviou um feedback', str(messages_list[0]))
+        response = project(request, project_id=self.project.id, slug=self.project.slug_pt)
+        self.assertEqual(response.status_code, 302)
+
+        messages_list = list(get_messages(request))
+        self.assertTrue(any('Você já enviou um feedback' in str(m) for m in messages_list))
 
         self.assertEqual(Feedback.objects.filter(user=self.user, project=self.project).count(), 1)
+        mock_email.assert_not_called()
+
+
+    @override_settings(SESSION_ENGINE='django.contrib.sessions.backends.db')
+    @patch("core.views.get_client_ip")
+    @patch("core.views.send_email_task.delay")
+    def test_project_feedback_duplicate_anonymous(self, mock_email, mock_get_ip):
+        mock_email.return_value = True
+        mock_get_ip.return_value = "127.0.0.1"
+
+        visitor_id = str(uuid.uuid4())
+        Feedback.objects.create(
+            anon_uuid=visitor_id,
+            project=self.project,
+            rating=5,
+            content="Já enviei antes (anônimo)"
+        )
+
+        factory = RequestFactory()
+        url = reverse("core:project", kwargs={"project_id": self.project.id, "slug": self.project.slug_pt})
+        request = factory.post(url, data={"rating": 4, "content": "Outra tentativa anon!"})
+
+        request.META['HTTP_HOST'] = 'testserver'
+        request.COOKIES['visitor_id'] = visitor_id
+
+        SessionMiddleware(get_response=lambda req: None).process_request(request)
+        request.session.save()
+
+        request.user = AnonymousUser()
+
+        MessageMiddleware(get_response=lambda req: None).process_request(request)
+        request.session.save()
+
+        request.LANGUAGE_CODE = getattr(settings, 'LANGUAGE_CODE', 'pt')
+        response = project(request, project_id=self.project.id, slug=self.project.slug_pt)
+
+        assert response.status_code == 302
+
+        messages_list = list(get_messages(request))
+        assert any('Você já enviou um feedback' in str(m) for m in messages_list)
+
+        self.assertEqual(Feedback.objects.filter(anon_uuid=visitor_id, project=self.project).count(), 1)
+        mock_email.assert_not_called()
 
     def test_project_feedback_invalid_form(self):
         """Formulário inválido não salva feedback"""
@@ -522,15 +575,12 @@ class ProjectViewTest(TestCase):
                 "slug": "meu-projecto-incrivel"
             }),
             data={
-                "rating": 0,  # Rating inválido
-                "content": ""  # Conteúdo vazio (se obrigatório)
+                "rating": 0,
+                "content": "" 
             }
         )
         
-        # Não deve criar feedback
         self.assertFalse(Feedback.objects.filter(project=self.project).exists())
-        
-        # Deve ter mensagem de erro
         messages_list = list(response.wsgi_request._messages)
         self.assertTrue(len(messages_list) > 0)
 
