@@ -5,6 +5,10 @@ from unittest.mock import patch, MagicMock
 from django.contrib.sessions.models import Session
 from django.utils import timezone
 from time import sleep
+from core.forms import ResetPasswordForm
+from django.utils.http import urlsafe_base64_encode
+from django.utils.encoding import force_bytes
+from django.contrib.auth.tokens import default_token_generator
 
 class HomepageViewTest(TestCase):
     def setUp(self):
@@ -240,7 +244,90 @@ class ForgotPasswordViewTest(TestCase):
 
 
 class ResetPasswordViewTest(TestCase):
-    pass
+    def setUp(self):
+        self.client = Client()
+        self.user = User.objects.create_user(
+            username="gabriel123",
+            email="teste123@gmail.com",
+            password="Senha123#"
+        )
+        self.uid64 = urlsafe_base64_encode(force_bytes(self.user.pk))
+        self.token = default_token_generator.make_token(self.user)
+
+    def test_reset_password_render_template(self):
+        response = self.client.get(reverse("core:reset_password", kwargs={
+            "uidb64":self.uid64,
+            "token":self.token}))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "core/forms/reset_password.html")
+
+    def test_reset_password_get_valid_token(self):
+        response = self.client.get(reverse("core:reset_password", kwargs={
+            "uidb64": self.uid64,
+            "token": self.token
+        }))
+        
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'core/forms/reset_password.html')
+        self.assertIn('form', response.context)
+
+    def test_reset_password_get_invalid_token(self):
+        response = self.client.get(reverse("core:reset_password", kwargs={
+            "uidb64": self.uid64,
+            "token": "token-invalido-123"
+        }))
+        
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, 'core/forms/invalid_token.html')
+
+    @patch("core.forms.ReCaptchaField.validate")
+    def test_reset_password_post_success(self, mock_captcha):
+        mock_captcha.return_value = True
+        
+        response = self.client.post(
+            reverse("core:reset_password", kwargs={
+                "uidb64": self.uid64,
+                "token": self.token
+            }),
+            data={
+                "password":"Senha123!", 
+                "confirm_password":"Senha123!",
+                "g-recaptcha-response":"PASSED"
+            }
+        )
+        
+        self.assertRedirects(response, reverse('core:password_reseted'))
+        
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password("Senha123!"))
+
+        messages_list = list(response.wsgi_request._messages)
+        self.assertIn('Senha atualizada com sucesso', str(messages_list[0]))
+
+
+    @patch("core.forms.ReCaptchaField.validate")
+    def test_reset_password_post_invalid(self, mock_captcha):
+        mock_captcha.return_value = True
+        
+        invalid_data = {
+            "password": "123",
+            "confirm_password": "456",
+            "g-recaptcha-response": "PASSED"
+        }
+        
+        response = self.client.post(
+            reverse("core:reset_password", kwargs={
+                "uidb64": self.uid64,
+                "token": self.token
+            }),
+            data=invalid_data
+        )
+        
+        self.assertEqual(response.status_code, 200)
+        self.assertIn('form_errors', response.context)
+        
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password("Senha123#")) 
 
 class ProjectViewTest(TestCase):
     pass

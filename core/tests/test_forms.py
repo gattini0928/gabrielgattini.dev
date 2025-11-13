@@ -791,7 +791,7 @@ class ProfileFormTest(TestCase):
 
         self.assertFalse(form.is_valid())
         self.assertIn("password", form.errors)
-
+    
 class BugFormTest(TestCase):
     def test_bug_valid(self):
         form = BugForm(
