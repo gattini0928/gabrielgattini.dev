@@ -440,6 +440,10 @@ def project(request, project_id, slug):
     feedback_form = FeedbackProjectForm()
     form_errors = {}
     if request.method == "POST":
+        print(f"DEBUG: request.user = {request.user}")
+        print(f"DEBUG: is_authenticated = {request.user.is_authenticated}")
+        print(f"DEBUG: user type = {type(request.user)}")
+        print(request.COOKIES.get(settings.SESSION_COOKIE_NAME))
         ip = get_client_ip(request)
         key = f"fb_rate_{ip}_{project.id}"
         limit = 3
@@ -549,19 +553,19 @@ def project(request, project_id, slug):
                             data={"project":project.name_pt}
                         )
                     # envio de e-mail para mim
-                    subject = f"⭐ {request.user.username if request.user.is_authenticated else 'Anônimo'}"
-                    message = (
-                        f"Novo feedback para o projeto: {project.name_translated}\n"
-                        f"Nota: {feedback.rating}\n"
-                        f"Feedback:\n{feedback.content}\n"
-                        f"Projeto (URL): {request.build_absolute_uri(reverse('core:project', kwargs={'project_id': project.id, 'slug': project.slug_translated}))}"
-                    )
-                    recipient = os.getenv('EMAIL_HOST_USER') or settings.DEFAULT_FROM_EMAIL
-                    to = [recipient]
-                    email = EmailMultiAlternatives(subject=subject, body=message, from_email=settings.DEFAULT_FROM_EMAIL, to=to)
-                    t = Thread(target=send_email_async, args=(email,))
-                    t.daemon = True
-                    t.start()
+                subject = f"⭐ {request.user.username if request.user.is_authenticated else 'Anônimo'}"
+                message = (
+                    f"Novo feedback para o projeto: {project.name_translated}\n"
+                    f"Nota: {feedback.rating}\n"
+                    f"Feedback:\n{feedback.content}\n"
+                    f"Projeto (URL): {request.build_absolute_uri(reverse('core:project', kwargs={'project_id': project.id, 'slug': project.slug_translated}))}"
+                )
+                recipient = os.getenv('EMAIL_HOST_USER') or settings.DEFAULT_FROM_EMAIL
+                to = [recipient]
+                email = EmailMultiAlternatives(subject=subject, body=message, from_email=settings.DEFAULT_FROM_EMAIL, to=to)
+                t = Thread(target=send_email_async, args=(email,))
+                t.daemon = True
+                t.start()
 
             except IntegrityError:
                 messages.error(request, _("Você já enviou um feedback para este projeto"))

@@ -1,13 +1,22 @@
-from django.test import TestCase, Client, override_settings
-from core.models import User
+from django.test import TestCase, Client, override_settings, RequestFactory
+from core.models import *
 from django.urls import reverse
 from unittest.mock import patch, MagicMock
+from django.core.cache import cache
 from django.contrib.sessions.models import Session
 from django.utils import timezone
 from datetime import timedelta
 from django.utils.http import urlsafe_base64_encode
 from django.utils.encoding import force_bytes
 from django.contrib.auth.tokens import default_token_generator
+from PIL import Image
+from io import BytesIO
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.conf import settings
+from django.contrib.sessions.middleware import SessionMiddleware
+from django.contrib.messages.middleware import MessageMiddleware
+from core.views import project
+from django.contrib.messages import get_messages
 
 class HomepageViewTest(TestCase):
     def setUp(self):
@@ -354,9 +363,176 @@ class ResetPasswordViewTest(TestCase):
         messages_list = list(response.wsgi_request._messages)
         self.assertIn('alterar a senha', str(messages_list[0]))
 
-
+@override_settings(CACHES={
+    'default': {
+        'BACKEND': 'django.core.cache.backends.dummy.DummyCache',
+    }
+},
+MIDDLEWARE = [
+    'django.middleware.security.SecurityMiddleware',
+    'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
+    'django.middleware.common.CommonMiddleware',
+    'django.middleware.csrf.CsrfViewMiddleware',
+    'django.contrib.auth.middleware.AuthenticationMiddleware',
+    'django.contrib.messages.middleware.MessageMiddleware',
+    "django_ratelimit.middleware.RatelimitMiddleware",
+    'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    # 'allauth.account.middleware.AccountMiddleware',
+    'core.middleware.request_middleware.RequestIDMiddleware',
+    'core.middleware.error_log.CustomErrorMiddleware',
+    'core.middleware.log_sentry_middleware.ExceptionLoggingMiddleware',
+    'core.middleware.maintenance_page.MaintenanceModeMiddleware',
+    'django_auto_logout.middleware.auto_logout',]
+    )
 class ProjectViewTest(TestCase):
-    pass
+    def setUp(self):
+        cache.clear()
+        self.client = Client()
+        self.user = User.objects.create_user(
+            username="gabriel123",
+            email="teste123@gmail.com",
+            password="Senha123#"
+        )
+        self.project = Project.objects.create(
+            id=1,
+            name_pt="Meu Projeto",
+            slug_pt="meu-projecto-incrivel",
+            thumbnail=SimpleUploadedFile("test.jpg", b"content", content_type='image/jpeg')
+        )
+
+    def test_project_view_render(self):
+        response = self.client.get(reverse("core:project",kwargs={
+            "project_id":1,
+            "slug":"meu-projecto-incrivel"
+        }))
+        self.assertEqual(response.status_code, 200)
+        self.assertTemplateUsed(response, "core/pages/project.html")
+
+    @patch("core.views.get_client_ip")
+    @patch("core.views.send_email_task.delay")
+    def test_project_feedback_authenticated_user_success(self, mock_email, mock_get_ip):
+        mock_email.return_value = True
+        mock_get_ip.return_value = "127.0.0.1"
+
+        factory = RequestFactory()
+        url = reverse("core:project", kwargs={"project_id": self.project.id, "slug": self.project.slug_pt})
+        request = factory.post(url, data={"rating": 5, "content": "Projeto incrível!"})
+
+        request.META['HTTP_HOST'] = 'testserver'
+        SessionMiddleware(get_response=lambda req: None).process_request(request)
+        request.session.save()
+
+        request.user = self.user
+        MessageMiddleware(get_response=lambda req: None).process_request(request)
+        request.session.save()
+        request.LANGUAGE_CODE = getattr(settings, 'LANGUAGE_CODE', 'pt')
+
+        response = project(request, project_id=self.project.id, slug=self.project.slug_pt)
+
+        self.assertEqual(response.status_code, 302)
+
+        feedback = Feedback.objects.filter(project=self.project).first()
+        self.assertIsNotNone(feedback)
+        self.assertEqual(feedback.user, self.user)
+
+        messages = list(get_messages(request))
+        self.assertTrue(any('Obrigado pelo seu feedback' in str(m) for m in messages))
+
+        mock_email.assert_called_once()
+
+    @patch("core.views.get_client_ip")
+    @patch("core.views.send_email_task.delay")
+    def test_project_feedback_anonymous_user_success(self, mock_email, mock_get_ip):
+        mock_email.return_value = True
+        mock_get_ip.return_value = "127.0.0.1"
+
+        post_resp = self.client.post(
+            reverse("core:project", kwargs={
+                "project_id": self.project.id,
+                "slug": self.project.slug_pt
+            }),
+            data={
+                "rating": 4,
+                "content": "Muito bom!"
+            },
+            follow=False
+        )
+
+        self.assertEqual(post_resp.status_code, 302)
+
+        self.assertIn('visitor_id', post_resp.cookies)
+        visitor_id = post_resp.cookies['visitor_id'].value
+        self.assertTrue(visitor_id)
+
+        feedback = Feedback.objects.filter(project=self.project).first()
+        self.assertIsNotNone(feedback)
+        self.assertIsNotNone(feedback.anon_uuid)
+        self.assertEqual(feedback.anon_uuid, visitor_id)
+
+        follow_resp = self.client.get(
+            reverse("core:project", kwargs={
+                "project_id": self.project.id,
+                "slug": self.project.slug_pt
+            })
+        )
+        self.assertEqual(follow_resp.status_code, 200)
+
+        messages = list(follow_resp.context.get('messages', []))
+        self.assertTrue(any('Obrigado pelo seu feedback' in str(m) for m in messages))
+
+        session = self.client.session
+        anon_ids = session.get('anon_feedback_ids', [])
+        self.assertIn(feedback.id, anon_ids)
+
+        mock_email.assert_not_called()
+
+    def test_project_feedback_duplicate_authenticated(self):
+        self.client.login(username="gabriel123", password="Senha123#")
+
+        Feedback.objects.create(
+            user=self.user,
+            project=self.project,
+            rating=5,
+            content="Já enviei antes"
+        )
+        
+        response = self.client.post(
+            reverse("core:project", kwargs={
+                "project_id": 1,
+                "slug": "meu-projecto-incrivel"
+            }),
+            data={
+                "rating": 3,
+                "content": "Tentando enviar de novo"
+            }
+        )
+        messages_list = list(response.wsgi_request._messages)
+        self.assertIn('Você já enviou um feedback', str(messages_list[0]))
+
+        self.assertEqual(Feedback.objects.filter(user=self.user, project=self.project).count(), 1)
+
+    def test_project_feedback_invalid_form(self):
+        """Formulário inválido não salva feedback"""
+        self.client.login(username="gabriel123", password="Senha123#")
+        
+        response = self.client.post(
+            reverse("core:project", kwargs={
+                "project_id": 1,
+                "slug": "meu-projecto-incrivel"
+            }),
+            data={
+                "rating": 0,  # Rating inválido
+                "content": ""  # Conteúdo vazio (se obrigatório)
+            }
+        )
+        
+        # Não deve criar feedback
+        self.assertFalse(Feedback.objects.filter(project=self.project).exists())
+        
+        # Deve ter mensagem de erro
+        messages_list = list(response.wsgi_request._messages)
+        self.assertTrue(len(messages_list) > 0)
 
 class ProfileViewTest(TestCase):
     pass
