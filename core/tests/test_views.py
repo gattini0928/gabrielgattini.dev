@@ -242,6 +242,33 @@ class ForgotPasswordViewTest(TestCase):
 class ResetPasswordViewTest(TestCase):
     pass
 
+class ProjectViewTest(TestCase):
+    pass
+
+class ProfileViewTest(TestCase):
+    pass
+
+class BugViewTest(TestCase):
+    pass
+
+class CommentViewTest(TestCase):
+    pass
+
+class UpdateProfilePictureViewTest(TestCase):
+    pass
+
+class UpdateFeedbackViewTest(TestCase):
+    pass
+
+class DeleteFeedbackViewTest(TestCase):
+    pass
+
+class UpdateCommentViewTest(TestCase):
+    pass
+
+class DeleteCommentViewTest(TestCase):
+    pass
+
 class LogoutViewTest(TestCase):
     def setUp(self):
         self.client = Client()
