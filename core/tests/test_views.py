@@ -241,3 +241,18 @@ class ForgotPasswordViewTest(TestCase):
 
 class ResetPasswordViewTest(TestCase):
     pass
+
+class LogoutViewTest(TestCase):
+    def setUp(self):
+        self.client = Client()
+        self.user = User.objects.create_user(
+            username="gabriel123",
+            email="teste@gmail.com",
+            password="Senha123$"
+        )
+    def test_logout_success(self):
+        self.client.login(username="gabriel123", password="Senha123$")
+        response = self.client.get(reverse("core:logout"))
+        self.assertEqual(response.status_code, 302)
+        self.assertIn('/login/', response.url)
+        self.assertFalse(response.wsgi_request.user.is_authenticated)
