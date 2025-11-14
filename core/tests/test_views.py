@@ -18,7 +18,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.conf import settings
 from django.contrib.sessions.middleware import SessionMiddleware
 from django.contrib.messages.middleware import MessageMiddleware
-from core.views import project, profile, bug
+from core.views import project, profile, bug, comment
 from django.contrib.messages import get_messages
 from django.contrib.auth.models import AnonymousUser
 import uuid
@@ -778,25 +778,6 @@ class ProfileViewTest(TestCase):
             self.user.refresh_from_db()
             self.assertTrue(self.user.check_password(self.user_password))
 
-def build_valid_post_for_bugform():
-    post = {}
-    for name, field in BugForm().fields.items():
-        if not field.required:
-            continue
-        # heurística simples por tipo
-        if isinstance(field, forms.EmailField):
-            post[name] = 'test@example.com'
-        elif isinstance(field, forms.URLField):
-            post[name] = 'http://example.com'
-        elif isinstance(field, forms.BooleanField):
-            post[name] = True
-        elif isinstance(field, forms.IntegerField):
-            post[name] = 1
-        else:
-            # text, char, etc.
-            post[name] = 'testando bug' if name == 'content' else 'test'
-    return post
-
 @override_settings(
     CELERY_TASK_ALWAYS_EAGER=True,
     CELERY_TASK_EAGER_PROPAGATES_EXCEPTIONS=True,
@@ -944,9 +925,153 @@ class BugViewTest(TestCase):
         self.assertTrue(any('já enviou 2 bugs' in str(m) for m in msgs))
 
 
+@override_settings(
+    CELERY_TASK_ALWAYS_EAGER=True,
+    CELERY_TASK_EAGER_PROPAGATES_EXCEPTIONS=True,
+    CACHES={
+        'default': {
+            'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+            'LOCATION': 'test-cache'
+        }
+    }
+)
 class CommentViewTest(TestCase):
-    pass
+    def setUp(self):
+        self.factory = RequestFactory()
+        self.client = Client()
+        self.user = User.objects.create_user(
+            username="gabriel123",
+            email="teste@gmail.com",
+            password="Senha123#"
+        )
+    def test_comment_view_with_requestfactory_and_middlewares(self):
+        homepage_url = reverse('core:homepage')
+        comment_url = reverse('core:comment')
 
+        # Monta request POST com HTTP_REFERER (a view usa isto para redirect)
+        request = self.factory.post(comment_url, data={'content': 'testando comentario'})
+        request.META['HTTP_REFERER'] = homepage_url
+
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        # Messages
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        # Força usuário autenticado
+        request.user = self.user
+
+        # Garanta que a view encontre um LANGUAGE_CODE (para activate())
+        request.LANGUAGE_CODE = getattr(settings, 'LANGUAGE_CODE', 'pt-br')
+
+        # Mocka possíveis side-effects: Thread/Email/render
+        with patch('core.views.Thread') as mock_thread, \
+             patch('core.views.send_email_task') as mock_send_task, \
+             patch('core.views.render_to_string', return_value='<html>thanks</html>') as mock_render:
+
+            # evita que a Thread real seja iniciada
+            mock_thread.return_value = MagicMock(start=MagicMock())
+
+            # garante que .delay existe como mock (se a view chamar .delay)
+            mock_send_task.delay = MagicMock()
+
+            # chama a view diretamente
+            response = comment(request)
+
+        # A view devolve redirect — geralmente 302
+        self.assertIn(response.status_code, (301, 302))
+
+        # Verifica que o Bug foi criado e atribuído ao user
+        self.assertTrue(Comment.objects.filter(content__icontains='testando comentario', user=self.user).exists())
+
+        # Verifica mensagens (pegadas da request)
+        msgs = list(get_messages(request))
+        self.assertTrue(any('Obrigado pelo comentário' in str(m) for m in msgs), f"Mensagens encontradas: {[str(m) for m in msgs]}")
+
+        sent_via_task = getattr(mock_send_task, 'delay', None) and mock_send_task.delay.called
+        self.assertTrue(sent_via_task)
+
+    def test_anonymous_comment_saved_and_session_updated(self):
+        comment_url = reverse('core:comment')
+        homepage = reverse('core:homepage')
+
+        # request POST sem user autenticado
+        request = self.factory.post(comment, data={'content': 'comentario anonimo'})
+        request.META['HTTP_REFERER'] = homepage
+
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        # Messages
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+
+        # request.user como AnonymousUser (não precisa setar; RF cria um user vazio)
+        # mas garantimos que não é autenticado
+        from django.contrib.auth.models import AnonymousUser
+        request.user = AnonymousUser()
+
+        request.LANGUAGE_CODE = getattr(settings, 'LANGUAGE_CODE', 'pt-br')
+
+        with patch('core.views.Thread') as mock_thread, \
+             patch('core.views.send_email_async') as mock_send_async:
+            mock_thread.return_value = MagicMock(start=MagicMock())
+
+            response = comment(request)
+
+        # deve redirecionar
+        self.assertIn(response.status_code, (301, 302))
+
+        # bug salvo no BD
+        self.assertTrue(Comment.objects.filter(content__icontains='comentario anonimo').exists())
+        saved_comment = Comment.objects.get(content__icontains='comentario anonimo')
+
+        # session deve conter o id do bug recém-criado
+        anon_ids = request.session.get('anon_comment_ids', [])
+        self.assertIn(saved_comment.id, anon_ids)
+
+        # mensagem de sucesso presente
+        msgs = list(get_messages(request))
+        self.assertTrue(any('Obrigado pelo comentário' in str(m) for m in msgs))
+
+    def test_anonymous_blocked_after_two_recent_comments(self):
+        comment_url = reverse('core:comment')
+        homepage = reverse('core:homepage')
+        visitor_id = str(uuid.uuid4())
+        # cria dois bugs recentes e coloca seus ids na session
+        now = timezone.now()
+        c1 = Comment.objects.create(content='antigo1', anon_uuid=visitor_id, created_at=now - timedelta(days=1))
+        c2 = Comment.objects.create(content='antigo2', anon_uuid=visitor_id, created_at=now - timedelta(days=2))
+
+        Comment.objects.filter(id=c1.id).update(created_at=now - timedelta(days=1))
+        Comment.objects.filter(id=c2.id).update(created_at=now - timedelta(days=2))
+
+        request = self.factory.post(comment_url, data={'content': 'terceiro comentário'})
+        request.META['HTTP_REFERER'] = homepage
+
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        # Messages
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+
+        from django.contrib.auth.models import AnonymousUser
+        request.user = AnonymousUser()
+        request.COOKIES['visitor_id'] = visitor_id
+
+        request.LANGUAGE_CODE = getattr(settings, 'LANGUAGE_CODE', 'pt-br')
+
+        with patch('core.views.Thread') as mock_thread, \
+             patch('core.views.send_email_async') as mock_send_async:
+            mock_thread.return_value = MagicMock(start=MagicMock())
+
+            response = comment(request)
+
+        # redireciona e NÃO cria novo bug (bloqueado)
+        self.assertIn(response.status_code, (301, 302))
+        self.assertFalse(Comment.objects.filter(content__icontains='terceiro comentário').exists())
+
+        # mensagem de erro sobre limite
+        msgs = list(get_messages(request))
+        self.assertTrue(any('enviou muitos comentários' in str(m) for m in msgs))
 
 class UpdateFeedbackViewTest(TestCase):
     pass
