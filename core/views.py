@@ -937,14 +937,14 @@ def profile(request):
     })
 
 @login_required
-@ratelimit(key=key_user_or_ip, rate='5/h', method='POST', block=False)
+# @ratelimit(key=key_user_or_ip, rate='5/h', method='POST', block=False)
 def update_profile_picture(request):
-    if getattr(request, "limited", False):
-        log_sentry(request, key_user_or_ip,"update_profile_picture")
-        messages.error(request, _("Você enviou imagens rápido demais. Tente novamente mais tarde"))
-        return redirect("core:profile")
+    # if getattr(request, "limited", False):
+    #     log_sentry(request, key_user_or_ip,"update_profile_picture")
+    #     messages.error(request, _("Você enviou imagens rápido demais. Tente novamente mais tarde"))
+    #     return redirect("core:profile")
     if request.method == 'POST':
-        form = ProfilePhotoForm(request.POST, request.FILES, instance=request.user)
+        form = ProfilePhotoForm(request.POST, request.FILES, instance=request.user, request=request)
         if form.is_valid():
             old = None
             if request.user.profile_picture and request.user.profile_picture.name:
@@ -967,7 +967,7 @@ def update_profile_picture(request):
                 messages.error(request, _("Erro ao processar a imagem"))
             return redirect("core:profile")
     else:
-        form = ProfilePhotoForm(instance=request.user)
+        form = ProfilePhotoForm(instance=request.user, request=request)
     return render(request, "core/pages/profile.html", {"form":form})
         
 @ratelimit(key=key_ip_or_session, rate='20/h', method='POST', block=False)

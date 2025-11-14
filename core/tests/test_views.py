@@ -1,7 +1,6 @@
 from django.test import TestCase, Client, override_settings, RequestFactory
 from core.models import *
 from core.forms import *
-from django import forms
 from django.urls import reverse
 from unittest.mock import patch, MagicMock
 from django.core.cache import cache
@@ -18,11 +17,16 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.conf import settings
 from django.contrib.sessions.middleware import SessionMiddleware
 from django.contrib.messages.middleware import MessageMiddleware
-from core.views import project, profile, bug, comment
+from core.views import *
 from django.contrib.messages import get_messages
 from django.contrib.auth.models import AnonymousUser
 import uuid
-import logging
+from django.core.files.uploadedfile import SimpleUploadedFile
+import os
+from django.core.files.storage import FileSystemStorage
+import sys
+import shutil
+import tempfile
 
 class HomepageViewTest(TestCase):
     def setUp(self):
@@ -1073,6 +1077,110 @@ class CommentViewTest(TestCase):
         msgs = list(get_messages(request))
         self.assertTrue(any('enviou muitos comentários' in str(m) for m in msgs))
 
+def make_image_file(format='JPEG', size=(100, 100)):
+    img = Image.new('RGB', size, color='blue')
+    img_io = BytesIO()
+    img.save(img_io, format=format, quality=85)
+    img_io.seek(0)
+    ext = format.lower()
+    content_type = 'image/jpeg' if ext == 'jpeg' or ext == 'jpg' else f'image/{ext}'
+    return SimpleUploadedFile(f"test.{ext}", img_io.read(), content_type=content_type)
+
+@override_settings(
+    CELERY_TASK_ALWAYS_EAGER=True,
+    CELERY_TASK_EAGER_PROPAGATES_EXCEPTIONS=True,
+    CACHES={
+        'default': {
+            'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+            'LOCATION': 'test-cache'
+        }
+    }
+)
+class UpdateProfilePictureViewTests(TestCase):
+    def setUp(self):
+        self.factory = RequestFactory()
+        self.user = User.objects.create_user(
+            username="gabriel123",
+            email="teste123@gmail.com",
+            password="Senha123#"
+        )
+
+    def test_post_updates_profile_picture_and_redirects(self):
+        url = reverse('core:profile')
+        post_url = reverse('core:update_profile_picture') if 'core:update_profile_picture' in [u.name for u in []] else reverse('core:profile')
+        image_file = make_image_file('JPEG')
+
+        request = self.factory.post(post_url, data={}, files={'profile_picture': image_file})
+        request.META['HTTP_REFERER'] = url
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        request.user = self.user
+        request.LANGUAGE_CODE = getattr(settings, 'LANGUAGE_CODE', 'pt-br')
+
+        with patch('core.views.Thread') as mock_thread, \
+             patch.object(self.user.__class__.profile_picture.field.storage, 'delete', autospec=True) as mock_storage_delete:
+            mock_thread.return_value = MagicMock(start=MagicMock()) 
+            response = update_profile_picture(request)
+
+            self.assertIn(response.status_code, (301, 302))
+
+            self.user.refresh_from_db()
+            self.assertTrue(self.user.profile_picture and self.user.profile_picture.name)
+
+            msgs = list(get_messages(request))
+            self.assertTrue(any('Foto atualizada' in str(m) or 'Foto atualizada com sucesso' in str(m) for m in msgs))
+
+    def test_invalid_file_shows_error_and_redirects(self):
+        post_url = reverse('core:profile')
+        invalid = SimpleUploadedFile("test.txt", b"not an image", content_type="text/plain")
+        request = self.factory.post(post_url, data={}, files={'profile_picture': invalid})
+        request.META['HTTP_REFERER'] = post_url
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        request.user = self.user
+        request.LANGUAGE_CODE = getattr(settings, 'LANGUAGE_CODE', 'pt-br')
+
+        # --- Mock do ProfilePhotoForm que a view vai instanciar ---
+        with patch('core.views.ProfilePhotoForm') as MockForm, \
+            patch('core.views.Thread') as mock_thread:
+            mock_thread.return_value = MagicMock(start=MagicMock())
+
+            mock_inst = MagicMock()
+            mock_inst.is_valid.return_value = False
+            mock_inst.errors = {'profile_picture': ['Introduza uma imagem válida. O ficheiro que introduziu ou não é uma imagem ou está corrompido.']}
+            MockForm.return_value = mock_inst
+
+            response = update_profile_picture(request)
+
+        self.user.refresh_from_db()
+        # não salvou .txt como profile_picture
+        self.assertFalse(self.user.profile_picture.name.endswith('.txt'))
+
+        msgs = list(get_messages(request))
+        self.assertTrue(any('Introduza uma imagem válida' in str(m) or 'Erro ao processar a imagem' in str(m) for m in msgs),
+                        f"Mensagens encontradas: {[str(m) for m in msgs]}")
+
+    def test_get_renders_profile_form(self):
+        get_url = reverse('core:profile')
+        request = self.factory.get(get_url)
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        request.user = self.user
+        request.LANGUAGE_CODE = getattr(settings, 'LANGUAGE_CODE', 'pt-br')
+
+        response = profile(request)
+        self.assertEqual(response.status_code, 200)
+        if hasattr(response, 'context_data'):
+            self.assertIn('form', response.context_data)
+        elif hasattr(response, 'context'):
+            self.assertIn('form', response.context)
+    
 class UpdateFeedbackViewTest(TestCase):
     pass
 
