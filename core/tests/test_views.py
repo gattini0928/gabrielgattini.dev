@@ -1,11 +1,13 @@
 from django.test import TestCase, Client, override_settings, RequestFactory
 from core.models import *
+from core.forms import *
 from django.urls import reverse
 from unittest.mock import patch, MagicMock
 from django.core.cache import cache
 from django.contrib.sessions.models import Session
 from django.utils import timezone
 from datetime import timedelta
+from django.utils import timezone
 from django.utils.http import urlsafe_base64_encode
 from django.utils.encoding import force_bytes
 from django.contrib.auth.tokens import default_token_generator
@@ -599,14 +601,44 @@ class ProjectViewTest(TestCase):
 class ProfileViewTest(TestCase):
     def setUp(self):
         super().setUp()
-        
+
+        self.factory = RequestFactory()
         self.client = Client()
+        self.user_password = "Senha123#"
         self.user = User.objects.create_user(
             username="gabriel123",
             email="teste123@gmail.com",
-            password= "Senha123#"
+            password=self.user_password
+        )
+        self.other_user = User.objects.create_user(
+            username="existing_user",
+            email="existing@example.com",
+            password="OtherPass123!"
         )
 
+    def _make_request(self, method='post', data=None, user=None):
+        """
+        Helper: creates a request with session, messages and LANGUAGE_CODE set.
+        """
+        url = reverse("core:profile")
+        if method.lower() == 'post':
+            request = self.factory.post(url, data=data or {})
+        else:
+            request = self.factory.get(url, data=data or {})
+
+        request.META['HTTP_HOST'] = 'testserver'
+        request.META['REMOTE_ADDR'] = '127.0.0.1'
+        request.LANGUAGE_CODE = getattr(__import__('django.conf').conf.settings, 'LANGUAGE_CODE', 'pt')
+
+        SessionMiddleware(get_response=lambda req: None).process_request(request)
+        request.session.save()
+        MessageMiddleware(get_response=lambda req: None).process_request(request)
+        request.session.save()
+
+        if user is not None:
+            request.user = user
+
+        return request
     def test_profile_view_render(self):
         response = self.client.get(reverse("core:profile"))
         self.assertTemplateUsed(response, "core/pages/profile.html")
@@ -641,6 +673,110 @@ class ProfileViewTest(TestCase):
         self.user.refresh_from_db()
         assert self.user.username == "gattini0928"
         assert self.user.email == "teste@outlook.com"
+
+    @patch("core.views.check_rate_limit_user", return_value=True)
+    def test_password_change_block_within_14_days(self, mock_rate_limit):
+        self.user.last_password_change = timezone.now() - timedelta(days=7)
+        self.user.save()
+
+        new_password = "StrongPass1$"
+        data = {
+            "form_type": "profile",
+            "username": self.user.username,
+            "email": self.user.email,
+            "password": new_password,
+        }
+
+        request = self._make_request(data=data, user=self.user)
+        response = profile(request)
+
+        self.assertEqual(response.status_code, 200)
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password(self.user_password))
+
+        messages = [str(m) for m in get_messages(request)]
+        self.assertTrue(
+            any("Você só poderá alterar a senha novamente" in m for m in messages),
+            f"expected block message in {messages}"
+        )
+
+    @patch("core.views.check_rate_limit_user", return_value=True)
+    def test_password_change_allowed_after_14_days(self, mock_rate_limit):
+        self.user.last_password_change = timezone.now() - timedelta(days=20)
+        self.user.save()
+
+        new_password = "NewStrong1#"
+        data = {
+            "form_type": "profile",
+            "username": self.user.username,
+            "email": self.user.email,
+            "password": new_password,
+        }
+        request = self._make_request(data=data, user=self.user)
+        response = profile(request)
+
+        self.assertEqual(response.status_code, 302)
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password(new_password))
+
+    @patch("core.views.check_rate_limit_user", return_value=True)
+    def test_username_cannot_equal_email_case_insensitive(self, mock_rate_limit):
+        target_email = "same@example.com"
+        self.user.email = target_email
+        self.user.save()
+
+        data = {
+            "form_type": "profile",
+            "username": target_email,
+            "email": target_email,
+        }
+        request = self._make_request(data=data, user=self.user)
+        response = profile(request)
+
+        self.assertEqual(response.status_code, 200)
+
+        form = ProfileForm(request.POST, instance=self.user, request=request)
+        self.assertFalse(form.is_valid())
+        self.assertIn("username", form.errors, f"Expected username error, got {form.errors}")
+
+    @patch("core.views.check_rate_limit_user", return_value=True)
+    def test_username_and_email_uniqueness_validation(self, mock_rate_limit):
+        # attempt to change current user's username/email to ones that already exist on other_user
+        data = {
+            "form_type": "profile",
+            "username": self.other_user.username,  # already used by other_user
+            "email": "emailvalid@gmail.com",        # already used by other_user
+        }
+        request = self._make_request(data=data, user=self.user)
+        response = profile(request)
+
+        self.assertEqual(response.status_code, 200)
+        form = ProfileForm(request.POST, instance=self.user, request=request)
+        self.assertFalse(form.is_valid())
+        # At least one of username/email should present errors
+        self.assertTrue(form.errors.get('username') or form.errors.get('email'),
+                        f"Expected uniqueness errors, got {form.errors}")
+
+    @patch("core.views.check_rate_limit_user", return_value=True)
+    def test_weak_password_rejected(self, mock_rate_limit):
+        # weak password that doesn't match complexity requirements
+        weak_passwords = ["short", "alllowercase", "ALLUPPER", "NoNumber!", "NoSpecial1"]
+        for pw in weak_passwords:
+            data = {
+                "form_type": "profile",
+                "username": self.user.username,
+                "email": self.user.email,
+                "password": pw,
+            }
+            request = self._make_request(data=data, user=self.user)
+            response = profile(request)
+
+            self.assertIn(response.status_code, (302,200))
+            form = ProfileForm(request.POST, instance=self.user, request=request)
+            self.assertFalse(form.is_valid())
+            self.assertTrue(form.errors.get('password'), f"Password '{pw}' should be rejected; got {form.errors}")
+            self.user.refresh_from_db()
+            self.assertTrue(self.user.check_password(self.user_password))
 
 class BugViewTest(TestCase):
     pass
