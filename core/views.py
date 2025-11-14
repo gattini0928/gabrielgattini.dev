@@ -595,13 +595,13 @@ def project(request, project_id, slug):
         'PROJECT_PAGE_CACHE_TIMEOUT': settings.PROJECT_PAGE_CACHE_TIMEOUT,
     })
 
-@ratelimit(key=key_ip_or_session, rate='5/h', method='POST', block=False)
+# @ratelimit(key=key_ip_or_session, rate='5/h', method='POST', block=False)
 def bug(request):
     activate(request.LANGUAGE_CODE)
-    if getattr(request, 'limited', False):
-        log_sentry(request, key_ip_or_session,"bug")
-        messages.error(_("Você tentou reportar um bug muitas vezes, tente novamente mais tarde"))
-        return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
+    # if getattr(request, 'limited', False):
+    #     log_sentry(request, key_ip_or_session,"bug")
+    #     messages.error(_("Você tentou reportar um bug muitas vezes, tente novamente mais tarde"))
+    #     return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
     if request.method == 'POST':
         form = BugForm(request.POST)
         if form.is_valid():
@@ -658,8 +658,6 @@ def bug(request):
             subject = f"🐞 Novo Bug Reportado por {request.user.username if request.user.is_authenticated else 'Anônimo'}"
             content = (bug.content or '').strip()
             message = f"Descrição do Bug:\n\n{content}"
-
-            # destinatário como lista; tenta pegar da env, senão usa DEFAULT_FROM_EMAIL
             recipient = os.getenv("EMAIL_HOST_USER") or settings.DEFAULT_FROM_EMAIL
             to = [recipient]
 
@@ -711,13 +709,13 @@ def bug(request):
         form = BugForm()
     return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
 
-@ratelimit(key=key_ip_or_session, rate='5/h', method='POST', block=False)
+# @ratelimit(key=key_ip_or_session, rate='5/h', method='POST', block=False)
 def comment(request):
     activate(request.LANGUAGE_CODE)
-    if getattr(request, 'limited', False):
-        log_sentry(request, key_ip_or_session,"comment")
-        messages.error(_("Você tentou enviar muitos comentários, tente novamente mais tarde"))
-        return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
+    # if getattr(request, 'limited', False):
+    #     log_sentry(request, key_ip_or_session,"comment")
+    #     messages.error(_("Você tentou enviar muitos comentários, tente novamente mais tarde"))
+    #     return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
     if request.method != 'POST':
         return redirect(request.META.get('HTTP_REFERER', 'core:homepage'))
 

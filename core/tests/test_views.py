@@ -1,6 +1,7 @@
 from django.test import TestCase, Client, override_settings, RequestFactory
 from core.models import *
 from core.forms import *
+from django import forms
 from django.urls import reverse
 from unittest.mock import patch, MagicMock
 from django.core.cache import cache
@@ -17,7 +18,7 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.conf import settings
 from django.contrib.sessions.middleware import SessionMiddleware
 from django.contrib.messages.middleware import MessageMiddleware
-from core.views import project, profile
+from core.views import project, profile, bug
 from django.contrib.messages import get_messages
 from django.contrib.auth.models import AnonymousUser
 import uuid
@@ -741,11 +742,11 @@ class ProfileViewTest(TestCase):
 
     @patch("core.views.check_rate_limit_user", return_value=True)
     def test_username_and_email_uniqueness_validation(self, mock_rate_limit):
-        # attempt to change current user's username/email to ones that already exist on other_user
+        
         data = {
             "form_type": "profile",
-            "username": self.other_user.username,  # already used by other_user
-            "email": "emailvalid@gmail.com",        # already used by other_user
+            "username": self.other_user.username,
+            "email": "emailvalid@gmail.com",        
         }
         request = self._make_request(data=data, user=self.user)
         response = profile(request)
@@ -753,7 +754,6 @@ class ProfileViewTest(TestCase):
         self.assertEqual(response.status_code, 200)
         form = ProfileForm(request.POST, instance=self.user, request=request)
         self.assertFalse(form.is_valid())
-        # At least one of username/email should present errors
         self.assertTrue(form.errors.get('username') or form.errors.get('email'),
                         f"Expected uniqueness errors, got {form.errors}")
 
@@ -778,14 +778,175 @@ class ProfileViewTest(TestCase):
             self.user.refresh_from_db()
             self.assertTrue(self.user.check_password(self.user_password))
 
+def build_valid_post_for_bugform():
+    post = {}
+    for name, field in BugForm().fields.items():
+        if not field.required:
+            continue
+        # heurística simples por tipo
+        if isinstance(field, forms.EmailField):
+            post[name] = 'test@example.com'
+        elif isinstance(field, forms.URLField):
+            post[name] = 'http://example.com'
+        elif isinstance(field, forms.BooleanField):
+            post[name] = True
+        elif isinstance(field, forms.IntegerField):
+            post[name] = 1
+        else:
+            # text, char, etc.
+            post[name] = 'testando bug' if name == 'content' else 'test'
+    return post
+
+@override_settings(
+    CELERY_TASK_ALWAYS_EAGER=True,
+    CELERY_TASK_EAGER_PROPAGATES_EXCEPTIONS=True,
+    CACHES={
+        'default': {
+            'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+            'LOCATION': 'test-cache'
+        }
+    }
+)
 class BugViewTest(TestCase):
-    pass
+    def setUp(self):
+        self.factory = RequestFactory()
+        self.client = Client()
+        self.user = User.objects.create_user(
+            username="gabriel123",
+            email="teste@gmail.com",
+            password="Senha123#"
+        )
+    def test_bug_view_with_requestfactory_and_middlewares(self):
+        homepage_url = reverse('core:homepage')
+        bug_url = reverse('core:bug')
+
+        # Monta request POST com HTTP_REFERER (a view usa isto para redirect)
+        request = self.factory.post(bug_url, data={'content': 'testando bug'})
+        request.META['HTTP_REFERER'] = homepage_url
+
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        # Messages
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        # Força usuário autenticado
+        request.user = self.user
+
+        # Garanta que a view encontre um LANGUAGE_CODE (para activate())
+        request.LANGUAGE_CODE = getattr(settings, 'LANGUAGE_CODE', 'pt-br')
+
+        # Mocka possíveis side-effects: Thread/Email/render
+        with patch('core.views.Thread') as mock_thread, \
+             patch('core.views.send_email_task') as mock_send_task, \
+             patch('core.views.render_to_string', return_value='<html>thanks</html>') as mock_render:
+
+            # evita que a Thread real seja iniciada
+            mock_thread.return_value = MagicMock(start=MagicMock())
+
+            # garante que .delay existe como mock (se a view chamar .delay)
+            mock_send_task.delay = MagicMock()
+
+            # chama a view diretamente
+            response = bug(request)
+
+        # A view devolve redirect — geralmente 302
+        self.assertIn(response.status_code, (301, 302))
+
+        # Verifica que o Bug foi criado e atribuído ao user
+        self.assertTrue(Bug.objects.filter(content__icontains='testando bug', user=self.user).exists())
+
+        # Verifica mensagens (pegadas da request)
+        msgs = list(get_messages(request))
+        self.assertTrue(any('pela ajuda' in str(m) for m in msgs), f"Mensagens encontradas: {[str(m) for m in msgs]}")
+
+        sent_via_task = getattr(mock_send_task, 'delay', None) and mock_send_task.delay.called
+        self.assertTrue(sent_via_task)
+
+    def test_anonymous_bug_saved_and_session_updated(self):
+        bug_url = reverse('core:bug')
+        homepage = reverse('core:homepage')
+
+        # request POST sem user autenticado
+        request = self.factory.post(bug_url, data={'content': 'bug anonimo'})
+        request.META['HTTP_REFERER'] = homepage
+
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        # Messages
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+
+        # request.user como AnonymousUser (não precisa setar; RF cria um user vazio)
+        # mas garantimos que não é autenticado
+        from django.contrib.auth.models import AnonymousUser
+        request.user = AnonymousUser()
+
+        request.LANGUAGE_CODE = getattr(settings, 'LANGUAGE_CODE', 'pt-br')
+
+        with patch('core.views.Thread') as mock_thread, \
+             patch('core.views.send_email_async') as mock_send_async:
+            mock_thread.return_value = MagicMock(start=MagicMock())
+
+            response = bug(request)
+
+        # deve redirecionar
+        self.assertIn(response.status_code, (301, 302))
+
+        # bug salvo no BD
+        self.assertTrue(Bug.objects.filter(content__icontains='bug anonimo').exists())
+        saved_bug = Bug.objects.get(content__icontains='bug anonimo')
+
+        # session deve conter o id do bug recém-criado
+        anon_ids = request.session.get('anon_bug_ids', [])
+        self.assertIn(saved_bug.id, anon_ids)
+
+        # mensagem de sucesso presente
+        msgs = list(get_messages(request))
+        self.assertTrue(any('enviado para o Gabriel' in str(m) for m in msgs))
+
+    def test_anonymous_blocked_after_two_recent_bugs(self):
+        bug_url = reverse('core:bug')
+        homepage = reverse('core:homepage')
+
+        # cria dois bugs recentes e coloca seus ids na session
+        now = timezone.now()
+        b1 = Bug.objects.create(content='antigo1', created_at=now - timedelta(days=1))
+        b2 = Bug.objects.create(content='antigo2', created_at=now - timedelta(days=2))
+
+        request = self.factory.post(bug_url, data={'content': 'terceiro bug'})
+        request.META['HTTP_REFERER'] = homepage
+
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        # Messages
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+
+        from django.contrib.auth.models import AnonymousUser
+        request.user = AnonymousUser()
+        request.session['anon_bug_ids'] = [b1.id, b2.id]
+        request.session.save()
+
+        request.LANGUAGE_CODE = getattr(settings, 'LANGUAGE_CODE', 'pt-br')
+
+        with patch('core.views.Thread') as mock_thread, \
+             patch('core.views.send_email_async') as mock_send_async:
+            mock_thread.return_value = MagicMock(start=MagicMock())
+
+            response = bug(request)
+
+        # redireciona e NÃO cria novo bug (bloqueado)
+        self.assertIn(response.status_code, (301, 302))
+        self.assertFalse(Bug.objects.filter(content__icontains='terceiro bug').exists())
+
+        # mensagem de erro sobre limite
+        msgs = list(get_messages(request))
+        self.assertTrue(any('já enviou 2 bugs' in str(m) for m in msgs))
+
 
 class CommentViewTest(TestCase):
     pass
 
-class UpdateProfilePictureViewTest(TestCase):
-    pass
 
 class UpdateFeedbackViewTest(TestCase):
     pass
