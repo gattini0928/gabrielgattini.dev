@@ -1,6 +1,6 @@
 from ipware import get_client_ip
 
-def get_client_ip(request):
+def _get_client_ip(request):
     xff = request.META.get('HTTP_X_FORWARDED_FOR')
     if xff:
         ip = xff.split(',')[0].strip()

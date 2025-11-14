@@ -27,7 +27,7 @@ from django.views.decorators.http import require_POST
 from django.db import IntegrityError, transaction
 from threading import Thread
 from .utils.emails.emails import send_email_async
-from .utils.client_ip.get_client_ip import get_client_ip
+from .utils.client_ip.get_client_ip import _get_client_ip
 from .utils.regex_content.normalize import normalize_text_for_form
 from .utils.ratelimit_ip import key_ip_or_session, key_user_or_ip
 from .utils.emails.email_mask import mask_email
@@ -839,16 +839,16 @@ def profile(request):
     days_left = None
 
     if user.is_authenticated:
-        form = ProfileForm(instance=user)
+        form = ProfileForm(instance=user, request=request)
     else:
-        form = ProfileForm()
+        form = ProfileForm(request=request)
     if request.method == "POST":
         submitted = request.POST.get("form_type")
         if submitted == "profile":
             if not request.user.is_authenticated:
                 pass
             else:
-                form = ProfileForm(request.POST, instance=request.user)
+                form = ProfileForm(request.POST, instance=request.user, request=request)
                 if form.is_valid():
                     new_username = request.POST.get("username")
                     new_email = request.POST.get("email")

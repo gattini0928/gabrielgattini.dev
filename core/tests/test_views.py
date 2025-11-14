@@ -15,10 +15,11 @@ from django.core.files.uploadedfile import SimpleUploadedFile
 from django.conf import settings
 from django.contrib.sessions.middleware import SessionMiddleware
 from django.contrib.messages.middleware import MessageMiddleware
-from core.views import project
+from core.views import project, profile
 from django.contrib.messages import get_messages
 from django.contrib.auth.models import AnonymousUser
 import uuid
+import logging
 
 class HomepageViewTest(TestCase):
     def setUp(self):
@@ -584,8 +585,62 @@ class ProjectViewTest(TestCase):
         messages_list = list(response.wsgi_request._messages)
         self.assertTrue(len(messages_list) > 0)
 
+
+@override_settings(
+    CELERY_TASK_ALWAYS_EAGER=True,
+    CELERY_TASK_EAGER_PROPAGATES_EXCEPTIONS=True,
+    CACHES={
+        'default': {
+            'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+            'LOCATION': 'test-cache'
+        }
+    }
+)
 class ProfileViewTest(TestCase):
-    pass
+    def setUp(self):
+        super().setUp()
+        
+        self.client = Client()
+        self.user = User.objects.create_user(
+            username="gabriel123",
+            email="teste123@gmail.com",
+            password= "Senha123#"
+        )
+
+    def test_profile_view_render(self):
+        response = self.client.get(reverse("core:profile"))
+        self.assertTemplateUsed(response, "core/pages/profile.html")
+        self.assertEqual(response.status_code, 200)
+
+    @patch("core.views.check_rate_limit_user", return_value=True)
+    def test_profile_view_success_with_requestfactory(self, mock_rate_limit):
+        factory = RequestFactory()
+        url = reverse("core:profile")
+
+        request = factory.post(url, data={
+            "form_type": "profile",
+            "username": "gattini0928",
+            "email": "teste@outlook.com",
+        })
+
+        request.META['HTTP_HOST'] = 'testserver'
+        request.META['REMOTE_ADDR'] = '127.0.0.1'
+        request.LANGUAGE_CODE = getattr(settings, 'LANGUAGE_CODE', 'pt')
+
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+
+        request.user = self.user
+
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+
+        response = profile(request)
+        assert response.status_code in (200, 302)
+
+        self.user.refresh_from_db()
+        assert self.user.username == "gattini0928"
+        assert self.user.email == "teste@outlook.com"
 
 class BugViewTest(TestCase):
     pass
