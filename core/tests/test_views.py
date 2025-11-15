@@ -1105,6 +1105,15 @@ class UpdateProfilePictureViewTests(TestCase):
             password="Senha123#"
         )
 
+    def attach_mw(self, request):
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+
+    def _call_view(self, request):
+        return update_profile_picture(request)
+
     def test_post_updates_profile_picture_and_redirects(self):
         url = reverse('core:profile')
         post_url = reverse('core:update_profile_picture') if 'core:update_profile_picture' in [u.name for u in []] else reverse('core:profile')

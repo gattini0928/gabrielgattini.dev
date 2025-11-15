@@ -947,16 +947,28 @@ def update_profile_picture(request):
         form = ProfilePhotoForm(request.POST, request.FILES, instance=request.user, request=request)
         if form.is_valid():
             old = None
-            if request.user.profile_picture and request.user.profile_picture.name:
-                old = request.user.profile_picture.name
+            old_name = getattr(request.user.profile_picture, "name", "") or None
+            if old_name and not old_name.endswith("default.jpg"):
+                old = old_name
             with transaction.atomic():
-                form.save()
+                saved_user = form.save()
+            
+            new_name = getattr(saved_user.profile_picture, 'name', None)
 
-            if old and old != request.user.profile_picture.name:
+            if old and new_name and old != new_name:
                 try:
-                    request.user.profile_picture.storage.delete(old)
+                    storage = saved_user.profile_picture.storage
+                    if hasattr(storage, 'exists'):
+                        try:
+                            exists = storage.exists(old)
+                        except Exception:
+                            exists = True
+                    else:
+                        exists = True
+                    if exists:
+                        storage.delete(old)
                 except Exception:
-                    pass
+                    logger.exception("Falha ao deletar imagem antiga %s", old)
             messages.success(request, _("Foto atualizada com sucesso"))
             return redirect("core:profile")
         else:
