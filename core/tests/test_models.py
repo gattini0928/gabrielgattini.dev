@@ -1,8 +1,12 @@
-from django.test import TestCase
+from django.test import TestCase, RequestFactory
 from django.urls import reverse
 from core.models import *
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.utils import timezone, translation
+from django.contrib.sessions.middleware import SessionMiddleware
+from django.contrib.messages.middleware import MessageMiddleware
+from django.conf import settings
+from django.contrib.auth.models import AnonymousUser
 
 class UserModelTests(TestCase):
     def test_user_created(self):
@@ -187,6 +191,8 @@ class ProjectModelTests(TestCase):
 
 
 class FeedbackModelTest(TestCase):
+    def setUp(self):
+        self.factory = RequestFactory()
     def test_feedback_created(self):
         """Testa criação de feedback"""
         fake_img = SimpleUploadedFile("test.jpg", b"content", content_type='image/jpeg')
@@ -237,26 +243,36 @@ class FeedbackModelTest(TestCase):
         self.assertEqual(Feedback.objects.count(), 1)
         self.assertEqual(Feedback.objects.first().content, "Very Good")
 
-    def test_anon_feedback_appears_in_profile_page(self):
-        """Testa que feedback anônimo aparece no perfil (via session)"""
+    def test_anon_feedback_appears_in_profile_page_rf(self):
         fake_img = SimpleUploadedFile("test.jpg", b"content", content_type='image/jpeg')
         project = Project.objects.create(name_pt="Clinica", thumbnail=fake_img)
-        
+
         feedback = Feedback.objects.create(
-            user=None, 
+            user=None,
             project=project,
-            content="Very Good", 
+            content="Very Good",
             rating=5,
             anon_uuid="123-456"
         )
-    
-        session = self.client.session
-        session['anon_feedback_ids'] = [feedback.id]
-        session.save()
-        
-        response = self.client.get(reverse("core:profile"))
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Very Good")
+
+        url = reverse("core:profile")
+        request = self.factory.get(url)
+
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session['anon_feedback_ids'] = [feedback.id]
+        request.session.save()
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+
+        request.COOKIES = {'visitor_id': feedback.anon_uuid}
+        request.user = AnonymousUser()
+        request.LANGUAGE_CODE = getattr(settings, 'LANGUAGE_CODE', 'pt-br')
+
+        from core.views import profile
+        response = profile(request)
+
+        assert response.status_code == 200
+        assert b"Very Good" in response.content
 
     def test_feedback_deleted_field_working(self):
         fake_img = SimpleUploadedFile("test.jpg", b"content", content_type='image/jpeg')
@@ -288,6 +304,8 @@ class BugModelTest(TestCase):
         self.assertEqual(str(bug), "Teste bug")
 
 class CommentModelTest(TestCase):
+    def setUp(self):
+        self.factory = RequestFactory()
     def test_comment_created(self):
         user = User.objects.create_user(
                 username="teste234",
@@ -313,20 +331,31 @@ class CommentModelTest(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, "Very Good")
 
-    def test_anon_comment_appears_in_profile_page(self):
+    def test_anon_comment_appears_in_profile_page_rf(self):
         comment = Comment.objects.create(
-            user=None, 
-            content="Very Good", 
+            user=None,
+            content="Very Good",
             anon_uuid="123-456"
         )
-    
-        session = self.client.session
-        session['anon_comment_ids'] = [comment.id]
-        session.save()
-        
-        response = self.client.get(reverse("core:profile"))
-        self.assertEqual(response.status_code, 200)
-        self.assertContains(response, "Very Good")
+
+        url = reverse("core:profile")
+        request = self.factory.get(url)
+
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session['anon_comment_ids'] = [comment.id]
+        request.session.save()
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+
+        request.COOKIES = {'visitor_id': comment.anon_uuid}
+        request.user = AnonymousUser()
+        request.LANGUAGE_CODE = getattr(settings, 'LANGUAGE_CODE', 'pt-br')
+
+        from core.views import profile
+        response = profile(request)
+
+        assert response.status_code == 200
+        assert b"Very Good" in response.content
 
     def test_feedback_deleted_field_working(self):
         user = User.objects.create_user(

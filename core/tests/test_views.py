@@ -27,6 +27,7 @@ from django.core.files.storage import FileSystemStorage
 import sys
 import shutil
 import tempfile
+from core.utils.regex_content.normalize import normalize_text_for_form
 
 class HomepageViewTest(TestCase):
     def setUp(self):
@@ -1189,18 +1190,367 @@ class UpdateProfilePictureViewTests(TestCase):
             self.assertIn('form', response.context_data)
         elif hasattr(response, 'context'):
             self.assertIn('form', response.context)
-    
+
+@override_settings(
+    CELERY_TASK_ALWAYS_EAGER=True,
+    CELERY_TASK_EAGER_PROPAGATES_EXCEPTIONS=True,
+    CACHES={
+        'default': {
+            'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+            'LOCATION': 'test-cache'
+        }
+    }
+)
 class UpdateFeedbackViewTest(TestCase):
-    pass
+    def setUp(self):
+        self.client = Client()
+        self.factory = RequestFactory()
+        self.user = User.objects.create_user(
+            username="gabriel123",
+            email="teste123@gmail.com",
+            password="Senha123#"
+        )
+        self.project = Project.objects.create(
+            id=1,
+            name_pt="Meu Projeto",
+            slug_pt="meu-projecto-incrivel",
+            thumbnail=SimpleUploadedFile("test.jpg", b"content", content_type='image/jpeg'))
+
+    def _attach_middleware_to_request(self, request):
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+
+    @patch('core.views.normalize_text_for_form')
+    def test_feedback_update_success_and_redirects(self, mock_normalize):
+        mock_normalize.side_effect = lambda x: x
+        
+        fb = Feedback.objects.create(user=self.user, project=self.project, content="conteúdo teste", rating=5)
+
+        url = reverse("core:update_feedback", kwargs={"feedback_id": fb.id})
+        request = self.factory.post(url, data={"content": "atualizando feedback", "rating": 5})
+        self._attach_middleware_to_request(request)
+
+        request.user = self.user
+        request.LANGUAGE_CODE = getattr(settings, 'LANGUAGE_CODE', 'pt-br')
+
+        response = update_feedback(request, feedback_id=fb.id)
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response['Location'], reverse('core:profile'))
+
+        fb.refresh_from_db()
+        self.assertEqual(fb.content, "atualizando feedback")
+
+        msgs = list(get_messages(request))
+        self.assertTrue(any('atualizado com sucesso' in str(m).lower() for m in msgs),
+                        f"Mensagens encontradas: {[str(m) for m in msgs]}")
+
+    def test_update_feedback_allows_anonymous_with_matching_cookie(self):
+        anon_uuid = "visitor-1234-uuid"
+        fb = Feedback.objects.create(user=None, project=self.project, content="conteudo antigo", rating=0, anon_uuid=anon_uuid)
+
+        url = reverse("core:update_feedback", kwargs={"feedback_id": fb.id})
+        request = self.factory.post(url, data={"content": "conteudo novo"})
+        self._attach_middleware_to_request(request)
+
+        request.user = AnonymousUser()
+        request.LANGUAGE_CODE = getattr(settings, "LANGUAGE_CODE", "pt-br")
+        request.COOKIES = {"visitor_id": anon_uuid}
+
+        response = update_feedback(request, feedback_id=fb.id)
+
+        assert response.status_code == 302
+        assert response["Location"] == reverse("core:profile")
+
+        fb.refresh_from_db()
+        assert fb.content == "conteudo novo"
+
+        msgs = list(get_messages(request))
+        assert any("atualizado com sucesso" in str(m).lower() for m in msgs), f"Mensagens: {[str(m) for m in msgs]}"
+
+    def test_update_feedback_forbidden_shows_error_and_does_not_update(self):
+        anon_uuid = "visitor-5678-uuid"
+        fb = Feedback.objects.create(user=None, project=self.project, content="conteudo antigo", rating=0, anon_uuid=anon_uuid)
+
+        url = reverse("core:update_feedback", kwargs={"feedback_id": fb.id})
+        request = self.factory.post(url, data={"content": "tentativa maliciosa"})
+        self._attach_middleware_to_request(request)
+
+        request.user = AnonymousUser()
+        request.LANGUAGE_CODE = getattr(settings, "LANGUAGE_CODE", "pt-br")
+        request.COOKIES = {"visitor_id": "algum-outro-id"}
+
+        response = update_feedback(request, feedback_id=fb.id)
+
+        assert response.status_code == 302
+        assert response["Location"] == reverse("core:profile")
+
+        fb.refresh_from_db()
+        assert fb.content == "conteudo antigo"
+
+        msgs = list(get_messages(request))
+        assert any("você não tem permissão" in str(m).lower() for m in msgs), f"Mensagens: {[str(m) for m in msgs]}"
 
 class DeleteFeedbackViewTest(TestCase):
-    pass
+    def setUp(self):
+        self.client = Client()
+        self.factory = RequestFactory()
+        self.user = User.objects.create_user(
+            username="gabriel123",
+            email="teste123@gmail.com",
+            password="Senha123#"
+        )
+        self.project = Project.objects.create(
+            id=1,
+            name_pt="Meu Projeto",
+            slug_pt="meu-projecto-incrivel",
+            thumbnail=SimpleUploadedFile("test.jpg", b"content", content_type='image/jpeg'))
 
+    def test_delete_feedback_allows_anonymous_with_matching_cookie(self):
+        anon_uuid = "visitor-delete-1234"
+        fb = Feedback.objects.create(user=None, project=self.project, content="conteudo antigo", rating=0, anon_uuid=anon_uuid)
+
+        url = reverse("core:delete_feedback", kwargs={"feedback_id": fb.id})
+        request = self.factory.post(url, data={})
+
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+
+        request.session["anon_feedback_ids"] = [fb.id]
+        request.session.save()
+
+        request.user = AnonymousUser()
+        request.LANGUAGE_CODE = getattr(settings, "LANGUAGE_CODE", "pt-br")
+        request.COOKIES = {"visitor_id": anon_uuid}
+
+        response = delete_feedback(request, feedback_id=fb.id)
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response["Location"], reverse("core:profile"))
+
+        fb.refresh_from_db()
+        self.assertTrue(fb.deleted)
+
+        remaining = request.session.get("anon_feedback_ids", [])
+        self.assertNotIn(fb.id, remaining)
+
+        msgs = list(get_messages(request))
+        self.assertTrue(any("remov" in str(m).lower() and "sucesso" in str(m).lower() for m in msgs),
+                        f"Mensagens: {[str(m) for m in msgs]}")
+
+    def test_delete_feedback_forbidden_shows_error_and_does_not_delete(self):
+        anon_uuid = "visitor-delete-5678"
+        fb = Feedback.objects.create(user=None, project=self.project, content="conteudo antigo", rating=0, anon_uuid=anon_uuid)
+
+        url = reverse("core:delete_feedback", kwargs={"feedback_id": fb.id})
+        request = self.factory.post(url, data={})
+
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+
+        request.user = AnonymousUser()
+        request.LANGUAGE_CODE = getattr(settings, "LANGUAGE_CODE", "pt-br")
+        request.COOKIES = {"visitor_id": "some-other-id"}  
+        
+        request.session["anon_feedback_ids"] = [fb.id]
+        request.session.save()
+
+        response = delete_feedback(request, feedback_id=fb.id)
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response["Location"], reverse("core:profile"))
+
+        fb.refresh_from_db()
+        self.assertFalse(fb.deleted)
+
+        remaining = request.session.get("anon_feedback_ids", [])
+        self.assertIn(fb.id, remaining)
+
+        msgs = list(get_messages(request))
+        self.assertTrue(any("não tem permissão" in str(m).lower() or "permissa" in str(m).lower() for m in msgs),
+                        f"Mensagens: {[str(m) for m in msgs]}")
+
+@override_settings(
+    CELERY_TASK_ALWAYS_EAGER=True,
+    CELERY_TASK_EAGER_PROPAGATES_EXCEPTIONS=True,
+    CACHES={
+        'default': {
+            'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+            'LOCATION': 'test-cache'
+        }
+    }
+)
 class UpdateCommentViewTest(TestCase):
-    pass
+    def setUp(self):
+        self.client = Client()
+        self.factory = RequestFactory()
+        self.user = User.objects.create_user(
+            username="gabriel123",
+            email="teste123@gmail.com",
+            password="Senha123#"
+        )
+
+    def _attach_middleware_to_request(self, request):
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+
+    @patch('core.views.normalize_text_for_form')
+    def test_comment_update_success_and_redirects(self, mock_normalize):
+        # Faz o normalize retornar o texto original
+        mock_normalize.side_effect = lambda x: x
+        
+        comment = Comment.objects.create(user=self.user, content="conteúdo teste")
+
+        url = reverse("core:update_comment", kwargs={"comment_id": comment.id})
+        request = self.factory.post(url, data={"content": "atualizando comentário"})
+        self._attach_middleware_to_request(request)
+
+        request.user = self.user
+        request.LANGUAGE_CODE = getattr(settings, 'LANGUAGE_CODE', 'pt-br')
+
+        response = update_comment(request, comment_id=comment.id)
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response['Location'], reverse('core:profile'))
+
+        comment.refresh_from_db()
+        self.assertEqual(comment.content, "atualizando comentário")
+
+        msgs = list(get_messages(request))
+        self.assertTrue(any('atualizado com sucesso' in str(m).lower() for m in msgs),
+                        f"Mensagens encontradas: {[str(m) for m in msgs]}")
+
+    def test_update_comment_allows_anonymous_with_matching_cookie(self):
+        anon_uuid = "visitor-1234-uuid"
+        comment = Comment.objects.create(user=None, content="conteudo antigo", anon_uuid=anon_uuid)
+
+        url = reverse("core:update_comment", kwargs={"comment_id": comment.id})
+        request = self.factory.post(url, data={"content": "conteudo novo"})
+        self._attach_middleware_to_request(request)
+
+        request.user = AnonymousUser()
+        request.LANGUAGE_CODE = getattr(settings, "LANGUAGE_CODE", "pt-br")
+        request.COOKIES = {"visitor_id": anon_uuid}
+
+        response = update_comment(request, comment_id=comment.id)
+
+        assert response.status_code == 302
+        assert response["Location"] == reverse("core:profile")
+
+        comment.refresh_from_db()
+        assert comment.content == "conteudo novo"
+
+        msgs = list(get_messages(request))
+        assert any("atualizado com sucesso" in str(m).lower() for m in msgs), f"Mensagens: {[str(m) for m in msgs]}"
+
+    def test_update_comment_forbidden_shows_error_and_does_not_update(self):
+        anon_uuid = "visitor-5678-uuid"
+        comment = Comment.objects.create(user=None, content="conteudo antigo")
+
+        url = reverse("core:update_comment", kwargs={"comment_id": comment.id})
+        request = self.factory.post(url, data={"content": "tentativa maliciosa"})
+        self._attach_middleware_to_request(request)
+
+        request.user = AnonymousUser()
+        request.LANGUAGE_CODE = getattr(settings, "LANGUAGE_CODE", "pt-br")
+        request.COOKIES = {"visitor_id": "algum-outro-id"}
+
+        response = update_comment(request, comment_id=comment.id)
+
+        assert response.status_code == 302
+        assert response["Location"] == reverse("core:profile")
+
+        comment.refresh_from_db()
+        assert comment.content == "conteudo antigo"
+
+        msgs = list(get_messages(request))
+        assert any("você não tem permissão" in str(m).lower() for m in msgs), f"Mensagens: {[str(m) for m in msgs]}"
 
 class DeleteCommentViewTest(TestCase):
-    pass
+    def setUp(self):
+        self.client = Client()
+        self.factory = RequestFactory()
+        self.user = User.objects.create_user(
+            username="gabriel123",
+            email="teste123@gmail.com",
+            password="Senha123#"
+        )
+
+    def test_delete_comment_allows_anonymous_with_matching_cookie(self):
+        anon_uuid = "visitor-delete-1234"
+        comment = Comment.objects.create(user=None, content="conteudo antigo", anon_uuid=anon_uuid)
+
+        url = reverse("core:delete_comment", kwargs={"comment_id": comment.id})
+        request = self.factory.post(url, data={})
+
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+
+        request.session["anon_comment_ids"] = [comment.id]
+        request.session.save()
+
+        request.user = AnonymousUser()
+        request.LANGUAGE_CODE = getattr(settings, "LANGUAGE_CODE", "pt-br")
+        request.COOKIES = {"visitor_id": anon_uuid}
+
+        response = delete_comment(request, comment_id=comment.id)
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response["Location"], reverse("core:profile"))
+
+        comment.refresh_from_db()
+        self.assertTrue(comment.deleted)
+
+        remaining = request.session.get("anon_comment_ids", [])
+        self.assertNotIn(comment.id, remaining)
+
+        msgs = list(get_messages(request))
+        self.assertTrue(any("remov" in str(m).lower() and "sucesso" in str(m).lower() for m in msgs),
+                        f"Mensagens: {[str(m) for m in msgs]}")
+
+    def test_delete_comment_forbidden_shows_error_and_does_not_delete(self):
+        anon_uuid = "visitor-delete-5678"
+        comment = Comment.objects.create(user=None, content="conteudo antigo", anon_uuid=anon_uuid)
+
+        url = reverse("core:delete_comment", kwargs={"comment_id": comment.id})
+        request = self.factory.post(url, data={})
+
+        SessionMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+        MessageMiddleware(get_response=lambda r: None).process_request(request)
+        request.session.save()
+
+        request.user = AnonymousUser()
+        request.LANGUAGE_CODE = getattr(settings, "LANGUAGE_CODE", "pt-br")
+        request.COOKIES = {"visitor_id": "some-other-id"}  
+        
+        request.session["anon_comment_ids"] = [comment.id]
+        request.session.save()
+
+        response = delete_comment(request, comment_id=comment.id)
+
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(response["Location"], reverse("core:profile"))
+
+        comment.refresh_from_db()
+        self.assertFalse(comment.deleted)
+
+        remaining = request.session.get("anon_comment_ids", [])
+        self.assertIn(comment.id, remaining)
+
+        msgs = list(get_messages(request))
+        self.assertTrue(any("não tem permissão" in str(m).lower() or "permissa" in str(m).lower() for m in msgs),
+                        f"Mensagens: {[str(m) for m in msgs]}")
 
 class LogoutViewTest(TestCase):
     def setUp(self):

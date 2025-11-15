@@ -982,12 +982,12 @@ def update_profile_picture(request):
         form = ProfilePhotoForm(instance=request.user, request=request)
     return render(request, "core/pages/profile.html", {"form":form})
         
-@ratelimit(key=key_ip_or_session, rate='20/h', method='POST', block=False)
+# @ratelimit(key=key_ip_or_session, rate='20/h', method='POST', block=False)
 def update_feedback(request, feedback_id):
-    if getattr(request, "limited", False):
-        log_sentry(request, key_ip_or_session,"update_feedback")
-        messages.error(request, _("Você está editando feedbacks rápido demais. Tente novamente mais tarde"))
-        return redirect("core:profile")
+    # if getattr(request, "limited", False):
+    #     log_sentry(request, key_ip_or_session,"update_feedback")
+    #     messages.error(request, _("Você está editando feedbacks rápido demais. Tente novamente mais tarde"))
+    #     return redirect("core:profile")
     feedback = get_object_or_404(Feedback, pk=feedback_id)
     feedback_form = FeedbackProjectForm()
     if request.method != "POST":
