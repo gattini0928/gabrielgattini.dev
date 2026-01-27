@@ -1,0 +1,22 @@
+{% extends 'core/partials/base.html' %}
+{% load static %}
+{% load i18n %}
+{% block title %} {% trans "Solicitação inválida" %} {% endblock %}
+{% block content %}
+<div class="container-status">
+    <div class="title-container">
+        <h1 class="title">
+            <a href="{% url 'core:homepage' %}"><div class="logo-mask" aria-hidden="true" alt="Logo"></div></a>
+            {% trans "Solicitação inválida" %} <i class="fa-solid fa-triangle-exclamation"></i>
+        </h1> 
+    </div>
+    <span class="text">{% trans  "Houve um problema ao processar sua solicitação. Pode ser que o link esteja incorreto ou os dados enviados não sejam válidos." %}</span>
+    <span class="text down large-text"><i class="fa-solid fa-arrow-down"></i> {% trans  "Você pode tentar novamente ou navegar para estas páginas" %} <i class="fa-solid fa-arrow-down"></i></span>
+    <ul>
+        <li class="flex padding li-color"><i class="fa-solid fa-link link-1"></i> <a href="{% url 'core:homepage' %}" class="link">{% trans "Página inicial" %}</a></li>
+        <li class="flex padding li-color"><i class="fa-solid fa-link link-2"></i> <a href="{% url 'core:login' %}" class="link">{% trans "Login" %}</a></li>
+        <li class="flex padding li-color"><i class="fa-solid fa-link link-2"></i> <a href="{% url 'core:signup' %}" class="link">{% trans "Criar conta" %}</a></li>
+    </ul>
+    <span class="text final-message"><i class="fa-solid fa-circle-exclamation"></i>{% trans "Este erro é comum quando há dados inválidos na solicitação. Não se preocupe, nada foi quebrado!" %} <i class="fa-solid fa-face-smile-wink"></i></span>
+</div>
+{% endblock %}

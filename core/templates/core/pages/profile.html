@@ -1,0 +1,240 @@
+{% extends "core/partials/base.html" %}
+{% load static %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% block title %}
+{% trans "Perfil" %} | 
+{% if user.is_authenticated %}
+@{{ user.username }}
+{% else %}
+@anonymous
+{% endif %}
+{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/navbars/navprofile.css' %}" />
+<link rel="stylesheet" href="{% static 'css/pages/profile.css' %}">
+{% endblock %}
+{% block content %}
+{% include 'core/navbars/navbarprofile.html' %}
+
+<div class="container-profile-page">
+  <div class="container-profile-infos">
+    {% if user.is_authenticated %}
+    <form action="{% url 'core:update_profile_picture' %}" method="post" enctype="multipart/form-data" class="form-profile-photo">
+      {% csrf_token %}
+      <div class="img-wrapper">
+        {% if user.profile_picture and user.profile_picture.url %}
+          <img id="profile-img" src="{{ user.profile_picture.url }}" alt="{% trans 'Foto de perfil' %}">
+        {% else %}
+          <img id="profile-img" src="{% static 'images/default.jpg' %}" alt="{% trans 'Foto de perfil padrão' %}">
+        {% endif %}
+      </div>
+      <div class="label-input-profile-form">
+        <label for="file-upload" class="camera-icon photo-label" id="camera-icon">
+          <i class="fa-solid fa-camera" aria-hidden="true" role="img"></i>
+          <span class="gradient-text">{% trans "Trocar foto de perfil" %}</span>
+        </label>
+        <input 
+          type="file" 
+          id="file-upload" 
+          name="profile_picture" 
+          accept="image/*" 
+          onchange="this.form.submit()"
+          class="photo-input visually-hidden"
+        >
+        {% if form.profile_picture.errors %}
+          <div class="profile-picture-error">{{form.profile_picture.errors}}</div>
+        {% endif %}
+      </div>
+    </form>
+    <!-- Formulário de edição de perfil -->
+    <form action="{% url 'core:profile' %}" method="post" class="form-profile">
+      {% csrf_token %}
+      <div class="edit-infos">
+        <div class="inputs-labels">
+          <input class="input" type="text" name="username" placeholder=" " value="{{ form.username.value|default:user.username}}">
+          <label class="label" for="username">{% trans 'Nome de usuário' %}:</label>
+        </div>
+        <div class="inputs-labels">
+          <input class="input" type="email" name="email" placeholder=" " value="{{ form.email.value|default:user.email }}">
+          <label class="label" for="email">Email:</label>
+        </div>
+        <div class="inputs-labels">
+          <div class="password-and-eye">
+            <input class="password input" type="password" name="password" id="password" placeholder=" " autocomplete="new-password">
+            <i class="fa-solid fa-eye" aria-hidden="true" role="img"></i>
+            <i class="fa-solid fa-eye-slash" aria-hidden="true" role="img"></i>
+            <label class="label" for="password" data-text="{% trans 'Atualizar' %}">{% trans 'Alterar Senha' %}</label>
+          </div>
+          <button type="submit" class="btn-update" data-text="{% trans 'Atualizar' %}">
+            <i class="fa-solid fa-pen-to-square"></i>
+          </button>
+          <input type="hidden" name="form_type" value="profile">
+        </div>
+      </div>
+    </form>
+    {% if form.errors %}
+    <div class="profile-form-errors">
+      {% for err in form.username.errors %}
+        <div class="profile-form-error">{{err}}</div>
+      {% endfor %}
+      {% for err in form.email.errors %}
+        <div class="profile-form-error">{{err}}</div>
+      {% endfor %}
+      {% for err in form.password.errors %}
+        <div class="profile-form-error">{{err}}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% if days_left %}
+    <div class="password-change-time">
+      <span class="days-left">
+        {% trans "Você poderá trocar a senha em" %} 
+          {{days_left}}
+        {% trans "dias" %}
+      </span>
+    </div>
+    {% endif %}
+    {% else %}
+      <div class="img-wrapper anonymous">
+        <img id="profile-img" src="{% static 'images/default.jpg' %}" alt="Foto de perfil anonima">
+      </div>
+      <div class="create-account-login-container">
+        <p class="create-account-text">{% trans "Criar Conta" %}</p>
+        <a href="{% url 'core:signup' %}" class="login-btn">
+            <i id="login-icon" class="fa-solid fa-user-plus" aria-hidden="true" role="img"></i>
+        </a>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Feedbacks -->
+  <h3 class="gradient-text">{% trans "Seus Feedbacks" %}</h3>
+  <div class="container-feedbacks" id="container-feedbacks">
+    {% if feedbacks %}
+    {% for feedback in feedbacks %}
+      <div class="feedbacks">
+        <div class="feedback">
+          <div class="feedback-info">
+            <span class="feedback-date">
+              <i class="fa-solid fa-calendar"></i>
+              {% trans "Data" %}</span>
+            {% if request.LANGUAGE_CODE == 'pt-br' %}
+            <span>{{ feedback.created_at|date:"d/m/Y" }}</span>
+            {% else %}
+            <span>{{ feedback.created_at|date:"m/d/Y" }}</span>
+            {% endif %}
+            <span class="feedback-type gradient-text">{% trans "Projeto" %}:</span>
+          </div>
+          <span>{{ feedback.project }}</span>
+      
+          <div class="form-feedback feedback-item {% if forloop.counter > 3 %} extra {% endif %}">
+          <form id="update-feedback-{{ feedback.id }}" action="{% url 'core:update_feedback' feedback.id %}" method="post">
+            {% csrf_token %}
+            <div class="textarea-wrapper">
+              <textarea class="textarea js-textarea" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ feedback.content|escape }}</textarea>
+              <div class="js-char-count">0 / 2000</div>
+                {% if feedback_form.content.errors %}
+                  <div class="form-error">{{ feedback_form.content.errors.0 }}</div>
+                {% endif %}
+              </div>
+          </form>
+          <div class="form-feedback-btn-wrapper">
+              <button type="submit" form="update-feedback-{{ feedback.id  }}" class="btn-update" data-text="{% trans 'Atualizar' %}" onclick="console.log('Update Feedback Button Clicked')">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button type="button" class="btn-remove" id="trash-icon" data-text="{% trans 'Remover' %}">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+              <div class="container-remove-feedback">
+              <form action="{% url 'core:delete_feedback' feedback.id %}" method="post" class="remove-content-form">
+                {% csrf_token %}
+                <p class="p-form-remove">{% trans "Tem certeza que deseja remover esse feedback?" %}</p>
+                <div class="remove-content-btns">
+                  <button type="submit" class="remove-btn">{% trans "Sim" %}</button>
+                  <button class="cancel-btn" type="button">{% trans "Não" %}</button>
+                </div>
+              </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+    {% if feedbacks|length > 3 %}
+      <button type="button" class="show-more">Ver mais</button>
+      <button type="button" class="show-less" style="display:none">Ver menos</button>
+    {% endif %}
+    {% else %}
+      <div class="span-profile-emoji">{% trans "Você ainda não publicou nenhum feedback ou removeu todos" %} <img src="{% static 'images/grimacing.png' %}" alt="emoji"></div>
+    {% endif %}
+  </div>
+  <h3 class="gradient-text">{% trans "Seus Comentários" %}</h3>
+    <div class="container-comments" id="container-comment">
+    {% if comments %}
+    {% for comment in comments %}
+      <div class="comments">
+        <div class="comment">
+          <div class="comment-info">
+            <div class="comment-date">
+              <i class="fa-solid fa-calendar"></i>
+                <span>{% trans "Data" %}:</span>
+              </div>
+            {% if request.LANGUAGE_CODE == 'pt-br' %}
+            <span>{{ comment.created_at|date:"d/m/Y" }}</span>
+            {% else %}
+            <span>{{ comment.created_at|date:"m/d/Y" }}</span>
+            {% endif %}
+            <span class="comment-type">{% trans "Comentário" %}</span>
+          </div>
+          <div class="form-comment comment-item {% if forloop.counter > 3 %} extra{% endif %}">
+            <form id="update-comment-{{ comment.id }}" action="{% url 'core:update_comment' comment.id %}" method="post">
+              {% csrf_token %}
+              <div class="textarea-wrapper">
+                <textarea class="textarea js-textarea" name="content" rows="4" cols="50" required data-max="2000" oninput="updateCounter(this)">{{ comment.content|escape }}</textarea>
+                <div class="js-char-count">0 / 2000</div>
+                {% if comment_form.content.errors %}
+                  <div class="form-error">{{ comment_form.content.errors.0 }}</div>
+                {% endif %}
+              </div>
+            </form>
+          <div class="form-comment-btn-wrapper">
+              <button type="submit" form="update-comment-{{ comment.id }}" class="btn-update" data-text="{% trans 'Atualizar' %}" onclick="console.log('Update Comment Button Clicked')">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </button>
+              <button type="button" class="btn-remove" id="trash-icon" data-text="{% trans 'Remover' %}">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+              <div class="container-remove-comment">
+                <form action="{% url 'core:delete_comment' comment.id %}" method="post" class="remove-content-form">
+                  {% csrf_token %}
+                  <p class="p-form-remove">{% trans "Tem certeza que deseja remover esse comentário?" %}</p>
+                  <div class="remove-content-btns">
+                    <button type="submit" class="remove-btn">{% trans "Sim" %}</button>
+                    <button class="cancel-btn" type="button">{% trans "Não" %}</button>
+                  </div>
+                </form>
+              </div>
+            </div>
+        </div>
+      </div>
+    {% endfor %}
+    {% if comments|length > 3 %}
+      <button id="show-more" type="button" class="show-more">Ver mais</button>
+      <button id="show-less" type="button" class="show-less" style="display:none">Ver menos</button>
+    {% endif %}
+    {% else %}
+      <div class="span-profile-emoji">{% trans "Você ainda não publicou nenhum comentário ou removeu todos" %} <img src="{% static 'images/grimacing.png' %}" alt="emoji"></div>
+    {% endif %}
+  </div>
+</div>
+<div class="footer-bug-comment">
+  {% include "core/partials/bugandcomment.html" %}
+  {% include "core/partials/footer.html" %}
+</div>
+
+{% block js %}
+<script src="{% static 'js/forms.js' %}" defer></script>
+<script src="{% static 'js/loadMore.js' %}"></script>
+{% endblock %}
+{% endblock %}

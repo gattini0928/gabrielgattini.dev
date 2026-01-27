@@ -1,0 +1,22 @@
+{% extends 'core/partials/base.html' %}
+{% load static %}
+{% load i18n %}
+{% block title %} {% trans "Erro interno" %} {% endblock %}
+{% block content %}
+<div class="container-status">
+    <div class="title-container">
+        <h1 class="title">
+            <a href="{% url 'core:homepage' %}"><div class="logo-mask" aria-hidden="true" alt="Logo"></div></a>
+            {% trans "Oops! Algo deu errado" %}
+            <i class="fa-solid fa-virus"></i>
+        </h1> 
+    </div>
+    <span class="text">{% trans "Parece que houve um problema no servidor. Não é culpa sua, estou trabalhando para corrigir. Tente novamente mais tarde." %}</span>
+    <span class="text down text-large"><i class="fa-solid fa-arrow-down"></i> {% trans  "Enquanto isso, você pode acessar outras páginas" %} <i class="fa-solid fa-arrow-down"></i></span>
+    <ul>
+        <li class="flex padding li-color"><i class="fa-solid fa-link link-1"></i> <a href="{% url 'core:homepage' %}" class="link">{% trans "Página inicial" %}</a></li>
+        <li class="flex padding li-color"><i class="fa-solid fa-link link-2"></i> <a href="{% url 'core:profile' %}" class="link">{% trans "Meu perfil" %}</a></li>
+    </ul>
+    <span class="text final-message"><i class="fa-solid fa-circle-exclamation"></i>{% trans "Algo quebrou no servidor. Eu mesmo vou corrigir isso assim que possível. Obrigado pela paciência!" %}<i class="fa-solid fa-face-smile-wink"></i></span>
+</div>
+{% endblock %}

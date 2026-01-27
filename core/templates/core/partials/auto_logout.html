@@ -1,0 +1,12 @@
+{% load i18n %}
+<div id="idle-warning" class="idle-warning" aria-hidden="true" role="dialog" aria-labelledby="idle-warning-title">
+  <div class="idle-warning__backdrop"></div>
+  <div class="idle-warning__panel" role="document">
+    <h6 id="idle-warning-title">{% trans 'Sessão expira em ' %}<span id="idle-seconds"></span>s</h6>
+    <p>{% trans 'Deseja continuar logado?' %}</p>
+    <div class="idle-warning__actions">
+      <button id="idle-keep-btn" class="btn keep">{% trans 'Continuar sessão' %}</button>
+      <button id="idle-logout-btn" class="btn logout">{% trans "Sair" %}</button>
+    </div>
+  </div>
+</div>

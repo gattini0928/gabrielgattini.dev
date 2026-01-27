@@ -1,0 +1,30 @@
+{% extends 'core/partials/base.html' %}
+{% load static %}
+{% load i18n %}
+{% block title %} {% trans "Acesso negado" %} {% endblock %}
+{% block content %}
+<div class="container-status">
+    <div class="title-container">
+        <h1 class="title">
+            <a href="{% url 'core:homepage' %}"><div class="logo-mask" aria-hidden="true" alt="Logo"></div></a>
+            {% trans "Acesso negado" %} <i class="fa-solid fa-ban"></i>
+        </h1> 
+    </div>
+    <span class="text">{% trans "Você não tem permissão para acessar esta página." %}</span>
+    <span class="text down">
+        <i class="fa-solid fa-arrow-down"></i> {% trans "Você pode navegar para estas páginas" %} <i class="fa-solid fa-arrow-down"></i>
+    </span>
+    <ul>
+        <li class="flex padding li-color"><i class="fa-solid fa-link link-1"></i> <a href="{% url 'core:homepage' %}" class="link">{% trans "Página inicial" %}</a></li>
+        <li class="flex padding li-color"><i class="fa-solid fa-link link-2"></i> <a href="{% url 'core:profile' %}" class="link">{% trans "Meu perfil" %}</a></li>
+        <li class="flex padding li-color"><i class="fa-solid fa-link link-3"></i> <a href="{% url 'core:login' %}" class="link">{% trans "Entrar" %}</a></li>
+        <li class="flex padding li-color"><i class="fa-solid fa-link link-3"></i> <a href="{% url 'core:signup' %}" class="link">{% trans "Criar conta" %}</a></li>
+
+    </ul>
+    <span class="text final-message">
+        <i class="fa-solid fa-circle-exclamation"></i>
+        {% trans "Este erro é comum quando o acesso é restrito. Tente fazer login ou navegar para outras páginas." %}
+        <i class="fa-solid fa-face-smile-wink"></i>
+    </span>
+</div>
+{% endblock %}

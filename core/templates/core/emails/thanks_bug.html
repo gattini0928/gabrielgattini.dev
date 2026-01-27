@@ -1,0 +1,49 @@
+{% load i18n %}
+<table width="100%" cellpadding="0" cellspacing="0" style="font-family: system-ui, sans-serif; text-align: center;">
+  <tr>
+    <td>
+      <h2 style="color: rgba(42, 79, 165, 1); font-size: 24px; font-weight: bold; margin-bottom: 16px;">
+        {% blocktrans trimmed with username=request.user.username %}
+          Obrigado {{ username }} por me reportar um bug no site! Você acabou de ajudar outros usuários, irei consertar o mais rápido possível. Obrigado também por visitar meu site, sou muito grato
+        {% endblocktrans %}
+        😄
+      </h2>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <p style="font-size:16px; color:#374151; margin-bottom:16px;">
+        {% trans "Já estou providenciando as medidas necessárias para consertar este bug." %}
+      </p>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <a href="{{ site_link }}"
+         style="
+            display: inline-block;
+            background-color: #1a73e8;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+         "
+         onmouseover="this.style.backgroundColor='#1a73c9';"
+         onmouseout="this.style.backgroundColor='#1a73e8';"
+      >
+        🌐 {% trans "Voltar ao site" %}
+      </a>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      <p style="font-size:12px; color:#6b7280; margin-top:16px;">
+        {% trans "Se você recebeu este e-mail por engano, apenas ignore." %}
+      </p>
+    </td>
+  </tr>
+</table>
+
+

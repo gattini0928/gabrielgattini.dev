@@ -1,0 +1,865 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-08-08 16:08-0300\n"
+"Language: pt_BR\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%(username)s is already in use"
+msgstr "%(username)s já está em uso"
+
+msgid "%(email)s is already in use"
+msgstr "%(email)s já está em uso"
+
+msgid "Passwords do not match"
+msgstr "As senhas não conferem"
+
+#, python-format
+msgid "Your password must contain at least %(min_length)d characters."
+msgstr "Sua senha deve conter no mínimo %(min_length)d caracteres."
+
+msgid "Your password must contain at least one uppercase letter"
+msgstr "Sua senha deve ter pelo menos uma letra maíscula"
+
+msgid "Your password must contain at least one lowercase letter"
+msgstr "Sua senha deve ter pelo menos uma letra minúscula"
+
+msgid "Your password must contain at least one digit"
+msgstr "Sua senha deve ter pelo menos um dígito"
+
+msgid "Your password must contain at least one special character"
+msgstr "Sua senha deve ter pelo menos um caractere especial"
+
+msgid "At least one uppercase letter"
+msgstr "Pelo menos uma maíscula"
+
+msgid "At least one lowercase letter"
+msgstr "Pelo menos uma minúscula"
+
+msgid "At least one digit"
+msgstr "Pelo menos um digito"
+
+msgid "At least one special character"
+msgstr "Pelo menos um caractere especial"
+
+msgid "Password must meet the following requirements: "
+msgstr "Senha precisa ter os seguintes requisitos: "
+
+msgid "Comment"
+msgstr "Comentário"
+
+msgid "Describe what you think so far."
+msgstr "Descreva o que achou até aqui."
+
+msgid "Send"
+msgstr "Enviar"
+
+msgid "Bug Report"
+msgstr "Reportar Bug"
+
+msgid "Describe in detail the error you found"
+msgstr "Descreva com detalhes o erro que você encontrou."
+
+msgid "What did you think of the project?"
+msgstr "O que você achou do projeto?"
+
+msgid "Resume"
+msgstr "Currículo"
+
+msgid "All rights reserved."
+msgstr "Todos os direitos reservados."
+
+msgid "Forgot my Password"
+msgstr "Esqueci minha Senha"
+
+msgid "Remembered your password?"
+msgstr "Relembrou sua senha?"
+
+msgid "Now log in here"
+msgstr "Agora faça login aqui"
+
+msgid "Type your E-mail"
+msgstr "Digite seu E-mail"
+
+msgid "Send Recovery Link"
+msgstr "Enviar Link de Recuperação"
+
+msgid "Login and Registration"
+msgstr "Login e Cadastro"
+
+msgid "Login"
+msgstr "Entrar"
+
+msgid "Username or E-mail"
+msgstr "Nome de usuário ou E-mail"
+
+msgid "Password"
+msgstr "Senha"
+
+msgid "Remember Me"
+msgstr "Manter-me conectado"
+
+msgid "Forgot my password"
+msgstr "Esqueci minha senha"
+
+msgid "Sign Up"
+msgstr "Criar Conta"
+
+msgid "E-mail"
+msgstr "E-mail"
+
+msgid "Confirm your password"
+msgstr "Confirme sua Senha"
+
+msgid "Welcome"
+msgstr "Bem-Vindo"
+
+msgid "Profile"
+msgstr "Perfil"
+
+#: .\core\templates\homepage.html:33 .\core\templates\navbar.html:24
+#: .\core\templates\navbar.html:62 .\core\templates\navbar.html:95
+msgid "Projects"
+msgstr "Projetos"
+
+msgid "Project Image"
+msgstr "Imagem do Projeto"
+
+msgid "Programming Language or Framework"
+msgstr "Linguagem de Programação ou Framework"
+
+msgid "Code"
+msgstr "Código"
+
+msgid "Private Code"
+msgstr "Código Privado"
+
+msgid "In Development"
+msgstr "Em Desenvolvimento!"
+
+msgid "About Me"
+msgstr "Sobre Mim"
+
+msgid "Welcome, my name is"
+msgstr "Bem-vindo me chamo"
+
+msgid "developer"
+msgstr "desenvolvedor"
+
+msgid "specialized in"
+msgstr "especializado em"
+
+msgid "My goal is to secure my first opportunity in the field and continuously grow as a developer."
+msgstr "Meu objetivo é conquistar minha primeira oportunidade na área e evoluir constantemente como desenvolvedor."
+
+msgid "I have experience with"
+msgstr "Tenho experiência com"
+
+msgid "and currently learning"
+msgstr "e aprendendo atualmente"
+
+msgid "and I am always learning new technologies."
+msgstr "e estou sempre aprendendo novas tecnologias."
+
+msgid "I enjoy challenges, solving problems, and creating efficient and well structured applications."
+msgstr "Gosto de desafios, resolver problemas e criar aplicações eficientes e bem estruturadas."
+
+msgid "Besides programming, I am passionate about"
+msgstr "Além da programação, sou apaixonado por"
+
+msgid "weight training, nutrition, psychology and tattoos."
+msgstr "musculação, nutrição, psicologia e tatuagens."
+
+msgid "I am always looking to improve and build projects that make a difference."
+msgstr "Estou sempre buscando melhorar e construir projetos que fazem a diferença."
+
+msgid "Behavioral Skills"
+msgstr "Habilidades Comportamentais"
+
+msgid "I have great"
+msgstr "Possuo uma ótima"
+
+msgid "communication"
+msgstr "comunicação"
+
+msgid "and I keep learning about human behavior both in professional and personal environments,"
+msgstr "e sigo aprendendo sobre comportamento humano tanto no ambiente profissional quanto pessoal,"
+
+msgid "empathy"
+msgstr "empatia"
+
+msgid "is what helped me deal with different opinions and beliefs, I believe this is a differentiator,"
+msgstr "é o que me ajudou a saber lidar com opiniões e crenças diferentes, acredito que isso seja um diferencial,"
+
+msgid "I am"
+msgstr "sou"
+
+msgid "resilient"
+msgstr "resiliente"
+
+msgid "and"
+msgstr "e"
+
+msgid "disciplined"
+msgstr "disciplinado"
+
+msgid "I never shy away from a challenge, no matter how difficult it may be."
+msgstr "nunca fujo de um desafio por mais díficil que possa ser."
+
+msgid "I wish to enter this field to solve challenges, build new systems, and help the team and company I work for to"
+msgstr "Desejo ingressar nesta área para resolver desafios, construir sistemas novos e ajudar a equipe e a empresa em que estou empregado a"
+
+msgid "evolve"
+msgstr "evoluir"
+
+msgid "Notifications"
+msgstr "Notificações"
+
+msgid "Patch Notes"
+msgstr "Notas de Atualizações"
+
+msgid "Close"
+msgstr "Fechar"
+
+msgid "Log in to receive notifications"
+msgstr "Faça Login para receber notificações"
+
+msgid "Password change link is invalid or expired"
+msgstr "O link de redefinição é inválido ou expirou."
+
+msgid "Skills"
+msgstr "Habilidades"
+
+msgid "Contact"
+msgstr "Contato"
+
+msgid "Full Stack Developer"
+msgstr "Desenvolvedor Full Stack"
+
+msgid "Backend Developer"
+msgstr "Desenvolvedor Backend"
+
+msgid "Username"
+msgstr "Nome de usuário"
+
+msgid "Update"
+msgstr "Atualizar"
+
+msgid "Change Password"
+msgstr "Alterar Senha"
+
+msgid "Your Feedbacks"
+msgstr "Seus Feedbacks"
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Project"
+msgstr "Projeto"
+
+msgid "Remove"
+msgstr "Remover"
+
+msgid "Are you sure you want to remove this feedback?"
+msgstr "Tem certeza que deseja remover esse feedback?"
+
+msgid "Are you sure you want to remove this comment?"
+msgstr "Tem certeza que deseja remover esse comentário?"
+
+msgid "Yes"
+msgstr "Sim"
+
+msgid "No"
+msgstr "Não"
+
+msgid "You haven’t posted any feedback yet or you have removed all of them"
+msgstr "Você ainda não publicou nenhum feedback ou removeu todos"
+
+msgid "Your Comments"
+msgstr "Seus Comentários"
+
+msgid "You haven’t posted any comment yet or you have removed all of them"
+msgstr "Você ainda não publicou nenhum comentário ou removeu todos"
+
+msgid "Presentation Video"
+msgstr "Vídeo de Apresentação"
+
+msgid "Project Description"
+msgstr "Descrição do Projeto"
+
+#, python-format
+msgid ""
+"\n"
+"          Hello %(username)s\n"
+"        "
+msgstr ""
+"\n"
+"          Olá %(username)s\n"
+"        "
+
+msgid "Click the button below to reset your password:"
+msgstr "Clique no botão abaixo para redefinir sua senha:"
+
+msgid "Reset your password"
+msgstr "Redefina sua senha"
+
+msgid "@%(username)s logged in successfully, welcome to the site!"
+msgstr "@%(username)s logado com sucesso, bem vindo ao site!"
+
+#: .\core\views.py:94
+msgid "@%(username)s successfully registered, welcome to the site!"
+msgstr "@%(username)s cadastrado com sucesso, bem vindo ao site!"
+
+#: .\core\views.py:140
+msgid "Password change link sent to %(email)s"
+msgstr "Link para redefinição de senha enviado para %(email)s"
+
+
+#: .\core\views.py:196
+msgid "Thank for your feedback @%(username)s"
+msgstr "Obrigado pelo seu feedback @%(username)s"
+
+#: .\core\views.py:279
+msgid "Thanks @%(username)s for your help, the bug has been sent to Gabriel and will be fixed soon!"
+msgstr "Obrigado @%(username)s pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!"
+
+msgid "Thanks for your help, the bug has been sent to Gabriel and will be fixed soon!"
+msgstr "Obrigado pela ajuda, o bug foi enviado para o Gabriel e será corrigido em breve!"
+
+#: .\core\views.py:338
+msgid "Thanks @%(username)s for your comment!"
+msgstr "Obrigado pelo comentário @%(username)s!"
+
+#: .\core\views.py:417
+msgid "%(username)s you have been successfully logged out"
+msgstr "%(username)s você foi deslogado com sucesso"
+
+#: .\portfolio\settings.py:134
+msgid "English"
+msgstr ""
+
+#: .\portfolio\settings.py:135
+msgid "Português (Brasil)"
+msgstr ""
+
+msgid "Logout"
+msgstr "Sair"
+
+msgid "Portfolio Site"
+msgstr "Site Portfólio"
+
+msgid "Upload"
+msgstr "Carregar"
+
+msgid "New Project"
+msgstr "Novo Projeto"
+
+msgid "Blog page"
+msgstr "Nova Página de Blog"
+
+msgid "New post published"
+msgstr "Ver post publicado em"
+
+msgid "New project launched"
+msgstr "Projeto novo lançado dia"
+
+msgid "Invalid username or password"
+msgstr "Usuário ou senha inválidos"
+
+msgid "This username or email is already in use"
+msgstr "Este nome de usuário ou e-mail já está em uso"
+
+msgid "The provided email is not valid."
+msgstr "O e-mail fornecido não é válido."
+
+msgid "Please enter an email with an allowed domain (ex: gmail.com, outlook.com, hotmail.com, icloud.com or yahoo.com)"
+msgstr "Digite um e-mail com domínio permitido (ex: gmail.com, outlook.com, hotmail.com, icloud.com ou yahoo.com)"
+
+msgid "This email is already in use."
+msgstr "Este e-mail já está em uso."
+
+msgid "Create your account"
+msgstr "Crie sua Conta"
+
+msgid "Here"
+msgstr "Aqui"
+
+msgid "Password Changed"
+msgstr "Senha Alterada"
+
+msgid "Password changed with success!"
+msgstr "Senha alterada com sucesso"
+
+msgid "Change your password"
+msgstr "Redefina sua senha"
+
+msgid "Create your account here"
+msgstr "Crie sua conta aqui"
+
+msgid "No user found with this email"
+msgstr "Nenhum usuário com este email"
+
+msgid "Thank for your feedback!"
+msgstr "Obrigado pelo seu feedback!"
+
+msgid "You have already sent 2 bug reports in the last 3 days"
+msgstr "Você já enviou 2 bugs nos últimos 3 dias"
+
+msgid "You sent too many comments over the last 3 days"
+msgstr "Você enviou muitos comentários nos últimos 3 dias"
+
+msgid "Thanks for your comment!"
+msgstr "Obrigado pelo comentário!"
+
+msgid "Changes saved successfully"
+msgstr "Alterações feitas com sucesso!" 
+
+msgid "Feedback successfully updated"
+msgstr "Feedback atualizado com sucesso"
+
+msgid "Feedback successfully removed"
+msgstr "Feedback removido com sucesso"
+
+msgid "Comment successfully updated"
+msgstr "Comentário atualizado com sucesso"
+
+msgid "Comment successfully removed"
+msgstr "Comentário removido com sucesso"
+
+msgid "No updates at the moment"
+msgstr "Nenhuma atualização no momento"
+
+msgid "Expired Link"
+msgstr "Link Expirado"
+
+msgid "Click on the button below to reset your password:"
+msgstr "Clique no botão abaixo para redefinir sua senha:"
+
+msgid "Click here to change your password"
+msgstr "Clique aqui para alterar sua senha"
+
+msgid "If you did not request this, please ignore this email."
+msgstr "Se você não solicitou isso, ignore este e-mail."
+
+msgid "Hello {{ username }}" 
+msgstr "Olá {{ username }}"
+
+msgid "Your feedback exceeded the maximum character length"
+msgstr "Seu feedback ultrapassou o tamanho máximo de caracteres"
+
+msgid "Back to login here"
+msgstr "Volte para o login aqui"
+
+msgid "You have already given feedback for this project"
+msgstr "Você já enviou um feedback para este projeto"
+
+msgid "Reset Passowrd"
+msgstr "Redefinir Senha"
+
+msgid "Try again"
+msgstr "Tente novamente"
+
+msgid "IMPORTANT"
+msgstr "IMPORTANTE"
+
+msgid "Since you are not logged in, please enter your"
+msgstr "Como você não esta logado, peço que digite seu"
+
+msgid "name"
+msgstr "nome"
+
+msgid "so I can get in touch!"
+msgstr "para eu entrar em contato!"
+
+msgid "or contact me reporting it as a bug below."
+msgstr "ou entre em contato reportando como um bug abaixo."
+
+msgid "I won't leave you hanging, I promise"
+msgstr "Não vou deixar você na mão, eu prometo"
+
+msgid "Page not found"
+msgstr "Página não encontrada"
+
+msgid "The page you are looking for was not found"
+msgstr "A página que você procura não foi encontrada"
+
+msgid "Below are the available links"
+msgstr "Abaixo os links disponíveis"
+
+msgid "In"
+msgstr "Em"
+
+msgid "in the *Projects* section, click the Video link to be redirected to the corresponding project page"
+msgstr "na seção de *Projetos*, clique no link de Vídeo para ser redirecionado à página do projeto correspondente"
+
+msgid "Don't worry, this issue is common. Thanks for browsing my site, I appreciate your visit!"
+msgstr "Não se preocupe esse problema é comum, obrigado por navegar pelo meu site, aprecio sua visita!"
+
+msgid "Access denied"
+msgstr "Acesso negado"
+
+msgid "Homepage"
+msgstr "Página inicial"
+
+msgid "My profile"
+msgstr "Meu perfil"
+
+msgid "You do not have permission to access this page."
+msgstr "Você não tem permissão para acessar esta página."
+
+msgid "You can navigate to these pages"
+msgstr "Você pode navegar para estas páginas"
+
+msgid "This error is common when access is restricted. Try logging in or navigating to other pages."
+msgstr "Este erro é comum quando o acesso é restrito. Tente fazer login ou navegar para outras páginas."
+
+msgid "Login / Create account"
+msgstr "Entrar / Criar conta"
+
+msgid "Invalid request"
+msgstr "Solicitação inválida"
+
+msgid "There was a problem processing your request. The link might be incorrect or the data sent might be invalid."
+msgstr "Houve um problema ao processar sua solicitação. Pode ser que o link esteja incorreto ou os dados enviados não sejam válidos."
+
+msgid "You can try again or navigate to these pages"
+msgstr "Você pode tentar novamente ou navegar para estas páginas"
+
+msgid "This error is common when there is invalid data in the request. Don't worry, nothing is broken!"
+msgstr "Este erro é comum quando há dados inválidos na solicitação. Não se preocupe, nada foi quebrado!"
+
+msgid "Internal error"
+msgstr "Erro interno"
+
+msgid "Oops! Something went wrong"
+msgstr "Oops! Algo deu errado"
+
+msgid "It seems there was a server issue. It's not your fault, I am working to fix it. Please try again later."
+msgstr "Parece que houve um problema no servidor. Não é culpa sua, estou trabalhando para corrigir. Tente novamente mais tarde."
+
+msgid "Meanwhile, you can access other pages"
+msgstr "Enquanto isso, você pode acessar outras páginas"
+
+msgid "Something broke on the server. I will fix it myself as soon as possible. Thanks for your patience!"
+msgstr "Algo quebrou no servidor. Eu mesmo vou corrigir isso assim que possível. Obrigado pela paciência!"
+
+msgid "Username and email cannot be the same"
+msgstr "Nome de Usuário e E-mail não podem ser iguais"
+
+msgid "Invalid e-mail"
+msgstr "E-mail inválido"
+
+msgid "Username cannot be an email address."
+msgstr "O nome de usuário não pode ser um e‑mail"
+
+msgid "Invalid username"
+msgstr "Nome de usuário inválido"
+
+msgid "There is already anonymous feedback for this project"
+msgstr "Já existe um feedback anônimo para este projeto"
+
+msgid "Too many attempts from this IP, Please try again later."
+msgstr "Muitas tentativas deste IP, Tente novamente mais tarde."
+
+msgid "You do not have permission to delete feedback"
+msgstr "Você não tem permissão para deletar feedback"
+
+msgid "You do not have permission to delete comment"
+msgstr "Você não tem permissão para deletar comentário"
+
+msgid "You do not have permission to edit this feedback"
+msgstr "Você não tem permissão para editar este feedback"
+
+msgid "You do not have permission to edit this comment"
+msgstr "Você não tem permissão para editar este comentário"
+
+msgid "Your feedback exceeded the maximum character length."
+msgstr "Seu feedback ultrapassou o tamanho máximo de caracteres"
+
+msgid "Describe the bug in a more organized and concise way"
+msgstr "Descreva o bug de forma mais organizada e resumida"
+
+msgid "Your comment exceeded the maximum character length"
+msgstr "Seu comentário ultrapassou o tamanho máximo de caracteres"
+
+msgid "The user did not send any details about the bug"
+msgstr "O usuário não mandou nenhum detalhe do bug"
+
+msgid "Comentário Vazio"
+msgstr "Empty Comment"
+
+msgid "Feedback without content"
+msgstr "Feedback sem conteúdo"
+
+msgid "Thank you %(username)s for helping me with your feedback! I will keep it safe and always improve. Thank you also for visiting my website, I am very grateful"
+msgstr "Obrigado %(username)s por me ajudar com seu feedback! Vou guardar com carinho e sempre melhorar. Obrigado também por visitar meu site, sou muito grato"
+
+msgid "If you received this email by mistake, just ignore it."
+msgstr "Se você recebeu este e-mail por engano, apenas ignore."
+
+msgid "Return to website"
+msgstr "Voltar ao site"
+
+msgid "Your feedback makes all the difference and helps me improve my projects."
+msgstr "Seu feedback faz toda a diferença e me ajuda a evoluir meus projetos."
+
+msgid "Your comment means a lot to me and helps me grow both professionally and personally."
+msgstr "Seu comentário significa muito para mim e me ajuda a evoluir tanto no lado profissional quanto no pessoal."
+
+msgid "Thank you, %(username)s, for reporting a bug on my site! You just helped other users, and I’ll fix it as soon as possible. Thanks also for visiting my site—I really appreciate it"
+msgstr "Obrigado %(username)s por me reportar um bug no site! Você acabou de ajudar outros usuários, irei consertar o mais rápido possível. Obrigado também por visitar meu site, sou muito grato"
+
+msgid "Thank you, %(username)s, for your comment! I’ll cherish it and always do my best to provide great support. Thank you also for visiting my website — I’m truly grateful."
+msgstr "Obrigado %(username)s pelo seu comentário! Vou guardar com carinho e sempre trazer o melhor suporte. Obrigado também por visitar meu site, sou muito grato"
+
+msgid "I am already taking the necessary steps to fix this bug."
+msgstr "Já estou providenciando as medidas necessárias para consertar este bug."
+
+msgid "You will only be able to change your password again in %(days)d days and %(hours)d hours."
+msgstr "Você só poderá alterar a senha novamente em %(days)d dias e %(hours)d horas"
+
+msgid "You can change your password at"
+msgstr "Você poderá trocar a senha em"
+
+msgid "days"
+msgstr "dias"
+
+msgid "Password Successfully Updated"
+msgstr "Senha Atualizada com Sucesso"
+
+msgid "You will only be able to change your password again in %(days)d days and %(hours)d hours"
+msgstr "Você só poderá alterar a senha novamente em %(days)d dias e %(hours)d horas"
+
+msgid "Invalid username - use only letters, numbers, _, ., + or -"
+msgstr "Nome de usuário inválido — use apenas letras, números, _, ., + ou -"
+
+msgid "Username cannot contain '@' or '#'"
+msgstr "O nome de usuário não pode conter os caracteres '@' ou '#'"
+
+msgid "If you are seeing this message, something went wrong; you should be seeing all my projects."
+msgstr "Se você está vendo esta mensagem, algo deu errado, você deveria estar vendo todos meus projetos."
+
+msgid "Please"
+msgstr "Por favor"
+
+msgid "Please report this as a bug using the beetle icon."
+msgstr "peço que reporte isto como bug no ícone de besouro."
+
+msgid "Don't have a account yet? Signup here"
+msgstr "Ainda não possui uma conta? Crie um conta aqui"
+
+msgid "Already have a account? Login here"
+msgstr "Já possui uma conta? Entre aqui"
+
+msgid "Instructions for creating an account"
+msgstr "Instruções para criar uma conta"
+
+msgid "Username cannot contain spaces"
+msgstr "O nome de usuário não pode conter espaços"
+
+msgid "Username must be at least 6 characters long"
+msgstr "O nome de usuário deve ter pelo menos 6 caracteres"
+
+msgid "Username must be at most 25 characters long"
+msgstr "O nome de usuário deve ter no máximo 25 caracteres"
+
+msgid "Username cannot be an email address"
+msgstr "O nome de usuário não pode ser um e-mail"
+
+msgid "Username:"
+msgstr "Nome de usuário:"
+
+msgid "Email:"
+msgstr "Email:"
+
+msgid "Password:"
+msgstr "Senha:"
+
+msgid "Your password must contain at least 8 characters."
+msgstr "Sua senha deve conter no mínimo 8 caracteres"
+
+msgid "Allowed: gmail.com, outlook.com, hotmail.com, icloud.com ou yahoo.com"
+msgstr "Permitidos: gmail.com, outlook.com, hotmail.com, icloud.com ou yahoo.com"
+
+msgid "No spaces"
+msgstr "Sem espaços"
+
+msgid "No '@' or '#'"
+msgstr "Sem '@' ou '#'"
+
+msgid "Cannot be a e-mail"
+msgstr "Não pode ser e‑mail"
+
+msgid "6 to 25 characters"
+msgstr "6 a 25 caracteres"
+
+msgid "Minimum 8 characters"
+msgstr "Mínimo 8 caracteres"
+
+msgid "One uppercase letter"
+msgstr "Uma letra maiúscula"
+
+msgid "One lowercase letter"
+msgstr "Uma letra minúscula"
+
+msgid "One digit"
+msgstr "Um dígito"
+
+msgid "One special character"
+msgstr "Um caractere especial"
+
+msgid "Change profile photo"
+msgstr "Trocar foto de perfil"
+
+msgid "File too large: Max: %(mb)d mb"
+msgstr "Arquivo muito grande: Máx: %(mb)d mb"
+
+msgid "File type not allowed"
+msgstr "Tipo de arquivo não permitido"
+
+msgid "The uploaded file is not a valid image"
+msgstr "Arquivo enviado não é uma imagem válida"
+
+msgid "Photo updated successfully"
+msgstr "Foto atualizada com sucesso"
+
+msgid "Error processing the image"
+msgstr "Erro ao processar a imagem"
+
+msgid "Invalid file"
+msgstr "Arquivo inválido"
+
+msgid "For your security, your session expired in 30 minutes. Please log in again to continue"
+msgstr "Para sua segurança sessão expirou após 30 minutos, faça login novamente para continuar"
+
+msgid "Session expires in "
+msgstr "Sessão expira em "
+
+msgid "Continue session"
+msgstr "Continuar sessão"
+
+msgid "Do you want to stay logged in?"
+msgstr "Deseja continuar logado?"
+
+msgid "You're already logged in"
+msgstr "Você já está logado"
+
+msgid "Donation"
+msgstr "Doação"
+
+msgid "Not even close to the most talented, but the most dedicated and detail-oriented."
+msgstr "Nem de perto o mais talentoso, porém o mais dedicado e detalhista"
+
+msgid "I am fully confident in my dedication and commitment to everything I do."
+msgstr "Tenho plena convicção da minha dedicação e comprometimento em tudo que faço."
+
+msgid "Link Copied!"
+msgstr "Link Copiado!"
+
+msgid "Copy PIX"
+msgstr "Copiar PIX"
+
+msgid "Copy PayPal"
+msgstr "Copiar PayPal"
+
+msgid "Buy me a coffee!"
+msgstr "Me ajude com um cafézinho!"
+
+msgid "Open your banking app and scan or"
+msgstr "Abra seu app do banco e escaneie ou"
+
+msgid "You tried to log in too many times, please try again after 30 minutes"
+msgstr "Você tentou fazer login muitas vezes, tente novamente após 30 minutos"
+
+msgid "You tried to create too many accounts, please try again after 1 hour"
+msgstr "Você tentou criar muitas contas, tente novamente após 1 hora"
+
+msgid "You requested a password reset too many times, please try again later"
+msgstr "Você solicitou a troca de senha muitas vezes, tente novamente mais tarde"
+
+msgid "You tried to change your password too many times, please try again later"
+msgstr "Você tentou a trocar sua senha muitas vezes, tente novamente mais tarde"
+
+msgid "You sent too many feedbacks at once. Please try again later"
+msgstr "Você enviou muitos feedbacks de uma vez, tente novamente mais tarde"
+
+msgid "You tried to report a bug too many times, please try again later."
+msgstr "Você tentou reportar um bug muitas vezes, tente novamente mais tarde"
+
+msgid "You tried to submit too many comments, please try again later"
+msgstr "Você tentou enviar muitos comentários, tente novamente mais tarde"
+
+msgid "Play video"
+msgstr "Reproduzir vídeo"
+
+msgid "Image unavailable"
+msgstr "Imagem indisponível"
+
+msgid "Profile picture"
+msgstr "Foto de perfil"
+
+msgid "Default profile picture"
+msgstr "Foto de perfil padrão"
+
+msgid "Maintenance"
+msgstr "Manutenção"
+
+msgid "Oops! The site is under maintenance — Gabriel is battling his own code"
+msgstr "Oops! O site está em manutenção, o Gabriel esta lutando contra seu próprio sistema"
+
+msgid "You can only change your username a few times per day"
+msgstr "Você só pode alterar o nome de usuário algumas vezes por dia"
+
+msgid "Você só pode alterar o e-mail algumas vezes por dia"
+msgstr "Você só pode alterar o e-mail algumas vezes por dia"
+
+msgid "Too many password change attempts. Please try again later"
+msgstr "Muitas tentativas de alteração de senha. Tente novamente mais tarde"
+
+msgid "You’ve tried this too many times. Please try again later"
+msgstr "Você tentou isso muitas vezes. Tente novamente mais tarde"
+
+msgid "You send images too fast. Try again later"
+msgstr "Você enviou imagens rápido demais. Tente novamente mais tarde"
+
+msgid "You're editing feedbacks too quickly. Please try again later"
+msgstr "Você está editando feedbacks rápido demais. Tente novamente mais tarde"
+
+msgid "You're editing comments too quickly. Please try again later"
+msgstr "Você está editando comentarios rápido demais. Tente novamente mais tarde"
+
+msgid "Anonymous"
+msgstr "Anônimo"
+
+msgid "Password Reset"
+msgstr "Redefinição de Senha"
+
+msgid "It was not possible to generate the recovery link. Please try again later"
+msgstr "Não foi possível gerar o link de recuperação. Tente novamente mais tarde" 
+
+msgid "Internal error while processing your request. Please try again later"
+msgstr "Erro interno ao processar sua solicitação. Tente novamente mais tarde"
+
+msgid "Thanks for your feedback"
+msgstr "Agradecimento pelo Feedback"
+
+msgid "Thanks for your comment"
+msgstr "Agradecimento pelo Comentário"
+
+msgid "Thank you for reporting the bug"
+msgstr "Agradecimento pelo Bug reportado"
+
+msgid "Welcome to my website, %(username)! Here you can get to know me and take a look at my projects. You can create feedback and help me a lot. The site is in Beta version, and in the future, authenticated users like you will have special privileges. Thank you!"
+msgstr "Bem-vindo ao meu site %(username)! Aqui você poderá me conhecer e dar uma olhada nos meu projetos, você pode criar um feedback e me ajudar muito, o site está em versão Beta e futuramente usuários autenticados como você terão privilégios, obrigado!"
+
+msgid "The password is too similar to the username."
+msgstr "A senha é muito similar ao nome de usuário."
+
+msgid "Please upload a valid image. The file you provided is either not an image or is corrupted."
+msgstr "Introduza uma imagem válida. O ficheiro que introduziu ou não é uma imagem ou está corrompido."

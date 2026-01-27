@@ -1,0 +1,72 @@
+{% extends 'core/partials/base.html' %}
+{% load static %}
+{% load i18n %}
+{% load custom_filters %}
+{% get_current_language as LANGUAGE_CODE %}
+
+{% block title %}
+{% trans "Login" %}
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/pages/forms.css' %}">
+{% endblock %}
+{% block content %}
+<main class="login-container">
+    <a href="{% url 'core:homepage' %}" class="homepage-btn"><i class="fa-solid fa-house"></i></a>
+    {% load socialaccount %}
+    <div class="login-form">
+        <h2 class="form-title">{% trans 'Entrar' %}</h2>
+        <form action="{% url 'core:login' %}" method="post" class="form-login">
+            {% csrf_token %}
+            <div class="inputs-labels">
+                <input class="input" type="text" name='username' id="username" placeholder="" required value="{{ login_form.username.value|default:''|escape }}">
+                <label class="label" for="username">{% trans 'Nome de usuário ou E-mail' %}</label>
+            </div>
+            <div class="inputs-labels">
+                <div class="password-and-eye">
+                    <input class="password input" type="password" name='password' id="password"
+                        placeholder="" required autocomplete="current-password">
+                    <i class="fa-solid fa-eye" aria-hidden="true" role="img"></i>
+                    <i class="fa-solid fa-eye-slash" aria-hidden="true" role="img"></i>
+                    <label class="label" for="password">{% trans 'Senha' %}</label>
+                </div>
+            </div>
+            {% if login_form.non_field_errors %}
+                {% for error in login_form.non_field_errors %}
+                <div class="form-error">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+            <div class="remember-wrapper">
+                <p class="p-remember">{% trans 'Manter-me conectado' %}</p>
+                <input type="checkbox" class="remember" name="remember_me" {% if login_form.remember_me.value %} checked {% endif %}>
+            </div>
+            <div class="form-btn-wrapper">
+                <a href="/social/start/google/?origin=login&next_page=/"><i class="fa-brands fa-google" aria-hidden="true" role="img"></i></a>
+                <button type="submit" class="login-btn"><i id="login-icon"
+                        class="fa-solid fa-power-off" aria-hidden="true" role="img"></i></button>
+            </div>
+                  <div id="spinner">
+                    <div class="loader"></div>
+                </div>
+            <a href="{% url 'core:forgot_password' %}" target="_blank" class="forgot-password">{% trans "Esqueci minha senha" %}</a>
+            <div class="not-have-account-yet">
+                <span>{% trans "Ainda não possui uma conta? Crie um conta aqui" %}</span>
+                <a href="{% url 'core:signup' %}" class="not-have-account-link">
+                    <i class="fa-solid fa-user-plus"></i>
+                </a>
+            </div>
+        </form>
+    </div>
+    {% include "core/partials/bugandcomment.html" %}
+</main>
+{% block js %}
+<script src="{% static 'js/forms.js' %}" defer></script>
+<script src="{% static 'js/form_rules.js' %}" defer></script>
+<script>
+document.querySelector('.form-login').addEventListener('submit', function() {
+  document.getElementById('spinner').style.display = 'block';
+});
+</script>
+{% endblock %}
+{% endblock %}

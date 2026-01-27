@@ -1,0 +1,249 @@
+:root {
+  --bg-primary: #060c10;
+  --text-color:#f0f0cad9;
+  --python-blue: #0099ff;
+  --python-yellow: #fdbb3e;
+    --python-gradient-text: linear-gradient(
+    90deg,
+    #05b1f4,
+    #34c0f8,
+    #ff9e28,
+    #fcc245
+  ); 
+  --blur: backdrop-filter: blur(4px);
+  --container-blur-bg: rgba(2, 9, 19, 0.50);
+  --btn-bg-hover: rgba(3, 15, 66, 0.06);
+  --transition-time: 360ms;
+  --transition-ease: cubic-bezier(.2,.9,.2,1); 
+}
+
+:root[data-theme="noir"] .fa-arrow-down {
+    color: var(--python-yellow) !important;
+}
+
+:root[data-theme="ice"] .fa-arrow-down {
+    border-bottom: 1px solid var(--python-blue);
+    background-color: rgb(211, 211, 211);
+}
+
+:root[data-theme="ice"] i {
+    color: var(--python-blue) !important;
+}
+
+:root[data-theme="ice"] .link {
+    color: var(--python-blue) !important;
+}
+
+
+.title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+    background-image: var(--python-gradient-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-align: center;
+    font-size: 1.8rem;
+    line-height: 1;
+}
+
+.fa-face-sad-tear {
+    color: var(--python-yellow);
+}
+
+.container-status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin: 1rem auto;
+    padding: 2rem;
+    max-width: 1400px;
+}
+
+.text {
+    color: var(--text-color);
+    font-size: 1.6rem;
+    line-height: 1.5;
+}
+
+.down {
+    font-size: 1.2rem;
+    animation: arrowdown linear 2s infinite;
+}
+
+.fa-arrow-down {
+    border-bottom: 1px solid var(--python-yellow);
+    box-shadow: var(--box-shadow-blue);
+    border-radius: 0.5rem;
+    padding: 0.5rem;
+    background-color: black;
+}
+
+.fa-arrow-down:first-child {
+    color: var(--python-blue);
+}
+
+.fa-arrow-down:last-child {
+    color: var(--python-yellow);
+}
+
+@keyframes arrowdown{
+    0%, 100% {
+        transform: translateY(0%);
+    }
+    25% {
+        transform: translateY(15%);
+    }
+
+    50% {
+        transform: translateY(20%);
+    }
+
+    75% {
+        transform: translateY(30%);
+    }
+}
+
+ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    max-width: 1400px;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    padding: 1rem;
+}
+
+.fa-link {
+    font-size: 1.2rem;
+}
+
+.link-1 {
+    color: rgb(35, 105, 226);
+}
+.link-2 {
+    color: rgb(225, 176, 52);
+}
+.link-3 {
+    color: rgb(35, 105, 226);
+}
+.link-4 {
+    color: rgb(225, 176, 52);
+}
+.link-5 {
+    color: rgb(35, 105, 226);
+}
+
+li {
+    font-size: 1.4rem;
+}
+
+.link {
+    color: rgb(123, 180, 255);
+    cursor: pointer;
+}
+
+.large {
+    font-size: 1.2rem;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.5rem;
+    color:var(--text-color);
+    margin: 0 auto;
+}
+
+.large-text {
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.final-message {
+    font-size: 1.6rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    /* transform: translateY(-100%); */
+
+}
+
+.fa-face-smile-wink,
+.fa-circle-exclamation {
+color: rgb(225, 176, 52);
+}
+
+.signature {
+    width: 10rem;
+    height: 5rem;
+    cursor: pointer;
+}
+
+.text-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;  
+  height: 100vh;          
+  margin: 0;
+  flex-direction: column;
+  padding: 2rem;
+}
+
+.signature-big {
+    width: 20rem;
+    height: 10rem;
+    cursor: pointer;
+}
+
+.maintenance-text {
+    display: flex;
+    font-size:1.8rem;
+    gap: 1rem;
+}
+
+.maintenance-text i {
+    margin-top: 0.5rem;
+}
+
+.logo-mask{
+  width: 15rem;
+  height: 12rem;
+  display: block;
+  cursor: pointer;
+  background-image: linear-gradient(to bottom, var(--logo-second-color),var(--logo-color));
+  -webkit-mask-image: url('/static/images/signature.png');
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  -webkit-mask-position: center;
+  mask-image: url('/static/images/signature.png');
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  mask-position: center;
+}
+
+@media(min-width:380px) {
+    .down {
+        font-size: 1.4rem;
+    }
+}
+
+@media(min-width:480px) {
+    .large-text {
+        font-size: 1.6rem;
+    }
+}
+
+@media(min-width: 768px) {
+    .large {
+        flex-direction: row;
+    }
+}
+

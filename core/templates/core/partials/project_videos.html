@@ -1,0 +1,31 @@
+{% load i18n %}
+{% load static %}
+<div class="container-project">
+    <div class="video-card">
+        <h2>{% trans 'Vídeo de Apresentação' %}</h2>
+        <div class="video-wrapper">
+            <iframe src="{{ project.introduction }}" title="YouTube video player"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        </div>
+    </div>
+    <div class="video-card">
+        <h2>Frontend</h2>
+        <div class="video-wrapper">
+            <iframe src="{{ project.frontend }}" title="YouTube video player"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        </div>
+    </div>
+    <div class="video-card">
+        <h2>Backend</h2>
+        <div class="video-wrapper">
+            <iframe src="{{ project.backend }}" title="YouTube video player"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+        </div>
+    </div>
+</div>

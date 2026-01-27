@@ -1,0 +1,29 @@
+{% load static %}
+{% load i18n %}
+<header id="header">
+    <nav id="navbar">
+        <div class="container-nav-links">
+            {% if user.is_authenticated %}
+            <div class="a-user">
+                <a class="gradient-text" href="{% url 'core:profile' %}">{% trans 'Perfil' %}</a>
+                <i id="login-icon" class="fa-solid fa-user" aria-hidden="true" role="img"></i>
+            </div>
+                <div class="a-user">
+                    <a class="gradient-text" href="{% url 'core:logout' %}">{% trans 'Logout' %}</a>
+                    <i id="logout-icon" class="fa-solid fa-power-off" aria-hidden="true" role="img"></i>
+                </div>
+            <a href="{% url 'core:homepage' %}"><i class="fa-solid fa-house" aria-hidden="true" role="img"></i></a>
+            {% else %}
+            <div class="a-user">
+                <a class="gradient-text" href="{% url 'core:login' %}">{% trans "Entrar" %}</a>
+                <i id="login-icon"class="fa-solid fa-power-off" aria-hidden="true" role="img"></i>
+            </div>
+                <div class="a-user">
+                    <a class="gradient-text" href="{% url 'core:signup' %}">{% trans "Criar Conta" %}</a>
+                    <i id="create-icon" class="fa-solid fa-user-plus" aria-hidden="true" role="img"></i>
+                </div>
+            <a href="{% url 'core:homepage' %}"><i class="fa-solid fa-house" aria-hidden="true" role="img"></i></a>
+            {% endif %}
+        </div>
+    </nav>
+</header>

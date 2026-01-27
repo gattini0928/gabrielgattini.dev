@@ -1,0 +1,191 @@
+:root {
+  --bg-primary: #060c10;
+  --text-color:#f0f0cad9;
+  --python-blue: #0099ff;
+  --python-yellow: #fdbb3e;
+    --python-gradient-text: linear-gradient(
+    90deg,
+    #05b1f4,
+    #34c0f8,
+    #ff9e28,
+    #fcc245
+  ); 
+  --blur: backdrop-filter: blur(4px);
+  --container-blur-bg: rgba(2, 9, 19, 0.50);
+  --btn-bg-hover: rgba(3, 15, 66, 0.06);
+  --transition-time: 360ms;
+  --transition-ease: cubic-bezier(.2,.9,.2,1); 
+  --fa-house-color: rgb(51, 129, 225);
+}
+
+:root[data-theme="noir"] {
+  --fa-house-color: var(--python-yellow);
+}
+
+:root[data-theme="ice"] {
+  --fa-house-color: var(--python-blue);
+}
+
+:root[data-theme="blood"] {
+  --fa-house-color: var(--python-yellow);
+}
+
+.gradient-text {
+  background-image: var(--python-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text; /* para navegadores que suportam sem prefixo */
+  -webkit-text-fill-color: transparent;
+  color: transparent; /* fallback */
+}
+
+#header {
+    width: 100%;
+    height: auto;
+    padding: 1rem;
+  }
+
+  #navbar {
+    position: sticky;
+    z-index:999;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-direction: row;
+    width: 100%;
+    margin: 0 auto;
+    height: auto;
+    padding: 2rem;
+  }
+
+.a-user i {
+    margin-top: 0.5rem;
+}
+.a-user{
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    text-decoration: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 0.5rem;
+    border: 1px solid transparent;
+  overflow: visible;
+  background: transparent;
+  transition: 
+    background-color var(--transition-time) var(--transition-ease),
+    transform var(--transition-time) var(--transition-ease),
+    box-shadow var(--transition-time) var(--transition-ease),
+    border-color var(--transition-time) var(--transition-ease);
+  transform: translateZ(0);  
+  will-change: transform, background-color;
+  }
+
+.a-user:hover,
+.a-user:focus{
+  background-color: var(--btn-bg-hover);
+  transform: translateY(-6px);
+  border-color: var(--python-yellow);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6), 0 0 14px rgba(0,153,255,0.05);
+}
+
+.a-user i {
+  margin-bottom: 0.5rem;
+  color: var(--python-yellow);
+}
+
+.a-nav {
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  border-radius: 0.4rem;
+  border: 1px solid transparent;
+  overflow: visible;
+  background: transparent;
+  transition: 
+    background-color var(--transition-time) var(--transition-ease),
+    transform var(--transition-time) var(--transition-ease),
+    box-shadow var(--transition-time) var(--transition-ease),
+    border-color var(--transition-time) var(--transition-ease);
+  transform: translateZ(0);  
+  will-change: transform, background-color;
+  padding: 0.5rem;
+
+}
+
+.a-nav:hover,
+.a-nav:focus{
+  background-color: var(--btn-bg-hover);
+  transform: translateY(-6px);
+  border-color: var(--python-yellow);
+  box-shadow: 0 10px 30px rgba(2,6,23,0.6), 0 0 14px rgba(0,153,255,0.05);
+}
+/* foco por teclado — acessibilidade */
+.a-user:focus, .a-nav:focus {
+  outline: 3px solid rgba(0, 174, 255, 0.12);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a-user, .a-nav {
+    transition: none;
+    transform: none;
+  }
+}
+
+.container-nav-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    width: 100%;
+    height: 5rem;
+    margin: 0 auto;
+    border-radius: 0.4rem;
+    padding: 1rem;
+  }
+  .fa-house {
+    text-decoration: none;
+    padding: 0.8rem;
+    color: var(--fa-house-color);
+    font-size: 1.8rem;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    border-radius: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.fa-house:hover {
+  border: solid 1px var(--python-yellow);
+}
+
+.fa-face-smile {
+    color: rgb(225, 168, 22);
+    margin-top: 0.5rem;
+}
+
+@media(min-width:480px){
+  .a-user, .a-nav {
+    font-size: 1.6rem;
+  }
+}
+
+@media(min-width:768px){
+  .a-user, .a-nav {
+    font-size: 1.8rem;
+  }
+
+  .fa-house {
+    font-size: 2.2rem;
+  }
+}
+
+@media(min-width:768px){
+  .a-user, .a-nav {
+    font-size: 2rem;
+  }
+}
+

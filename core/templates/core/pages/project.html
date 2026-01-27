@@ -1,0 +1,110 @@
+{% extends 'core/partials/base.html' %}
+{% load static %}
+{% load cache i18n %}
+{% load i18n %}
+{% get_current_language as LANGUAGE_CODE %}
+{% block meta %}
+<meta property="og:title" content="{{ project.name_pt }}">
+<meta property="og:description" content="{{ project.description_pt|truncatechars:160 }}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+<meta property="og:image" content="{{ project.thumbnail.url }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ project.name_pt }}">
+<meta name="twitter:description" content="{{ project.description_pt|truncatechars:160 }}">
+<meta name="twitter:image" content="{{ project.thumbnail.url }}">
+{% endblock meta %}
+{% block title %}
+    {{project.name_translated}}
+{% endblock %}
+{% block css %}
+<link rel="stylesheet" href="{% static 'css/navbars/navprojects.css' %}" />
+<link rel="stylesheet" href="{% static 'css/pages/project.css' %}">
+{% endblock %}
+{% block content %}
+{% include 'core/navbars/navprojects.html' %}
+<main>
+    <h1 class="gradient-text">{{project.name_translated}}</h1>
+    {% cache PROJECT_PAGE_CACHE_TIMEOUT project.id request.LANGUAGE_CODE %}
+    <div class="container-project">
+        <div class="video-card">
+            <h2>{% trans 'Vídeo de Apresentação' %}</h2>
+            <div class="video-wrapper">
+                <iframe src="{{project.introduction}}" title="YouTube video player"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+        </div>
+        <div class="video-card">
+            <h2>Frontend</h2>
+            <div class="video-wrapper">
+                <iframe src="{{project.frontend}}" title="YouTube video player"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+        </div>
+        <div class="video-card">
+            <h2>Backend</h2>
+            <div class="video-wrapper">
+                <iframe src="{{project.backend}}" title="YouTube video player"
+                    frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+    {% endcache %}
+    <div class="project-description">
+        <div class="title-icon">
+            <h2>{% trans "Descrição do Projeto" %}</h2>
+            <i class="fa-solid fa-laptop-code"></i>
+        </div>
+        <span class="description">{{project.description_translated}}</span>
+        {% if LANGUAGE_CODE == "pt-br" %}
+            <span class="finished-date"><i class="fa-solid fa-calendar-days"></i> {{project.created_at|date:"d/m/Y"}}</span>
+        {% else %}
+            <span class="finished-date"><i class="fa-solid fa-calendar-days"></i> {{project.created_at|date:"m/d/Y"}}</span>
+        {% endif %}
+    </div>
+<div class="container-feedback-project">
+    <div class="feedback-wrapper">
+        <form action="{% url 'core:project' project.id project.slug_translated %}" id="project-feedback-form" method="POST">
+            {% csrf_token %}
+            <label class="label-feedback-project gradient-text" for="content">Feedback</label>
+            <textarea class="textarea-project js-textarea" name="content" id="content" placeholder="{% trans 'O que você achou do projeto?' %}" data-max="2000" oninput="updateCounter()">{{feedback_form.content.value|default_if_none:""}}</textarea>
+            <div class="js-char-count">0 / 2000</div>
+            {% if form_errors.content %}
+                <div class="form-error">{{ form_errors.content.0 }}</div>
+            {% endif %}
+            <div class="container-stars">
+                <input type="hidden" class="rating-value" name="rating" value="0">
+                <i data-value="1" class="fa-solid fa-star star" role="button" aria-label="1 estrela"></i>
+                <i data-value="2" class="fa-solid fa-star star" role="button" aria-label="2 estrela"></i>
+                <i data-value="3" class="fa-solid fa-star star" role="button" aria-label="3 estrela"></i>
+                <i data-value="4" class="fa-solid fa-star star" role="button" aria-label="4 estrela"></i>
+                <i data-value="5" class="fa-solid fa-star star" role="button" aria-label="5 estrela"></i>
+            </div>
+            <button type="submit" class="form-btn">{% trans 'Enviar' %}</button>
+              <div id="spinner">
+                    <div class="loader"></div>
+                </div>
+        </form>
+    </div>
+</div>
+  </div>
+  <div class="footer-bug-comment">
+    {% include "core/partials/bugandcomment.html" %}
+    {% include "core/partials/footer.html" %}
+    </div>
+</main>
+{% endblock %}
+{% block js %}
+<script src="{% static 'js/stars.js' %}"></script>
+<script>
+document.getElementById('project-feedback-form').addEventListener('submit', function() {
+  document.getElementById('spinner').style.display = 'block';
+});
+</script>
+{% endblock %}

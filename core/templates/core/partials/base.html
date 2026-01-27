@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+{% load static %}
+{% load i18n %}
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="description" content="Me chamo Gabriel Gattini, sou desenvolvedor Fullstack a 1 ano, nem de perto o mais talentoso, mas o mais criativo e dedicado, convido você a acessar e avaliar meu site!">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{csrf_token}}">
+  <meta property="og:title" content="Gabriel Gattini" />
+  <meta property="og:description" content="Gabriel Gattini Desenvolvedor Fullstack" />
+  <meta property="og:image" content="https://gabrielgattini.dev/static/images/thumbnail.jpg" />
+  <meta property="og:url" content="https://gabrielgattini.dev" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gabriel Gattini" />
+  <meta name="twitter:description" content="Gabriel Gattini Desenvolvedor Fullstack" />
+  <meta name="twitter:image" content="https://gabrielgattini.dev/static/images/thumbnail.jpg" />
+  {% block meta %}{% endblock %}
+  <link rel="icon" type="image/png" href="{% static 'favicons/favicon-96x96.png' %}" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="{% static 'favicons/favicon.svg' %}" />
+  <link rel="shortcut icon" href="{% static 'favicons/favicon.ico' %}" />
+  <link rel="apple-touch-icon" sizes="180x180" href="{% static 'favicons/apple-touch-icon.png' %}" />
+  <link rel="manifest" href="{% static  'favicons/site.webmanifest' %}" />
+  <title>{% block title %} Gabriel Gattini {% endblock %}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+  integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+  crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+  <link rel="stylesheet" href="{% static 'css/partials/base.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/status_code/base_page.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/partials/bugandcomment.css' %}" />
+  <link rel="stylesheet" href="{% static 'css/partials/footer.css' %}" />
+  {% block css %}
+  {% endblock %}
+</head>
+<body>
+  <div id="particles-js"></div>
+{# Se houver next_page no contexto ou na querystring, redireciona após 4s. #}
+{% if next_page or request.GET.next_page %}
+  {% with redirect_url=next_page|default:request.GET.next_page %}
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        // redireciona 3000ms depois — deixa a mensagem aparecer/fade antes
+        setTimeout(() => {
+          window.location.href = "{{ redirect_url|escapejs }}";
+        }, 3000);
+      });
+    </script>
+  {% endwith %}
+{% endif %}
+  {% include 'core/partials/auto_logout.html' %}  
+  {% include 'core/partials/messages_component.html' %}
+    {% block content %}
+    {% endblock %}
+    {% block js %}
+    {% endblock %}
+</body>
+{% if seconds_until_idle_end %}
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+    const secs = Number({{ seconds_until_idle_end|floatformat:0 }}) || 0;
+    const warnBefore = 30;
+    const loginUrl = "{% url 'core:login' %}";
+    const keepaliveUrl = "{% url 'core:keepalive' %}";
+    const logoutUrl = "{% url 'core:logout' %}"
+
+    const modal = document.getElementById('idle-warning');
+    const secondsEl = document.getElementById('idle-seconds');
+    const keepBtn = document.getElementById('idle-keep-btn');
+    const logoutBtn = document.getElementById('idle-logout-btn');
+
+    let warnTimer, redirectTimer, countdownTimer;
+
+    function showModal(remaining){
+      modal.style.display = 'block';
+      secondsEl.textContent = Math.ceil(remaining);
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(() => {
+        const cur = Math.max(0, Number(secondsEl.textContent) - 1);
+        secondsEl.textContent = cur;
+      }, 1000);
+    }
+    function hideModal(){
+      modal.style.display = 'none';
+      clearInterval(countdownTimer);
+    }
+
+    function scheduleAll(totalSeconds){
+      clearTimeout(warnTimer); clearTimeout(redirectTimer);
+      hideModal();
+      if (totalSeconds <= 0) {
+        window.location.href = loginUrl; return;
+      }
+      const timeUntilWarn = Math.max(0, (totalSeconds - warnBefore) * 1000);
+      warnTimer = setTimeout(() => showModal(Math.min(warnBefore, totalSeconds)), timeUntilWarn);
+      redirectTimer = setTimeout(() => { window.location.href = loginUrl; }, totalSeconds * 1000 + 200);
+    }
+
+    keepBtn.addEventListener('click', function(){
+      fetch(keepaliveUrl, { method: 'GET', credentials: 'same-origin' })
+        .then(()=> location.reload())
+        .catch(()=> location.reload());
+    });
+
+      function getCookie(name) {
+      const v = document.cookie.match('(^|;)\\s*' + name + '\\s*=\\s*([^;]+)');
+      return v ? v.pop() : '';
+    }
+      logoutBtn.addEventListener('click', function () {
+      const meta = document.querySelector('meta[name="csrf-token"]');
+      const csrftoken = meta ? meta.getAttribute('content') : getCookie('csrftoken');
+
+      fetch(logoutUrl, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'X-CSRFToken': csrftoken,
+          'Accept': 'application/json'
+        },
+      })
+      .then(response => {
+        // redireciona para login
+        window.location.href = loginUrl;
+      })
+      .catch(err => {
+        // fallback: garante redirecionamento mesmo se o fetch falhar
+        console.error('Logout failed:', err);
+        window.location.href = loginUrl;
+      });
+    });
+
+    scheduleAll(secs);
+  });
+  </script>
+{% endif %}
+<script>
+  particlesJS("particles-js", {
+    particles: {
+      number: { value: 96, density: { enable: true, value_area: 800 } },
+      color: { value: "#fdbb3e" },
+      shape: { type: "circle", stroke: { width: 1, color: "#fdbb3e" } },
+      opacity: { value: 0.2873, random: true },
+      size: { value: 2, random: true, anim: { enable: true, speed: 43.58, size_min: 1.5, sync: true } },
+      line_linked: { enable: true, distance: 95.78, color: "#0099ff", opacity: 0.6385, width: 2.075 },
+      move: { enable: true, speed: 5, direction: "none", out_mode: "out" }
+    },
+    interactivity: {
+      detect_on: "window",
+      events: { onhover: { enable: true, mode: "repulse" }, onclick: { enable: false, mode: "push" }, resize: true },
+      modes: { repulse: { distance: 100, duration: 0.4 } }
+    },
+    retina_detect: true
+  });
+</script>
+<script src="{% static 'js/modals.js' %}"></script>
+<script src="{% static 'js/header.js' %}"></script>
+<script src="{% static 'js/messages.js' %}"></script>
+<script src="{% static 'js/updateCount.js' %}"></script>
+<script src="{% static 'js/themes.js' %}"></script>
+</html>

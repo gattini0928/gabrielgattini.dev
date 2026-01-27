@@ -1,0 +1,430 @@
+:root,
+:root[data-theme="default"] {
+  --logo-color:#0099ff;
+  --logo-second-color:#0099ff;
+  --bg-primary: #060c10;
+  --text-color:#f0f0cad9;
+  --python-blue: #0099ff;
+  --python-yellow: #fdbb3e;
+    --python-gradient-text: linear-gradient(
+    90deg,
+    #05b1f4,
+    #34c0f8,
+    #ff9e28,
+    #fcc245
+  ); 
+  --btn-bg-hover: rgba(3, 15, 66, 0.06);
+  --transition-time: 360ms;
+  --transition-ease: cubic-bezier(.2,.9,.2,1); 
+  --webkit-scrollbar-track: #060c10;
+  --webkit-scrollbar-thumb: #061e28ca;
+  --webkit-scrollbar-thumb-hover: #033549ca;
+  --container-messages-border: solid 1px rgba(255, 255, 255, 0.20);
+  --container-messages-box-shadow:0px 5px 10px 0px rgb(0, 0, 0);
+  --success-msg-color:rgb(6, 216, 104);
+  --error-msg-color:rgb(234, 59, 24);
+  --idle-warning-panel-box-shadow:0 8px 30px rgba(0,0,0,0.6);
+  --idle-warning-panel-border:solid 1px rgba(58, 57, 57, 0.5);
+  --form-error-color:#ef2b2b;
+  --idle-warning-background-color:rgba(0, 0, 0, 0.40);
+}
+
+:root[data-theme="ice"] {
+  --python-blue: #171717;
+  --python-yellow: rgb(51, 50, 50);
+    --python-gradient-text: linear-gradient(
+    90deg,
+    rgb(17, 17, 17),
+    rgb(31, 31, 31),
+    #242424,
+    #2b2b2b
+  ); 
+  --logo-color:rgb(29, 29, 29);
+  --logo-second-color: #8e8e8e;
+  --bg-primary: rgb(231, 245, 255);
+  --text-color: #232323;
+  --blur: backdrop-filter: blur(4px);
+  --container-blur-bg: rgba(2, 9, 19, 0.50);
+  --btn-bg-hover: rgba(3, 15, 66, 0.06);
+  --transition-time: 360ms;
+  --transition-ease: cubic-bezier(.2,.9,.2,1); 
+  --webkit-scrollbar-track: #e1e1e1;
+  --webkit-scrollbar-thumb: #151515;
+  --webkit-scrollbar-thumb-hover: #1b1b1b;
+}
+
+:root[data-theme="blood"] {
+  --python-blue: #5d0c0c;
+  --python-yellow: rgb(187, 24, 24);
+  --bg-primary: #0f0f0f;
+  --text-color: #d27171 !important;
+  --python-gradient-text: linear-gradient(
+    90deg,
+    #5d0c0c,
+    #831212,
+    #ad1a1a,
+    #c21919
+  ); 
+  --btn-bg-hover: rgba(3, 15, 66, 0.06);
+  --transition-time: 360ms;
+  --transition-ease: cubic-bezier(.2,.9,.2,1); 
+  --logo-color:#5d0c0c;
+  --logo-second-color: #d12913;
+  --webkit-scrollbar-track: #1d1d1d;
+  --webkit-scrollbar-thumb: #570505;
+  --webkit-scrollbar-thumb-hover: #820808;
+}
+
+:root[data-theme="noir"] {
+  --python-blue: black;
+  --python-yellow: rgb(246, 246, 246);
+    --python-gradient-text: linear-gradient(
+    90deg,
+    rgb(255, 255, 255),
+    whitesmoke,
+    rgb(230, 230, 230),
+    rgb(217, 217, 217)
+  ); 
+  --logo-color:rgb(29, 29, 29);
+  --logo-second-color: #e7e7e7;
+  --bg-primary: black;
+  --text-color: rgb(237, 237, 237);
+  --btn-bg-hover: rgba(3, 15, 66, 0.06);
+  --transition-time: 360ms;
+  --transition-ease: cubic-bezier(.2,.9,.2,1);
+  --webkit-scrollbar-track: #1b1b1b;
+  --webkit-scrollbar-thumb: #f7f7f7b7;
+  --webkit-scrollbar-thumb-hover: #d3d3d3;
+  --idle-warning-panel-border:solid 1px rgb(194, 194, 194);
+}
+
+
+:root[data-theme="neon"] {
+  --bg-primary: #010221 !important;
+  --python-blue: rgb(30, 90, 201);
+  --python-yellow: rgb(210, 27, 219);
+    --python-gradient-text: linear-gradient(
+    90deg,
+    #4615f8,
+    rgb(148, 19, 203),
+    rgb(215, 40, 224)
+  ); 
+  --logo-color:#0a5ca8;
+  --logo-second-color:#b408a3;
+  --text-color: #c04eb5 !important;
+  --btn-bg-hover: rgba(3, 15, 66, 0.06);
+  --transition-time: 360ms;
+  --transition-ease: cubic-bezier(.2,.9,.2,1);
+  --webkit-scrollbar-track: #10024b;
+  --webkit-scrollbar-thumb: #900482;
+  --webkit-scrollbar-thumb-hover: #b408a3;
+}
+
+:root[data-theme="fire"] {
+  --python-blue: rgb(240, 66, 31);
+  --python-yellow: rgb(249, 167, 33);
+    --text-color: #f75d1b !important;
+    --python-gradient-text: linear-gradient(
+    90deg,
+    #d70808,
+    #f75d1b,
+    #fdbb3e
+  ); 
+  --logo-color: #d70808;
+  --logo-second-color:#fdbb3e;
+  --bg-primary: #121111;
+    --btn-bg-hover: rgba(3, 15, 66, 0.06);
+  --transition-time: 360ms;
+  --transition-ease: cubic-bezier(.2,.9,.2,1);
+  --webkit-scrollbar-track: #1f1f1f;
+  --webkit-scrollbar-thumb: rgb(155, 55, 2);
+  --webkit-scrollbar-thumb-hover: rgb(171, 93, 4); 
+}
+
+:root[data-theme="ocean"] {
+  --logo-color:#0b6fcb;
+  --logo-second-color:#79ccf9;
+  --bg-primary:#011324 !important;
+  --text-color: #5c9bf4;
+  --python-blue: rgb(167, 198, 255);
+  --python-yellow: rgb(72, 122, 246);
+    --python-gradient-text: linear-gradient(
+    90deg,
+    rgb(96, 140, 251),
+    rgb(118, 155, 250),
+    rgb(164, 189, 251)
+  ); 
+    --btn-bg-hover: rgba(3, 15, 66, 0.06);
+  --transition-time: 360ms;
+  --transition-ease: cubic-bezier(.2,.9,.2,1);  
+  --webkit-scrollbar-track: #0c214f;
+  --webkit-scrollbar-thumb: #01192f;
+  --webkit-scrollbar-thumb-hover: #02294d;
+}
+
+:root[data-theme="forest"] {
+  --logo-color:#074c1f;
+  --logo-second-color:#07c46c;
+  --bg-primary: #041816;
+  --text-color: #04a85c;
+    --python-blue: rgb(0, 86, 27);
+  --python-yellow: rgb(88, 253, 140);
+    --python-gradient-text: linear-gradient(
+    90deg,
+    rgb(1, 105, 34),
+    rgb(1, 135, 44),
+    rgb(54, 233, 110)
+  ); 
+  --btn-bg-hover: rgba(3, 15, 66, 0.06);
+  --transition-time: 360ms;
+  --transition-ease: cubic-bezier(.2,.9,.2,1);
+  --webkit-scrollbar-track: #022f16;
+  --webkit-scrollbar-thumb: #005641;
+  --webkit-scrollbar-thumb-hover: #016c51; 
+}
+
+.logo-mask{
+  width: 15rem;
+  height: 12rem;
+  display: block;
+  cursor: pointer;
+  background-image: linear-gradient(to bottom, var(--logo-second-color),var(--logo-color));
+  -webkit-mask-image: url('/static/images/signature.png');
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  -webkit-mask-position: center;
+  mask-image: url('/static/images/signature.png');
+  mask-repeat: no-repeat;
+  mask-size: contain;
+  mask-position: center;
+}
+
+
+*, *::before, *::after{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  color: var(--text-color);
+  font-size: 1.4rem;
+  line-height: 1.5;
+  background: var(--bg-primary);
+  min-height:100vh;
+}
+
+::-webkit-scrollbar {
+  width: 1.2rem;
+  border-radius: 0.5rem;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--webkit-scrollbar-track);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--webkit-scrollbar-thumb);
+  border-radius: 0.5rem;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--webkit-scrollbar-thumb-hover);
+}
+
+#particles-js{
+    position: fixed;
+    inset: 0;           /* top:0; right:0; bottom:0; left:0; */
+    width: 100%;
+    height: 100%;
+    z-index: 0;   
+    background: transparent;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Montserrat', sans-serif;
+}
+
+.gradient-text {
+  background-image: var(--python-gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text; /* para navegadores que suportam sem prefixo */
+  -webkit-text-fill-color: transparent;
+  color: transparent; /* fallback */
+}
+
+#default-modern-theme {
+  background-image: linear-gradient(60deg, #043564, #0099ff );
+}
+
+#noir-modern-theme {
+  background-image: linear-gradient(60deg, rgb(43, 43, 43), black);
+}
+
+#ice-modern-theme {
+  background-image: linear-gradient(60deg, rgb(244, 244, 246), rgb(139, 223, 249));
+}
+#blood-modern-theme {
+  background-image: linear-gradient(60deg, rgb(191, 36, 8), black);
+}
+#neon-modern-theme {
+  background-image: linear-gradient(60deg, rgb(118, 8, 191), rgb(23, 66, 158));
+}
+#ocean-modern-theme {
+  background-image: linear-gradient(60deg, rgb(25, 63, 212), rgb(115, 157, 247));
+}
+#fire-modern-theme {
+  background-image: linear-gradient(60deg, rgb(191,36,8), #fdbb3e);
+}
+#forest-modern-theme {
+  background-image: linear-gradient(60deg, rgb(5, 138, 47), rgb(28, 28, 28));
+}
+
+.container-messages {
+  z-index: 9999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  position: fixed;
+  border-bottom-left-radius: 0.5rem;
+  border-bottom-right-radius: 0.5rem;
+  border: var(--container-messages-border);
+  box-shadow:var(--container-messages-box-shadow);
+  max-width: 1400px;
+  width: 80%;
+  height: auto;
+  background-color: var(--bg-primary);
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.container-messages.fade-out {
+  animation: fadeOut 0.5s ease forwards;
+}
+
+.success-msg {
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--success-msg-color);
+}
+
+.error-msg {
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--error-msg-color);
+}
+
+.info-msg {
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: #0099ff;
+}
+
+.form-error {
+  max-width: 100%;
+  display: block;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  border-radius: 0.4rem;
+  font-size: 1.2rem;
+  color: var(--form-error-color);
+  font-weight: 600;
+  background-color: rgba(255, 0, 0, 0.20);
+  padding: 0.6rem 0.9rem;
+  text-align: center;
+  border: 1px solid var(--form-error-color);
+  margin-top: 0.5rem;
+}
+
+@keyframes fadeOut {
+  0% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity:0; transform: translateX(-50%) translateY(-10px); }
+}
+
+#idle-warning-title {
+  font-size: 2rem;
+  color: var(--text-color) !important;
+}
+
+.idle-warning { 
+  display: none; 
+  position: fixed; 
+  inset: 0; 
+  z-index: 99999; 
+  padding: 1rem;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 1400px;
+  width: 100%;
+  height: auto;
+  background-color:var(--idle-warning-background-color) ;
+}
+
+.idle-warning[aria-hidden="false"] { 
+  display: block; 
+}
+
+.idle-warning__backdrop { 
+  position: absolute; 
+  inset: 0; 
+}
+
+.idle-warning__panel { 
+  position: relative; 
+  width: 90%; 
+  max-width: 420px; 
+  margin: 10vh auto; 
+  background: var(--bg-primary);
+  border: var(--idle-warning-panel-border);
+  border-radius: 0.4rem; 
+  padding: 1.5rem; 
+  z-index: 2; 
+  box-shadow: var(--idle-warning-panel-box-shadow);
+ }
+.idle-warning__actions { 
+  display:flex; 
+  gap: .5rem; 
+  justify-content:flex-end; 
+  margin-top:1rem; 
+}
+
+.btn { 
+  padding:.5rem .8rem; 
+  border-radius: .4rem; 
+  cursor:pointer;
+}
+
+.btn.logout, .btn.keep { 
+  background: transparent; 
+  color:var(--python-yellow); 
+  border:1px solid var(--python-yellow); 
+}
+
+
+@media(min-width:768px) {
+  
+  .container-messages {
+    height: 8rem;
+    gap: 1.5rem;
+  }
+    .success-msg, .error-msg, .info-msg {
+    font-size: 2rem;
+  }
+}
+
