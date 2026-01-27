@@ -43,6 +43,29 @@ Este projeto deixou claro que:
 
 ---
 
+## 🎥 Vídeos de navegação do código (opcional)
+
+OBS: Gravei os vídeos em uma época difícil da minha vida, problemas de cognição e raciocínio
+por isso não expliquei como um professor experiente, mas fiz meu melhor naquele momento
+
+Durante o desenvolvimento, gravei alguns vídeos explicando partes centrais
+do projeto, principalmente para organizar o próprio raciocínio e decisões.
+
+Eles não são tutoriais formais, mas registros de entendimento do sistema.
+
+- Views e fluxo principal da aplicação
+- Forms e validações
+- Models e regras de negócio
+- Frontend e estrutura de templates
+
+Estes vídeos existem como material complementar para quem quiser entender
+o projeto sem precisar ler todo o código.
+
+📽️ **views.py** -> https://www.youtube.com/watch?v=U_69Owmw740
+📽️ **forms.py** -> https://www.youtube.com/watch?v=Xvku_vcrybw
+📽️ **models.py** -> https://www.youtube.com/watch?v=kLxXAa90fvM
+📽️ **Frontend** -> https://www.youtube.com/watch?v=yfgpkFl6XR0
+
 ## 🧊 Status
 
 🗃️ Arquivado.  
