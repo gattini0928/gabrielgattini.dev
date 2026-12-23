@@ -1,73 +1,72 @@
-# Portfolio Project (Archived)
+[🇧🇷 Leia em Português](README.pt-BR.md)
 
-Este projeto representa uma tentativa honesta de construir um sistema completo,
-do backend à interface, sem atalhos.
+# Full-Featured Portfolio (Archived)
 
-Embora o código esteja funcional, o projeto não chegou à produção.
-Não por falta de capacidade técnica, mas por desgaste acumulado ao tentar
-entregar tudo de uma só vez.
+This project was an ambitious attempt to build a full-featured personal web platform, from backend services to the user interface, using Python and Django.
 
-Em algum ponto, continuar deixou de ser produtivo e passou a ser apenas pesado.
+Rather than limiting the scope to a conventional portfolio, I used the project to explore different aspects of backend engineering and integrate multiple services into a single application.
 
-Este repositório existe como registro de aprendizado, não como produto final.
+The original full-featured version was not deployed to production. As its scope and complexity grew, I decided to archive the project and carry its most valuable lessons into smaller, more focused applications.
 
----
-
-## 🧩 O que este projeto é
-
-Um sistema em Django com múltiplas funcionalidades reais:
-autenticação, comunicação por email, proteção contra abuso, interatividade
-com usuários e uma interface pensada para evoluir ao longo do tempo.
-
-Nada aqui é fictício.
-Nada foi feito “só pra parecer”.
+This repository remains available as a record of my practical learning and development journey.
 
 ---
 
-## ⚠️ Estado atual
+## 🧩 About the Project
 
-- Código completo, porém não implantado
-- Complexidade acumulada
-- Projeto interrompido por decisão consciente
+A Django web application featuring real backend functionality, user interactions, and an interface designed to evolve over time.
 
-Encerrar também é uma forma de engenharia.
+The project includes:
+
+- User registration, authentication, and profile management.
+- Google sign-in and token-based password recovery.
+- Asynchronous task processing with Celery and Redis.
+- Automated email delivery.
+- Rate limiting and reCAPTCHA protection.
+- Error monitoring and logging with Sentry.
+- Project-specific comments and feedback.
+- Bug reporting.
+- Internationalization with Portuguese and English support.
+- Custom HTTP error pages and reusable frontend templates.
 
 ---
 
-## 📚 O que ficou
+## ⚠️ Current Status
 
-Este projeto deixou claro que:
-- Deploy não é o fim, é o início
-- MVP protege o desenvolvedor tanto quanto o produto
-- Código grande sem feedback real cobra um preço alto
+- Functional codebase, preserved as an archived project.
+- The original full-featured application was not deployed to production.
+- Active development was intentionally discontinued after the scope became too broad.
+
+Deciding when to reduce scope or stop a project is also part of software engineering.
 
 ---
 
-## 🎥 Vídeos de navegação do código (opcional)
+## 📚 Lessons Learned
 
-OBS: Gravei os vídeos em uma época difícil da minha vida, problemas de cognição e raciocínio
-por isso não expliquei como um professor experiente, mas fiz meu melhor naquele momento
+This project helped me understand that:
 
-Durante o desenvolvimento, gravei alguns vídeos explicando partes centrais
-do projeto, principalmente para organizar o próprio raciocínio e decisões.
+- Deployment is not the end of development; it is the beginning of real-world validation.
+- A minimum viable product (MVP) helps protect both the product and the developer from excessive scope.
+- Building a large codebase without real user feedback can increase development and maintenance costs.
+- Delivering smaller increments and validating them early can be more valuable than implementing every feature before release.
 
-Eles não são tutoriais formais, mas registros de entendimento do sistema.
+---
 
-- Views e fluxo principal da aplicação
-- Forms e validações
-- Models e regras de negócio
-- Frontend e estrutura de templates
+## 🎥 Code Walkthroughs
 
-Estes vídeos existem como material complementar para quem quiser entender
-o projeto sem precisar ler todo o código.
+During development, I recorded several videos explaining core parts of the application, including architectural decisions and implementation details.
 
-📽️ **views.py** -> https://www.youtube.com/watch?v=U_69Owmw740
-📽️ **forms.py** -> https://www.youtube.com/watch?v=Xvku_vcrybw
-📽️ **models.py** -> https://www.youtube.com/watch?v=kLxXAa90fvM
-📽️ **Frontend** -> https://www.youtube.com/watch?v=yfgpkFl6XR0
+These recordings are informal walkthroughs in Portuguese rather than formal tutorials. They provide additional context for anyone interested in understanding the system without reading the entire codebase.
+
+- **[Views and main application workflows (views.py)](https://www.youtube.com/watch?v=U_69Owmw740)**
+- **[Forms and validation (forms.py)](https://www.youtube.com/watch?v=Xvku_vcrybw)**
+- **[Models and business rules (models.py)](https://www.youtube.com/watch?v=kLxXAa90fvM)**
+- **[Frontend and template structure](https://www.youtube.com/watch?v=yfgpkFl6XR0)**
+
+---
 
 ## 🧊 Status
 
-🗃️ Arquivado.  
-Algumas ideias daqui merecem viver em projetos melhores.
+🗃️ Archived.
 
+The ideas and lessons from this project continue to inform my approach to building better software.

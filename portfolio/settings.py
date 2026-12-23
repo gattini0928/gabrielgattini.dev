@@ -45,8 +45,8 @@ if not DEBUG:
     X_FRAME_OPTIONS = "DENY"
 
 CSRF_TRUSTED_ORIGINS = [
-    "https://gabrielgattin.dev",
-    "https://www.gabrielgattin.dev",
+    "https://gabrielgattini.dev",
+    "https://www.gabrielgattini.dev",
     "https://gattini0928dev-production.up.railway.app",
 ]
 
